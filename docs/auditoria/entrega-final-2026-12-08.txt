@@ -1,0 +1,32 @@
+Conferencia da entrega final — 08/12/2026
+Suite executada a partir de copia limpa, sem .git/, dados/ ou target/ da origem.
+Ambiente de conferencia: Linux, Java 21 source/target 17. Projeto e workflow configurados para Java 17.
+
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 10.74 s -- in br.edu.cesar.comparticar.DurabilidadeTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.853 s -- in br.edu.cesar.comparticar.ComparticarApplicationTests
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.054 s -- in br.edu.cesar.comparticar.CorrecoesRegrasTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.081 s -- in br.edu.cesar.comparticar.ConversasTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.489 s -- in br.edu.cesar.comparticar.CucumberBddTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.004 s -- in br.edu.cesar.comparticar.EstadoTelaGrupoTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.003 s -- in br.edu.cesar.comparticar.VinculoTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.947 s -- in br.edu.cesar.comparticar.EnderecosHttpTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.666 s -- in br.edu.cesar.comparticar.PagamentosEPerfisHttpTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.084 s -- in br.edu.cesar.comparticar.VinculoHttpTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.464 s -- in br.edu.cesar.comparticar.ConcorrenciaTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.101 s -- in br.edu.cesar.comparticar.ChatHttpTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.291 s -- in br.edu.cesar.comparticar.CorrecoesHttpTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.951 s -- in br.edu.cesar.comparticar.TelasTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.042 s -- in br.edu.cesar.comparticar.NucleoTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.003 s -- in br.edu.cesar.comparticar.ArquiteturaTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.012 s -- in br.edu.cesar.comparticar.EnderecosTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.161 s -- in br.edu.cesar.comparticar.AdministracaoHttpTest
+[INFO] Tests run: 41, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+[INFO] Total time:  36.255 s
+[INFO] Finished at: 2026-12-08T05:23:05-03:00
+
+Galeria: 23 telas; links e sintaxe JS conferidos. CML: hash inalterado em relacao ao parser oficial 6.12.0, 0 erros e 0 avisos.
+Workflow YAML validado; execucao no GitHub pendente de publicacao.
+Repositorio jffn-web/CompartiCar publico, main observada em 84e22d283755c1b3724c51e20d4e3b811b73e167.
+Envio desta revisao nao realizado neste ambiente: falta autenticacao de escrita. Script Publicar-GitHub.ps1 incluido para executar no computador do grupo.
+Contribuicoes conjuntas e uso exclusivo desta conversa informados por Joao. Interacoes tecnicas preparadas em arquivo separado para o professor; roteiro de gravacao privado, fora do repositorio publico. Video ainda precisa ser gravado e seu link adicionado.

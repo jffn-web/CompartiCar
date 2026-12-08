@@ -1,0 +1,29 @@
+{
+  "pacote": "CompartiCar_Aprovacao_do_Vinculo",
+  "base": "CompartiCar_Correcoes_Quatro_Bugs aplicado à cópia de teste",
+  "data": "2026-12-07",
+  "sha256_producao_anterior": {
+    "src/main/java/br/edu/cesar/comparticar/aplicacao/AcessoCadastro.java": null,
+    "src/main/java/br/edu/cesar/comparticar/aplicacao/Conversas.java": "524775c3fb49962df61c62abd1a80af13d16af5b3fa1d1f70468700cc4f963cd",
+    "src/main/java/br/edu/cesar/comparticar/apresentacao/web/WebController.java": "7ba54d751421233f5fe6d3541c4afc8928c11cb834e6bc34bf3ffc783fc09d08",
+    "src/main/resources/templates/painel.html": "7701152c620865b6fe7528e13c7edf3146f798d98fa1059799b8eb227c83c337",
+    "src/main/resources/templates/grupo.html": "10c05087eb6bd897fc09ae0c94e175962a9eddc6f81375720209e9877db9e2a7",
+    "src/main/resources/templates/despesas.html": "f2b4039e84c8ca6c2352ceedc6b92ed4574236e1b0551b343809733bbb691c87"
+  },
+  "sha256_atualizados": {
+    "src/main/java/br/edu/cesar/comparticar/aplicacao/AcessoCadastro.java": "48ba014f1977b9778c77664d767fb4b4d96c68eab10350c53cd2e47b73e20bcf",
+    "src/main/java/br/edu/cesar/comparticar/aplicacao/Conversas.java": "26152f1515d171cb8b4c8493ea037ac7fbfef793a8ff37867094caf5ee44e012",
+    "src/main/java/br/edu/cesar/comparticar/apresentacao/web/WebController.java": "5e264011e26e11a5bc487bc047ff0a12e71a5ec5730bb89e5a23415003c24f86",
+    "src/main/resources/templates/painel.html": "c9c06e4f1636981c924a06efe1d88dad64920a11fcc85cb8aafa208a263b2b41",
+    "src/main/resources/templates/grupo.html": "1775bc2638204fd9d17cbe79046ab41aafd62eb91e988dde4b21f6778b98ddec",
+    "src/main/resources/templates/despesas.html": "b75a34054c69746d26b2f3215aa573094d79e5054308b6228f95556edee97c3e",
+    "src/test/java/verificacao/VerificacaoVinculo.java": "93dc069b6e8c25473ab63ace5487bfe65158ea7f9e5215a58d3f1295e0e0a5af",
+    "src/test/java/br/edu/cesar/comparticar/VinculoTest.java": "0153b491c83b6c7fd6ba48760e6b5874217ea450fc4a315ceb03b6f4f9ceb785",
+    "src/test/java/br/edu/cesar/comparticar/VinculoHttpTest.java": "5ea053b127e0919f8ee465b76a8eac97fb9dca2044069a3741342371c542336f",
+    "verificar-nucleo.sh": "448d2273ad682c9e93b78544705ccafa477bb2018f1ca66909289e8e07ae23ce",
+    "verificar-nucleo.ps1": "cdffff6f9ede3554deceb3164b336e55abfe1f3384527881d680f0c87195cf25",
+    "docs/dominio.md": "99b92022e67d695313f14468526e2c978eed50e5cb10ed27f4dfaaa81193a466",
+    "docs/MAPA_RN_ATUALIZADAS.md": "29f5fd2a7dd7a679ba3e92651b5594476ded7ef62b32d77f9a8b8c3edeee693b",
+    "docs/CORRECAO_ACESSO_VINCULO.md": "86c5f53f63be6cb6cccaeb7f09fdffe7144bf0af9167bfd2ee15d236d298aac7"
+  }
+}

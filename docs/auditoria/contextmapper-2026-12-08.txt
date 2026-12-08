@@ -1,0 +1,5 @@
+Executado em 08/12/2026 pelo parser e validador oficial.
+Context Mapper DSL 6.12.0 - parser e validação semântica
+Modelo: modelo.cml
+SHA-256: 0b88f25f01fc5b27d6cff2b3ac57e42475672a89dfcbfdd9deec33a53d52236d
+Resultado: 0 erro(s), 0 aviso(s).

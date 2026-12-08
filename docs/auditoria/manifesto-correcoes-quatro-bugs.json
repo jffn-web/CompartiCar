@@ -1,0 +1,30 @@
+{
+  "pacote": "CompartiCar_Correcoes_Quatro_Bugs",
+  "base": "CompartiCar_Chat_e_Telas + CompartiCar_Documentacao_e_Testes",
+  "data": "2026-12-06",
+  "sha256_arquivos_originais_producao": {
+    "src/main/java/br/edu/cesar/comparticar/aplicacao/Contas.java": "bd09aa327b79d042fc559abfb2e79a3126653792095718f5d6a2c952964dc694",
+    "src/main/java/br/edu/cesar/comparticar/aplicacao/Utilidades.java": "d1788ea34118594c735c165049a534d78e83425b3c154a1cfa011758bbf81b91",
+    "src/main/java/br/edu/cesar/comparticar/aplicacao/Viagens.java": "468616d0310e0249c934c26793b20ef6f0207241ff25469cb9c7fcc63fcfdb31",
+    "src/main/java/br/edu/cesar/comparticar/apresentacao/web/EstadoTelaGrupo.java": "2fcc6299a0c45db11459b005f538a8ad6055cc3bf275b52af7603e60eef6d662",
+    "src/main/java/br/edu/cesar/comparticar/apresentacao/web/WebController.java": "fb221f29a9cadb9dc941c9379c9f370214d8b620e6c4ab5bc44d5f24fc534345",
+    "src/main/resources/templates/grupo.html": "11965f724a2e0dbb2a1744fe26a2a0b342e868ad79fb46bb506d4b3eafa3666d"
+  },
+  "sha256_arquivos_atualizados": {
+    "src/main/java/br/edu/cesar/comparticar/aplicacao/Contas.java": "3a980b7333a5b7e3c998076ff0b6519671d4307e43f810376ed72e99f8501ed4",
+    "src/main/java/br/edu/cesar/comparticar/aplicacao/Utilidades.java": "61541bbd0ff4b2d299547a1bf8cd01c1de557df602717fa7623e63ab57ac0db6",
+    "src/main/java/br/edu/cesar/comparticar/aplicacao/Viagens.java": "5a0f8315096c57691f4ac94987c9abfe83d91cd01ed354fb2d0900c9daaaa2fd",
+    "src/main/java/br/edu/cesar/comparticar/apresentacao/web/EstadoTelaGrupo.java": "fa8e6c06662d30e376022005b431cbe8f019d8d40a3a096b07c6fa0b6cd0636d",
+    "src/main/java/br/edu/cesar/comparticar/apresentacao/web/WebController.java": "7ba54d751421233f5fe6d3541c4afc8928c11cb834e6bc34bf3ffc783fc09d08",
+    "src/main/resources/templates/grupo.html": "10c05087eb6bd897fc09ae0c94e175962a9eddc6f81375720209e9877db9e2a7",
+    "src/test/java/verificacao/VerificacaoCorrecoes.java": "002cd2fd38f4b5025ebecb45774b93f799d7a83625aaaa52610239fd8834bfeb",
+    "src/test/java/br/edu/cesar/comparticar/CorrecoesRegrasTest.java": "a52a64d0733aeeb6683487ec0fedd303797a8216de2cdf105b3d3f46fec78d2a",
+    "src/test/java/br/edu/cesar/comparticar/CorrecoesHttpTest.java": "e3bb20e7c1227d7321b66fea4d6e551122b8d9264c17714859df746025c7a7b5",
+    "src/test/java/br/edu/cesar/comparticar/VerificacaoTelaGrupo.java": "4ef83161bc48b1ab6eeda5375e8c04aa5c0ab96c776a8595dfc25ff10dbf6386",
+    "verificar-nucleo.sh": "f79b45c15b3896876adae1163ce273f5fee44a4198d5c019b1fe5b39da96135d",
+    "verificar-nucleo.ps1": "f813ff18de217909d15ade9f0110d88afda1bc5f74fb3b59d42db42c01176b5e",
+    "docs/CONFERENCIA_RN.md": "960887047d4d54c881c76158bc56721907a86a5489f7bbdd6e7017add873de80",
+    "docs/MAPA_RN_ATUALIZADAS.md": "d08e40f5bd7df0b8c1096caafcea33d05eceb0c0cc67abf7999ca08c23d83a98",
+    "docs/CORRECOES_QUATRO_BUGS.md": "36a2a2cfdee54671b89726fde56dc21b98fae172091ef007e76e14314941924e"
+  }
+}

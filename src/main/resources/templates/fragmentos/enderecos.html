@@ -1,0 +1,29 @@
+<!DOCTYPE html><html lang="pt-BR" xmlns:th="http://www.thymeleaf.org"><body>
+<div th:fragment="campo(rotulo,nome,valor)" class="campo-endereco" data-local>
+  <label><span th:text="${rotulo}"></span><input type="text" th:name="${nome}" th:value="${valor}" required maxlength="250" list="faculdades" placeholder="Rua, número, bairro e cidade" data-endereco autocomplete="street-address"></label>
+  <input type="hidden" th:name="${nome + 'Latitude'}" data-lat><input type="hidden" th:name="${nome + 'Longitude'}" data-lon>
+  <div class="acoes"><button class="secundario" type="button" data-localizar>Buscar endereço</button><button class="link" type="button" data-posicao>Usar minha localização</button></div>
+  <small>Digite o endereço e escolha a sugestão correta. Você também pode marcar o ponto no mapa.</small>
+  <div data-resultados class="resultados-endereco"></div><p data-status-local role="status"></p>
+  <div class="mapa" data-mapa-local hidden></div>
+</div>
+<datalist th:fragment="sugestoes" id="faculdades"><option th:each="e : ${sugestoesEnderecos}" th:value="${e}"></option></datalist>
+<article th:fragment="grupo(g)" class="card grupo-card" th:with="r=${resumosGrupos[g.id]}" th:attr="data-grupo-lat=${r.get('lat')},data-grupo-lon=${r.get('lon')},data-outro=${!r.meu}">
+  <div class="linha"><span class="relacao-grupo" th:text="${r.relacao}"></span><span class="tag" th:text="${g.estado == 'FORMACAO' ? 'Em formação' : (g.estado == 'PRONTO' ? 'Todos confirmaram' : (g.estado == 'EM_VIAGEM' ? 'Em viagem' : (g.estado == 'AGUARDANDO_REGISTRO' ? 'Confirmando registro' : (g.estado == 'EXPIRADO' ? 'Expirado' : (g.estado == 'CANCELADO' ? 'Cancelado' : 'Encerrado')))))}"></span></div>
+  <h3 th:text="${r.dono ? 'Meu grupo · ' + g.id : 'Grupo ' + g.id}"></h3>
+  <div class="percurso-cartao"><div><small>PARTIDA</small><strong th:text="${r.origem}"></strong></div><div><small>DESTINO</small><strong th:text="${r.destino}"></strong></div></div>
+  <div class="info-viagem"><span th:text="${fmt.data(g.saida)}"></span><span th:text="${r.vagas + ' vaga(s) livre(s)'}"></span><span th:if="${g.porEndereco}" th:text="${'≈ ' + g.duracaoEstimadaMinutos + ' min'}"></span></div>
+  <p class="responsavel-grupo">Organizado por <a th:href="@{/perfis/{id}(id=${g.responsavel})}" th:text="${nomes[g.responsavel]}"></a><small class="reputacao-inline" th:with="rep=${reputacoes[g.responsavel]}" th:text="${rep.quantidade() == 0 ? 'Ainda sem avaliações' : fmt.nota(rep.media()) + ' ★ · ' + rep.quantidade() + ' avaliações'}"></small></p>
+  <small data-distancia-grupo></small>
+  <div class="acoes"><a class="button secundario" th:href="@{/grupos/{id}(id=${g.id})}" th:text="${r.dono ? 'Gerenciar meu grupo →' : (r.meu ? 'Abrir meu grupo →' : 'Ver detalhes →')}"></a></div>
+  <details th:if="${r.podePedir}" class="pedido-direto"><summary>Pedir uma vaga nesta viagem</summary>
+    <form th:action="@{/grupos/pedir-vaga}" method="post">
+      <input type="hidden" name="id" th:value="${g.id}"><input type="hidden" name="voltar" value="/grupos">
+      <div th:if="${g.porEndereco}"><div th:replace="~{fragmentos/enderecos :: campo('Onde você quer embarcar?', 'embarqueEndereco', '')}"></div></div>
+      <p th:unless="${g.porEndereco}">Este grupo usa pontos cadastrados. Seu pedido seguirá o encontro e o destino do responsável.</p>
+      <input type="hidden" name="quando" value="viagem"><p th:text="${'Saída combinada: ' + fmt.data(g.saida) + ' · até ' + fmt.data(g.limite)}"></p><small>O carro busca você no ponto informado. Distância máxima de 3 km até a saída, em linha reta.</small>
+      <small>O pedido aguarda o líder aceitar. Sua intenção será registrada automaticamente.</small><button>Enviar pedido de vaga</button>
+    </form>
+  </details>
+</article>
+</body></html>

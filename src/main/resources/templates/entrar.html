@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CompartiCar</title>
+<link rel="stylesheet" href="/css/app.css?v=azul1" th:href="@{/css/app.css(v='pagamentos1')}">
+</head>
+<body class="auth">
+<section class="auth-visual">
+<a class="logo" href="/">
+<span class="simbolo" aria-hidden="true">
+<svg viewBox="0 0 32 32" fill="none">
+<path d="M24 8H15a8 8 0 0 0 0 16h9" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/>
+<path d="M13 16h12" stroke="#8fe6f0" stroke-width="3.4" stroke-linecap="round"/>
+<circle cx="24" cy="8" r="2.7" fill="#8fe6f0"/>
+<circle cx="24" cy="24" r="2.7" fill="currentColor"/>
+</svg>
+</span>CompartiCar<span class="logo-ponto">.</span>
+</a>
+<div class="auth-story">
+<span class="eyebrow">DO CAMPUS AO SEU PRÓXIMO DESTINO</span>
+<h1>Mesma direção.<br>
+<em>Mais companhia.</em>
+</h1>
+<p>Encontre estudantes com um trajeto compatível e compartilhe os custos da viagem.</p>
+<svg class="route-graphic" viewBox="0 0 400 180" fill="none" aria-hidden="true">
+<path d="M0 38H400M0 90H400M0 143H400M46 0V180M110 0V180M175 0V180M240 0V180M305 0V180M370 0V180" stroke="#d6e5ff" stroke-opacity=".08"/>
+<path d="M-15 155 95 112 145 172 270 126 300 40 415 4" stroke="#7299d6" stroke-opacity=".12" stroke-width="28"/>
+<path d="M47 132V69a25 25 0 0 1 25-25h70a24 24 0 0 1 24 24v39a24 24 0 0 0 24 24h89a24 24 0 0 0 24-24V53h49" stroke="#76dfe9" stroke-width="4" stroke-linecap="round"/>
+<path d="M47 132V69a25 25 0 0 1 25-25h70a24 24 0 0 1 24 24v39a24 24 0 0 0 24 24h89a24 24 0 0 0 24-24V53h49" stroke="#fff" stroke-opacity=".55" stroke-width="1" stroke-dasharray="2 9"/>
+<circle cx="47" cy="132" r="17" fill="#244a86"/>
+<circle cx="47" cy="132" r="7" fill="#fff"/>
+<circle cx="166" cy="86" r="7" fill="#183971" stroke="#78e0ea" stroke-width="3"/>
+<circle cx="252" cy="131" r="7" fill="#183971" stroke="#78e0ea" stroke-width="3"/>
+<path d="M352 30c-11 0-19 8-19 19 0 14 19 30 19 30s19-16 19-30c0-11-8-19-19-19Z" fill="#78e0ea"/>
+<circle cx="352" cy="49" r="6" fill="#15356d"/>
+<rect x="77" y="112" width="63" height="25" rx="8" fill="#fff" fill-opacity=".1"/>
+<path d="M91 124h32m-32 5h21" stroke="#d5e7ff" stroke-opacity=".65" stroke-width="2" stroke-linecap="round"/>
+</svg>
+<div class="rotas">
+<span>01 · Encontre seu grupo</span>
+<span>02 · Combinem o percurso</span>
+<span>03 · Dividam as despesas</span>
+</div>
+</div>
+<small>Uma plataforma feita para a vida universitária.</small>
+</section>
+<section class="auth-form">
+<div>
+<span class="auth-kicker">BEM-VINDO AO COMPARTICAR</span>
+<h2>Bom te ver por aqui.</h2>
+<p>Acesse sua conta para organizar a próxima viagem.</p>
+<div class="alerta erro" th:if="${param.error}">E-mail ou senha incorretos.</div>
+<div class="alerta erro" th:if="${erro}" th:text="${erro}">
+</div>
+<div class="alerta sucesso" th:if="${sucesso}" th:text="${sucesso}">
+</div>
+<form th:action="@{/entrar}" method="post">
+<label>E-mail<input name="username" type="email" required >
+</label>
+<label>Senha<input name="password" type="password" required >
+</label>
+<button>Entrar</button>
+</form>
+<p>Ainda não tem conta? <a href="/cadastro">Cadastre-se</a>
+</p>
+</div>
+</section>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<?xml version='1.0' encoding='utf-8'?>
+<!-- Cópia pública: propriedades do ambiente removidas; resultados e casos de teste preservados. -->
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="br.edu.cesar.comparticar.ComparticarApplicationTests" time="3.54" tests="1" errors="0" skipped="0" failures="0" flakes="0">
+  <testcase name="contextLoads" classname="br.edu.cesar.comparticar.ComparticarApplicationTests" time="0.069">
+    <system-out>02:43:28.461 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [br.edu.cesar.comparticar.ComparticarApplicationTests]: ComparticarApplicationTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+02:43:28.525 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration br.edu.cesar.comparticar.ComparticarApplication for test class br.edu.cesar.comparticar.ComparticarApplicationTests
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.2.0)
+
+2026-12-08T02:43:28.778-03:00  INFO 70 --- [           main] b.e.c.c.ComparticarApplicationTests      : Starting ComparticarApplicationTests using Java 21.0.13.1 with PID 70 (started by agent in /workspace/scratch/fb9e7fbcb596/comparticar-trabalho)
+2026-12-08T02:43:28.780-03:00  INFO 70 --- [           main] b.e.c.c.ComparticarApplicationTests      : No active profile set, falling back to 1 default profile: "default"
+2026-12-08T02:43:29.174-03:00  INFO 70 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-08T02:43:29.195-03:00  INFO 70 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 14 ms. Found 0 JPA repository interfaces.
+2026-12-08T02:43:29.499-03:00  INFO 70 --- [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-08T02:43:29.531-03:00  INFO 70 --- [           main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.4.15.Final
+2026-12-08T02:43:29.802-03:00  INFO 70 --- [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-08T02:43:29.822-03:00  INFO 70 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-08T02:43:29.928-03:00  INFO 70 --- [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:contexto user=SA
+2026-12-08T02:43:29.929-03:00  INFO 70 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-08T02:43:29.973-03:00  INFO 70 --- [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:h2:mem:contexto]
+	Database driver: H2 JDBC Driver
+	Database dialect: H2Dialect
+	Database version: 2.5.252
+	Default catalog/schema: CONTEXTO/PUBLIC
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: 100
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-08T02:43:30.824-03:00  INFO 70 --- [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-08T02:43:30.952-03:00  INFO 70 --- [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-08T02:43:31.159-03:00  INFO 70 --- [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name usuarios
+2026-12-08T02:43:31.300-03:00  INFO 70 --- [           main] o.s.b.w.a.WelcomePageHandlerMapping      : Adding welcome page template: index
+2026-12-08T02:43:31.542-03:00  INFO 70 --- [           main] b.e.c.c.ComparticarApplicationTests      : Started ComparticarApplicationTests in 2.92 seconds (process running for 14.877)
+</system-out>
+  </testcase>
+</testsuite>

@@ -1,0 +1,45 @@
+<?xml version='1.0' encoding='utf-8'?>
+<!-- Cópia pública: propriedades do ambiente removidas; resultados e casos de teste preservados. -->
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="br.edu.cesar.comparticar.ConcorrenciaTest" time="0.408" tests="1" errors="0" skipped="0" failures="0" flakes="0">
+  <testcase name="apenasUmaConfirmacaoOcupaAUltimaVaga" classname="br.edu.cesar.comparticar.ConcorrenciaTest" time="0.021">
+    <system-out>2026-12-08T01:26:24.942-03:00  INFO 70 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [br.edu.cesar.comparticar.ConcorrenciaTest]: ConcorrenciaTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-08T01:26:24.943-03:00  INFO 70 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration br.edu.cesar.comparticar.ComparticarApplication for test class br.edu.cesar.comparticar.ConcorrenciaTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.2.0)
+
+2026-12-08T01:26:24.959-03:00  INFO 70 --- [           main] b.e.cesar.comparticar.ConcorrenciaTest   : Starting ConcorrenciaTest using Java 21.0.13.1 with PID 70 (started by agent in /workspace/scratch/fb9e7fbcb596/comparticar-trabalho)
+2026-12-08T01:26:24.959-03:00  INFO 70 --- [           main] b.e.cesar.comparticar.ConcorrenciaTest   : No active profile set, falling back to 1 default profile: "default"
+2026-12-08T01:26:25.047-03:00  INFO 70 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-08T01:26:25.051-03:00  INFO 70 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 2 ms. Found 0 JPA repository interfaces.
+2026-12-08T01:26:25.089-03:00  INFO 70 --- [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-08T01:26:25.104-03:00  INFO 70 --- [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-08T01:26:25.104-03:00  INFO 70 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-5 - Starting...
+2026-12-08T01:26:25.106-03:00  INFO 70 --- [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-5 - Added connection conn40: url=jdbc:h2:mem:concorrencia user=SA
+2026-12-08T01:26:25.106-03:00  INFO 70 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-5 - Start completed.
+2026-12-08T01:26:25.107-03:00  INFO 70 --- [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:h2:mem:concorrencia]
+	Database driver: H2 JDBC Driver
+	Database dialect: H2Dialect
+	Database version: 2.5.252
+	Default catalog/schema: CONCORRENCIA/PUBLIC
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: 100
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-08T01:26:25.221-03:00  INFO 70 --- [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-08T01:26:25.243-03:00  INFO 70 --- [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-08T01:26:25.266-03:00  INFO 70 --- [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name usuarios
+2026-12-08T01:26:25.281-03:00  INFO 70 --- [           main] o.s.b.w.a.WelcomePageHandlerMapping      : Adding welcome page template: index
+2026-12-08T01:26:25.318-03:00  INFO 70 --- [           main] b.e.cesar.comparticar.ConcorrenciaTest   : Started ConcorrenciaTest in 0.371 seconds (process running for 15.269)
+</system-out>
+  </testcase>
+</testsuite>

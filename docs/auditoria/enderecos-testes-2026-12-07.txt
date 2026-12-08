@@ -1,0 +1,28 @@
+CompartiCar — evidência de execução em 07/12/2026
+
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.273 s -- in br.edu.cesar.comparticar.ComparticarApplicationTests
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.052 s -- in br.edu.cesar.comparticar.CorrecoesRegrasTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.116 s -- in br.edu.cesar.comparticar.ConversasTest
+32 scenarios (32 passed)
+120 steps (120 passed)
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.433 s -- in br.edu.cesar.comparticar.CucumberBddTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.004 s -- in br.edu.cesar.comparticar.EstadoTelaGrupoTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.002 s -- in br.edu.cesar.comparticar.VinculoTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.990 s -- in br.edu.cesar.comparticar.EnderecosHttpTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.907 s -- in br.edu.cesar.comparticar.VinculoHttpTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.485 s -- in br.edu.cesar.comparticar.ConcorrenciaTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.298 s -- in br.edu.cesar.comparticar.ChatHttpTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.406 s -- in br.edu.cesar.comparticar.CorrecoesHttpTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.919 s -- in br.edu.cesar.comparticar.TelasTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.046 s -- in br.edu.cesar.comparticar.NucleoTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.005 s -- in br.edu.cesar.comparticar.ArquiteturaTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.015 s -- in br.edu.cesar.comparticar.EnderecosTest
+[INFO] Tests run: 21, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+[INFO] Total time:  15.861 s
+
+Núcleo independente: 363 verificações aprovadas.
+Photon, OSRM e tile OSM: HTTP 200 em consulta real; busca e rota com CORS permitido.
+Mapa visual ainda não verificado em navegador.
+Ambiente: Maven 3.9.11, Java 21 compilando source/target 17; Java 17 permanece exigido pelo pom.xml.
+Mockito usado como javaagent apenas na execução local; nenhuma mudança no pom.xml.

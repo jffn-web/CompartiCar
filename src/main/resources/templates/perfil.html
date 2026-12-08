@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CompartiCar</title>
+<link rel="stylesheet" href="/css/app.css?v=azul1" th:href="@{/css/app.css(v='gestao1')}">
+</head>
+<body>
+<aside th:replace="~{fragmentos/navegacao :: lateral}"></aside>
+<main>
+<header>
+<div class="header-identidade">
+<strong>Seu caminho, compartilhado.</strong>
+<span>Mobilidade universitária</span>
+</div>
+<span class="tag">
+<svg class="icone" viewBox="0 0 24 24" aria-hidden="true">
+<path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/>
+<circle cx="12" cy="10" r="2.5"/>
+</svg>Recife · PE</span>
+</header>
+<div class="alerta sucesso" th:if="${sucesso}" th:text="${sucesso}">
+</div>
+<div class="alerta erro" role="alert" th:if="${erro}" th:text="${erro}">
+</div>
+
+<a class="voltar" href="/avaliacoes">← Minhas avaliações</a><section class="perfil-publico"><div class="perfil-capa"><div class="avatar-perfil" th:text="${perfilPublico.iniciais()}"></div><div><span class="eyebrow">COMPANHIA NO CAMINHO</span><h1 th:text="${perfilPublico.nome()}"></h1><p th:text="${perfilPublico.instituicao()}"></p><span class="selo-reputacao" th:text="${perfilPublico.destaque()}"></span></div></div><article class="card apresentacao-publica" th:if="${apresentacao.id != null}"><div class="linha"><h2>Sobre mim</h2><span class="tag" th:if="${!#strings.isEmpty(turnoPerfil)}" th:text="${turnoPerfil}"></span></div><p th:if="${!#strings.isEmpty(apresentacao.curso)}"><b>Curso:</b> <span th:text="${apresentacao.curso}"></span></p><p class="preservar" th:if="${!#strings.isEmpty(apresentacao.sobre)}" th:text="${apresentacao.sobre}"></p></article><div class="grid tres perfil-metricas"><article class="card"><small>NOTA MÉDIA</small><strong th:text="${perfilPublico.quantidade() == 0 ? '—' : fmt.nota(perfilPublico.media()) + ' ★'}"></strong><span>De 1 a 5 estrelas</span></article><article class="card"><small>AVALIAÇÕES</small><strong th:text="${perfilPublico.quantidade()}"></strong><span>De quem realmente viajou junto</span></article><article class="card"><small>VIAGENS CONCLUÍDAS</small><strong th:text="${perfilPublico.viagens()}"></strong><span>Com presença confirmada</span></article></div><article class="card"><h2 th:text="${perfilPublico.quantidade() == 0 ? 'Cada viagem conta uma história.' : 'Reputação construída no caminho.'}"></h2><p th:text="${perfilPublico.quantidade() == 0 ? 'Esta pessoa ainda não recebeu avaliações.' : 'A nota reúne avaliações de companheiros de viagens concluídas. O perfil mostra a reputação, sem identificar os autores.'}"></p><p class="ajuda-campo">O destaque Bem avaliado aparece a partir de três avaliações e média de pelo menos 4,5.</p></article><details id="apresentacao" class="card editar-apresentacao" th:if="${podeEditarPerfil}" th:open="${apresentacao.id == null or apresentacaoAnterior != null}"><summary th:text="${apresentacao.id == null ? 'Completar meu perfil' : 'Editar minha apresentação'}"></summary><p>Conte um pouco sobre você. Estas informações ficam visíveis aos colegas com vínculo aprovado.</p><form th:action="@{/perfis/{id}/salvar(id=${usuario.id})}" method="post"><label>Curso (opcional)<input name="curso" maxlength="100" placeholder="Ex.: Ciência da Computação" th:value="${apresentacaoAnterior != null ? apresentacaoAnterior['curso'] : apresentacao.curso}"></label><label>Turno (opcional)<select name="turno" th:with="escolha=${apresentacaoAnterior != null ? apresentacaoAnterior['turno'] : apresentacao.turno}"><option value="" th:selected="${escolha == ''}">Prefiro não informar</option><option value="MANHA" th:selected="${escolha == 'MANHA'}">Manhã</option><option value="TARDE" th:selected="${escolha == 'TARDE'}">Tarde</option><option value="NOITE" th:selected="${escolha == 'NOITE'}">Noite</option><option value="INTEGRAL" th:selected="${escolha == 'INTEGRAL'}">Integral</option></select></label><label>Sobre mim (opcional)<textarea name="sobre" maxlength="300" placeholder="Como você costuma combinar suas viagens?" th:text="${apresentacaoAnterior != null ? apresentacaoAnterior['sobre'] : apresentacao.sobre}"></textarea></label><small>Até 300 caracteres. Evite colocar endereço residencial, documentos ou telefone.</small><button type="submit">Salvar apresentação</button></form><form th:if="${apresentacao.id != null}" th:action="@{/perfis/{id}/excluir(id=${usuario.id})}" method="post"><p>Remover a apresentação preserva sua conta, suas viagens e suas avaliações.</p><button class="perigo" type="submit">Remover apresentação</button></form></details></section>
+</main><script th:src="@{/js/app.js(v='gestao1')}"></script></body></html>

@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CompartiCar</title>
+<link rel="stylesheet" href="/css/app.css?v=azul1" th:href="@{/css/app.css(v='gestao1')}">
+</head>
+<body>
+<aside th:replace="~{fragmentos/navegacao :: lateral}"></aside>
+<main>
+<header>
+<div class="header-identidade">
+<strong>Seu caminho, compartilhado.</strong>
+<span>Mobilidade universitária</span>
+</div>
+<span class="tag">
+<svg class="icone" viewBox="0 0 24 24" aria-hidden="true">
+<path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/>
+<circle cx="12" cy="10" r="2.5"/>
+</svg>Recife · PE</span>
+</header>
+<div class="alerta sucesso" th:if="${sucesso}" th:text="${sucesso}">
+</div>
+<div class="alerta erro" role="alert" th:if="${erro}" th:text="${erro}">
+</div>
+
+<div class="cabecalho-pagina"><div><a class="voltar" th:href="${usuario.papel == 'ADMIN' ? '/admin/financeiro' : '/despesas'}" th:text="${usuario.papel == 'ADMIN' ? '← Financeiro' : '← Meus pagamentos'}"></a><span class="eyebrow">UMA CORRIDA, CONTAS CLARAS</span><h1 th:text="${'Corrida do grupo ' + demonstrativo.grupo}"></h1><p th:text="${'Responsável: ' + nomes[grupoFinanceiro.responsavel]}"></p></div><a class="button secundario" th:href="${usuario.papel == 'ADMIN' ? '/admin/viagens/' + demonstrativo.grupo : '/grupos/' + demonstrativo.grupo}">Ver viagem</a></div>
+<div class="resumo-cobranca"><div class="resumo-cobranca-principal"><span th:text="${financeiro.valorTitulo}"></span><strong th:text="${financeiro.total > 0 ? fmt.dinheiro(financeiro.valorPessoal) : '—'}"></strong><p th:text="${financeiro.situacao}"></p></div><div class="resumo-cobranca-detalhe"><span>Total da corrida</span><strong th:text="${financeiro.total > 0 ? fmt.dinheiro(financeiro.total) : 'Ainda não informado'}"></strong><small>Dividido entre quem realmente viajou.</small><a th:if="${#strings.startsWith(reciboCorrida,'anexo:')}" th:href="@{/comprovantes/{id}(id=${#strings.substring(reciboCorrida,6)},visualizar=true)}" target="_blank" rel="noopener">Ver comprovante da corrida →</a></div></div>
+<ol class="passos-financeiros"><li><span>1</span> Líder envia o recibo</li><li><span>2</span> Administrador aprova</li><li><span>3</span> Passageiros enviam comprovantes</li><li><span>4</span> Administrador confirma os pagamentos</li></ol>
+<section th:if="${demonstrativo.aprovacaoAdministrativa}">
+<div class="alerta erro" th:if="${demonstrativo.estado == 'RECUSADO' and versaoCorrida != null}"><b>O comprovante precisa de ajuste.</b><p th:text="${versaoCorrida.justificativaAnalise}"></p></div>
+<div class="alerta" th:if="${demonstrativo.estado == 'EM_ANALISE'}">O administrador está conferindo o recibo e o valor da corrida. Os pagamentos serão liberados depois da aprovação.</div>
+<div class="alerta" th:if="${demonstrativo.estado == 'REVISAO_NECESSARIA'}">A viagem foi revisada. O líder precisa atualizar o recibo e aguardar nova aprovação; os pagamentos anteriores continuam no histórico.</div>
+<div class="card financeiro-form" th:if="${podeEnviarCorrida and demonstrativo.estado != 'APROVADO' and demonstrativo.estado != 'QUITADO'}">
+<span class="eyebrow">PARA QUEM ORGANIZOU</span><h2>Quanto custou a corrida?</h2><p>Informe o total pago no Uber e anexe o recibo. O sistema calcula a parte de cada participante.</p>
+<form th:action="@{/despesas/enviar-corrida}" method="post" enctype="multipart/form-data" data-corrida-form th:attr="data-pessoas=${#lists.size(parcelasCorrida) > 0 ? #lists.size(parcelasCorrida) : #sets.size(envolvidos)}">
+<input type="hidden" name="id" th:value="${demonstrativo.id}"><input type="hidden" name="voltar" th:value="${'/despesas/' + demonstrativo.id}"><input type="hidden" name="comprovante" th:value="${reciboCorrida}">
+<div class="grid dois"><label>Valor total pago (R$)<input name="valor" type="number" min="0.01" step="0.01" required placeholder="Ex.: 60,00" data-total-corrida></label><div class="previa-parcela"><small>Parte aproximada por pessoa</small><strong data-previa-parcela>—</strong><span>A divisão final é exata, inclusive nos centavos.</span></div></div>
+<label>Recibo da corrida<input type="file" name="documento" accept=".pdf,.png,.jpg,.jpeg" th:required="${!#strings.startsWith(reciboCorrida,'anexo:')}"></label><small>PDF, PNG ou JPEG, até 5 MB. O administrador vai conferir este arquivo.</small>
+<details class="observacao-opcional"><summary>Adicionar uma observação</summary><label>Observação<textarea name="observacao" maxlength="1000" placeholder="Algum detalhe que ajude a conferir o recibo."></textarea></label></details><button type="submit">Enviar corrida para análise →</button>
+</form></div>
+<article class="card analise-financeira" th:if="${podeAnalisarFinanceiro and demonstrativo.estado == 'EM_ANALISE'}"><span class="eyebrow">ANÁLISE DO ADMINISTRADOR</span><h2>Conferir a corrida</h2><p>Abra o recibo e confira o total e a divisão abaixo.</p><a class="button secundario" th:href="@{/comprovantes/{id}(id=${#strings.substring(reciboCorrida,6)},visualizar=true)}" target="_blank" rel="noopener">Abrir recibo do Uber →</a>
+<form th:action="@{/despesas/analisar-corrida}" method="post"><input type="hidden" name="id" th:value="${demonstrativo.id}"><input type="hidden" name="versao" th:value="${versaoCorrida.id}"><input type="hidden" name="voltar" th:value="${'/despesas/' + demonstrativo.id}"><label>Decisão<select name="aprovar" data-decisao><option value="sim">Aprovar valor e comprovante</option><option value="nao">Recusar e pedir correção</option></select></label><label data-motivo-decisao>Motivo da recusa<textarea name="motivo" maxlength="1000" placeholder="Explique o que precisa ser corrigido."></textarea></label><button type="submit">Concluir análise da corrida</button></form></article>
+<article class="card" th:if="${!souLiderFinanceiro and demonstrativo.estado == 'AGUARDANDO_COMPROVANTE'}"><h2>Aguardando o responsável</h2><p>O líder ainda precisa enviar o valor e o recibo da corrida. Você verá sua parte depois disso.</p></article>
+<section class="card lista-participantes" th:if="${!#lists.isEmpty(parcelasCorrida)}"><div class="linha"><h2>Quanto fica para cada um</h2><span class="tag">Divisão igualitária</span></div><div class="linha-parcela" th:each="linha : ${parcelasCorrida}"><div class="avatar-mini" th:text="${#strings.substring(linha.nome,0,1)}"></div><div><b th:text="${linha.nome}"></b><small th:text="${linha.situacao}"></small></div><strong th:text="${fmt.dinheiro(linha.parcela)}"></strong></div></section>
+<section class="card financeiro-form" th:if="${podeEnviarPagamento}"><span class="eyebrow">SUA PRÓXIMA AÇÃO</span><h2>Já fez o pagamento?</h2><p>Pague fora do site e envie o comprovante do repasse. O administrador precisa aprovar para sua parte constar como paga.</p><form th:each="t : ${meusPagamentosSugeridos}" th:action="@{/despesas/enviar-pagamento}" method="post" enctype="multipart/form-data"><input type="hidden" name="id" th:value="${demonstrativo.id}"><input type="hidden" name="voltar" th:value="${'/despesas/' + demonstrativo.id}"><input type="hidden" name="recebedor" th:value="${t.recebedor()}"><input type="hidden" name="valor" th:value="${t.centavos() / 100.0}"><div class="destino-pagamento"><span>Enviar para <b th:text="${nomes[t.recebedor()]}"></b></span><strong th:text="${fmt.dinheiro(t.centavos())}"></strong></div><label>Comprovante do pagamento<input type="file" name="documento" accept=".pdf,.png,.jpg,.jpeg" required></label><small>PDF, PNG ou JPEG, até 5 MB.</small><button type="submit">Enviar meu comprovante →</button></form></section>
+<article class="card recibo-pessoal" th:each="p : ${pagamentosDaPessoa}"><div class="linha"><h3 th:text="${p.estado == 'EM_ANALISE' ? 'Seu pagamento está em análise' : (p.estado == 'CONFIRMADO' ? (p.analisadoEm == null ? 'Pagamento anterior preservado' : 'Pagamento aprovado') : 'Reenvie seu comprovante')}"></h3><strong th:text="${fmt.dinheiro(p.centavos)}"></strong></div><p th:if="${p.estado == 'EM_ANALISE'}">Aguarde o administrador. Enviar o arquivo não quita a dívida automaticamente.</p><p th:unless="${p.estado == 'EM_ANALISE'}" th:text="${p.justificativaAnalise}"></p><a th:if="${#strings.startsWith(p.comprovante,'anexo:') and (usuario.papel == 'ADMIN' or p.pagador == usuario.id or p.recebedor == usuario.id)}" th:href="@{/comprovantes/{id}(id=${#strings.substring(p.comprovante,6)},visualizar=true)}" target="_blank" rel="noopener">Ver meu comprovante →</a></article>
+<section class="card analise-financeira" th:if="${podeAnalisarFinanceiro and !#lists.isEmpty(pagamentosEmAnalise)}"><span class="eyebrow">ANÁLISE DO ADMINISTRADOR</span><h2>Conferir pagamentos</h2><article class="analise-pagamento" th:each="p : ${pagamentosEmAnalise}"><div class="linha"><h3 th:text="${nomes[p.pagador] + ' → ' + nomes[p.recebedor]}"></h3><strong th:text="${fmt.dinheiro(p.centavos)}"></strong></div><a class="button secundario" th:href="@{/comprovantes/{id}(id=${#strings.substring(p.comprovante,6)},visualizar=true)}" target="_blank" rel="noopener">Abrir comprovante do pagamento →</a><form th:action="@{/despesas/analisar-pagamento}" method="post"><input type="hidden" name="id" th:value="${p.id}"><input type="hidden" name="voltar" th:value="${'/despesas/' + demonstrativo.id}"><label>Decisão<select name="aprovar" data-decisao><option value="sim">Aprovar pagamento</option><option value="nao">Recusar e pedir outro comprovante</option></select></label><label data-motivo-decisao>Motivo da recusa<textarea name="motivo" maxlength="1000"></textarea></label><button type="submit">Concluir análise do pagamento</button></form></article></section>
+<div class="card quitado-financeiro" th:if="${demonstrativo.estado == 'QUITADO'}"><span>✓</span><h2>Tudo certo com esta corrida.</h2><p>Os valores estão acertados e não há comprovantes pendentes de análise.</p></div>
+<details class="card historico-financeiro"><summary>Comprovantes e decisões anteriores</summary><article th:each="v : ${versoes}"><h3 th:text="${'Envio ' + v.numero}"></h3><p th:if="${!#strings.isEmpty(v.resultadoAnalise)}" th:text="${v.resultadoAnalise + ' · ' + fmt.data(v.analisadaEm)}"></p><p th:text="${v.justificativaAnalise}"></p><div th:each="x : ${despesas}" th:if="${x.versao == v.id}"><span th:text="${fmt.dinheiro(x.centavos)}"></span> · <a th:if="${#strings.startsWith(x.comprovante,'anexo:')}" th:href="@{/comprovantes/{id}(id=${#strings.substring(x.comprovante,6)},visualizar=true)}" target="_blank" rel="noopener">Ver recibo</a></div></article><article th:each="p : ${acertos}"><b th:text="${nomes[p.pagador] + ' · ' + fmt.dinheiro(p.centavos)}"></b><p th:text="${p.estado + ' · ' + p.justificativaAnalise}"></p><a th:if="${#strings.startsWith(p.comprovante,'anexo:') and (usuario.papel == 'ADMIN' or p.pagador == usuario.id or p.recebedor == usuario.id)}" th:href="@{/comprovantes/{id}(id=${#strings.substring(p.comprovante,6)},visualizar=true)}" target="_blank" rel="noopener">Ver comprovante</a></article></details>
+<details class="card" th:if="${podeEnviarCorrida and (demonstrativo.estado == 'APROVADO' or demonstrativo.estado == 'QUITADO')}"><summary>Corrigir o recibo ou valor da corrida</summary><p>A correção exige nova aprovação. Pagamentos confirmados serão preservados e considerados no novo saldo.</p><form th:action="@{/despesas/enviar-corrida}" method="post" enctype="multipart/form-data"><input type="hidden" name="id" th:value="${demonstrativo.id}"><input type="hidden" name="voltar" th:value="${'/despesas/' + demonstrativo.id}"><input type="hidden" name="comprovante" th:value="${reciboCorrida}"><label>Total correto (R$)<input name="valor" type="number" min="0.01" step="0.01" required></label><label>Substituir recibo<input type="file" name="documento" accept=".pdf,.png,.jpg,.jpeg"></label><button>Enviar correção para análise</button></form></details>
+</section>
+<section th:unless="${demonstrativo.aprovacaoAdministrativa}"><article class="card financeiro-form" th:if="${podeEnviarCorrida}"><h2>Enviar recibo para aprovação do administrador</h2><p>Informe o total e envie o recibo para usar a divisão igualitária e a confirmação por comprovantes. Pagamentos anteriores serão preservados.</p><form th:action="@{/despesas/enviar-corrida}" method="post" enctype="multipart/form-data"><input type="hidden" name="id" th:value="${demonstrativo.id}"><input type="hidden" name="voltar" th:value="${'/despesas/' + demonstrativo.id}"><label>Valor total pago (R$)<input name="valor" type="number" min="0.01" step="0.01" required></label><label>Recibo da corrida<input type="file" name="documento" accept=".pdf,.png,.jpg,.jpeg" required></label><button type="submit">Enviar corrida para análise →</button></form></article><p class="alerta">Este é um registro anterior à aprovação por comprovantes. Seu histórico e pagamentos foram preservados.</p><details class="card"><summary>Consultar detalhes e ações do registro anterior</summary><div class="linha">
+<h1 th:text="${'Despesas do grupo ' + demonstrativo.grupo}">
+</h1>
+<span class="tag" th:text="${demonstrativo.estado}">
+</span>
+</div>
+<p>As parcelas pertencem a uma versão. Acertos confirmados são preservados nas revisões.</p>
+<div class="grid dois">
+<section class="card">
+<h2>Saldos vigentes</h2>
+<p>Positivo: tem a receber. Negativo: tem a pagar.</p>
+<div class="item linha" th:each="s : ${saldos}">
+<b th:text="${nomes[s.key]}">
+</b>
+<strong th:text="${fmt.dinheiro(s.value)}">
+</strong>
+</div>
+</section>
+<section class="card">
+<h2>Proposta de acertos</h2>
+<p class="vazio" th:if="${#lists.isEmpty(transferencias)}">Nenhuma transferência sugerida.</p>
+<div class="item" th:each="t : ${transferencias}">
+<b th:text="${nomes[t.pagador()] + ' → ' + nomes[t.recebedor()]}">
+</b>
+<p th:text="${fmt.dinheiro(t.centavos())}">
+</p>
+</div>
+</section>
+</div>
+<section th:if="${demonstrativo.proposta != null}">
+<details class="card" open>
+<summary>Adicionar despesa à proposta</summary>
+<form th:action="@{/despesas/adicionar}" method="post" enctype="multipart/form-data">
+<input type="hidden" name="voltar" th:value="${'/despesas/' + demonstrativo.id}">
+<input type="hidden" name="id" th:value="${demonstrativo.id}">
+<input type="hidden" name="chave" th:value="${chave}">
+<label>Descrição<input name="descricao" type="text" required maxlength="200">
+</label>
+<label>Valor total (R$)<input name="valor" type="number" required min="0.01" step="0.01">
+</label>
+<label>Comprovante da despesa: referência ou link<textarea name="comprovante" >
+</textarea>
+</label>
+<label>Enviar comprovante (PDF, PNG ou JPEG; até 5 MB)<input type="file" name="documento" accept=".pdf,.png,.jpg,.jpeg">
+</label>
+<fieldset>
+<legend>Quem adiantou o pagamento? Informe os valores em reais.</legend>
+<label th:each="id : ${envolvidos}">
+<span th:text="${nomes.get(id)}">
+</span>
+<input type="number" min="0" step="0.01" th:name="${'pagamento_' + id}" placeholder="0,00">
+</label>
+</fieldset>
+<button>Adicionar despesa</button>
+</form>
+</details>
+<div class="acoes">
+<form th:action="@{/despesas/submeter}" method="post" enctype="multipart/form-data">
+<input type="hidden" name="voltar" th:value="${'/despesas/' + demonstrativo.id}">
+<input type="hidden" name="id" th:value="${demonstrativo.id}">
+<button>Enviar proposta para aprovação</button>
+</form>
+<form th:action="@{/despesas/retirar}" method="post" enctype="multipart/form-data">
+<input type="hidden" name="voltar" th:value="${'/despesas/' + demonstrativo.id}">
+<input type="hidden" name="id" th:value="${demonstrativo.id}">
+<button class="perigo">Retirar proposta pendente</button>
+</form>
+</div>
+<article class="card">
+<h3>Aprovar a versão proposta</h3>
+<form th:action="@{/despesas/aprovar}" method="post" enctype="multipart/form-data">
+<input type="hidden" name="voltar" th:value="${'/despesas/' + demonstrativo.id}">
+<input type="hidden" name="id" th:value="${demonstrativo.id}">
+<input type="hidden" name="versao" th:value="${demonstrativo.proposta}">
+<label>Resposta<select name="aprovar" required>
+<option value="sim">Aprovar</option>
+<option value="nao">Contestar</option>
+</select>
+</label>
+<label>Motivo da contestação<textarea name="motivo" >
+</textarea>
+</label>
+<button>Registrar resposta</button>
+</form>
+</article>
+</section>
+<details class="card" th:if="${demonstrativo.proposta == null}">
+<summary>Revisar despesas ou adotar registro corrigido</summary>
+<form th:action="@{/despesas/revisar}" method="post" enctype="multipart/form-data">
+<input type="hidden" name="voltar" th:value="${'/despesas/' + demonstrativo.id}">
+<input type="hidden" name="id" th:value="${demonstrativo.id}">
+<label>Motivo da revisão<textarea name="motivo" required >
+</textarea>
+</label>
+<button>Abrir nova versão</button>
+</form>
+</details>
+<h2>Versões e parcelas</h2>
+<article class="card" th:each="v : ${versoes}">
+<div class="linha">
+<h3 th:text="${'Versão ' + v.numero}">
+</h3>
+<span class="tag" th:text="${v.id == demonstrativo.vigente ? 'VIGENTE' : (v.id == demonstrativo.proposta ? 'PROPOSTA' : 'HISTÓRICO')}">
+</span>
+</div>
+<p th:text="${v.motivo}">
+</p>
+<div class="item" th:each="x : ${despesas}" th:if="${x.versao == v.id}">
+<div class="linha">
+<b th:text="${x.descricao}">
+</b>
+<strong th:text="${fmt.dinheiro(x.centavos)}">
+</strong>
+</div>
+<p class="preservar" th:text="${x.comprovante}">
+</p>
+<a th:if="${x.comprovante != null and #strings.startsWith(x.comprovante, 'anexo:')}" th:href="@{/comprovantes/{id}(id=${#strings.substring(x.comprovante,6)})}">Baixar comprovante</a>
+<small th:each="a : ${adiantamentos}" th:if="${a.despesa == x.id}" th:text="${nomes[a.estudante] + ' adiantou ' + fmt.dinheiro(a.centavos) + ' · '}">
+</small>
+<form th:action="@{/despesas/remover}" method="post" enctype="multipart/form-data">
+<input type="hidden" name="voltar" th:value="${'/despesas/' + demonstrativo.id}">
+<input type="hidden" name="id" th:value="${x.id}">
+<button class="perigo" th:if="${v.id == demonstrativo.proposta}">Remover da proposta</button>
+</form>
+<details th:if="${v.id == demonstrativo.proposta}">
+<summary>Corrigir valor e adiantamentos</summary>
+<form th:action="@{/despesas/corrigir}" method="post" enctype="multipart/form-data">
+<input type="hidden" name="id" th:value="${x.id}">
+<input type="hidden" name="voltar" th:value="${'/despesas/' + demonstrativo.id}">
+<label>Descrição<input name="descricao" th:value="${x.descricao}" required>
+</label>
+<label>Valor total (R$)<input type="number" name="valor" min="0.01" step="0.01" th:value="${x.centavos / 100.0}" required>
+</label>
+<label>Comprovante<textarea name="comprovante" th:text="${x.comprovante}">
+</textarea>
+</label>
+<label>Substituir comprovante<input type="file" name="documento" accept=".pdf,.png,.jpg,.jpeg">
+</label>
+<p>Preencha todos os adiantamentos da despesa corrigida. Pagadores históricos desta despesa podem ser preservados mesmo após correção de presença.</p>
+<label th:each="id : ${envolvidos}">
+<span th:text="${nomes.get(id)}">
+</span>
+<input type="number" min="0" step="0.01" th:name="${'pagamento_' + id}">
+</label>
+<button>Salvar correção</button>
+</form>
+</details>
+</div>
+<h4>Parcelas calculadas</h4>
+<p th:each="p : ${parcelas}" th:if="${p.versao == v.id}" th:text="${nomes[p.estudante] + ': ' + fmt.dinheiro(p.centavos)}">
+</p>
+<h4>Aprovações</h4>
+<p th:each="voto : ${votos}" th:if="${voto.alvo == v.id}" th:text="${nomes[voto.estudante] + ': ' + voto.estado + ' ' + voto.motivo}">
+</p>
+</article>
+<h2>Registrar pagamento feito fora do site</h2>
+<article class="card">
+<form th:action="@{/despesas/acerto}" method="post" enctype="multipart/form-data">
+<input type="hidden" name="voltar" th:value="${'/despesas/' + demonstrativo.id}">
+<input type="hidden" name="id" th:value="${demonstrativo.id}">
+<label>Quem recebeu?<select name="recebedor" required>
+<option th:each="id : ${envolvidos}" th:if="${id != usuario.id}" th:value="${id}" th:text="${nomes.get(id)}">
+</option>
+</select>
+</label>
+<label>Valor pago (R$)<input name="valor" type="number" required min="0.01" step="0.01">
+</label>
+<button>Registrar acerto para confirmação</button>
+</form>
+</article>
+<h2>Histórico de acertos</h2>
+<article class="card" th:each="a : ${acertos}">
+<h3 th:text="${nomes[a.pagador] + ' → ' + nomes[a.recebedor]}">
+</h3>
+<strong th:text="${fmt.dinheiro(a.centavos)}">
+</strong>
+<span class="tag" th:text="${a.estado}">
+</span>
+<p th:text="${'Prazo: ' + fmt.data(a.prazo)}">
+</p>
+<p th:if="${a.pediuEstorno != null}" th:text="${'Estorno solicitado por ' + nomes[a.pediuEstorno]}">
+</p>
+<form th:action="@{/despesas/decidir}" method="post" enctype="multipart/form-data">
+<input type="hidden" name="voltar" th:value="${'/despesas/' + demonstrativo.id}">
+<input type="hidden" name="id" th:value="${a.id}">
+<label>Ação<select name="decisao" required>
+<option value="confirmar">Confirmar recebimento</option>
+<option value="rejeitar">Rejeitar recebimento</option>
+<option value="cancelar">Cancelar meu acerto pendente</option>
+<option value="pedir-estorno">Solicitar estorno</option>
+<option value="aceitar-estorno">Aceitar estorno solicitado pela outra parte</option>
+<option value="recusar-estorno">Recusar estorno</option>
+</select>
+</label>
+<button>Aplicar</button>
+</form>
+<details>
+<summary>Solicitar mediação de pagamento expirado ou rejeitado</summary>
+<form th:action="@{/despesas/mediacao-acerto}" method="post" enctype="multipart/form-data">
+<input type="hidden" name="id" th:value="${a.id}">
+<input type="hidden" name="voltar" th:value="${'/despesas/' + demonstrativo.id}">
+<label>Motivo<textarea name="motivo" required maxlength="2000">
+</textarea>
+</label>
+<label>Referência do comprovante<textarea name="comprovante">
+</textarea>
+</label>
+<label>Comprovante do pagamento<input type="file" name="documento" accept=".pdf,.png,.jpg,.jpeg">
+</label>
+<button>Solicitar mediação</button>
+</form>
+</details>
+</article>
+<details class="card">
+<summary>Contestação e mediação</summary>
+<p th:text="${demonstrativo.mediacao}">
+</p>
+<p th:text="${'Prazo atual: ' + fmt.data(demonstrativo.prazo)}">
+</p>
+<form th:action="@{/despesas/mediacao}" method="post" enctype="multipart/form-data">
+<input type="hidden" name="voltar" th:value="${'/despesas/' + demonstrativo.id}">
+<input type="hidden" name="id" th:value="${demonstrativo.id}">
+<label>Motivo e comprovantes para mediação<textarea name="motivo" required >
+</textarea>
+</label>
+<button>Solicitar mediação após 48 horas</button>
+</form>
+<form th:action="@{/despesas/reabrir}" method="post" enctype="multipart/form-data">
+<input type="hidden" name="voltar" th:value="${'/despesas/' + demonstrativo.id}">
+<input type="hidden" name="id" th:value="${demonstrativo.id}">
+<button class="secundario">Solicitar reabertura de disputa arquivada</button>
+</form>
+<section th:if="${demonstrativo.acertoEmMediacao != null}">
+<h3>Mediação de acerto</h3>
+<p th:text="${demonstrativo.comprovanteMediacao}">
+</p>
+<a th:if="${#strings.startsWith(demonstrativo.comprovanteMediacao, 'anexo:')}" th:href="@{/comprovantes/{id}(id=${#strings.substring(demonstrativo.comprovanteMediacao,6)})}">Baixar comprovante</a>
+<form th:action="@{/despesas/responder-mediacao}" method="post">
+<input type="hidden" name="id" th:value="${demonstrativo.id}">
+<input type="hidden" name="voltar" th:value="${'/despesas/' + demonstrativo.id}">
+<label>Resposta à proposta<select name="aprovar">
+<option value="sim">Concordo em reabrir o acerto</option>
+<option value="nao">Discordo</option>
+</select>
+</label>
+<label>Motivo da discordância<textarea name="motivo">
+</textarea>
+</label>
+<button>Responder proposta</button>
+</form>
+<p>Com acordo das duas partes, o acerto volta a ficar pendente. O recebedor precisa confirmar separadamente o pagamento.</p>
+</section>
+<p>Arquivar uma disputa não significa quitação. O administrador não confirma pagamentos em nome dos participantes.</p>
+</details>
+<footer>CompartiCar · Projeto acadêmico · O transporte e os pagamentos são realizados fora da plataforma.</footer>
+</details></section>
+</main>
+<script th:src="@{/js/app.js(v='gestao1')}">
+</script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org"><body>
+<fieldset th:fragment="campo(link, atual)" data-prova-vinculo th:attr="data-prova-atual=${atual}">
+  <legend>Comprovante de matrícula</legend>
+  <p class="ajuda-campo">Este documento comprova que você estuda na instituição informada. Envie um arquivo ou informe o link: uma opção é suficiente.</p>
+  <p class="ajuda-campo" th:if="${atual}">Seu comprovante atual será mantido se você não enviar outro arquivo nem informar outro link.</p>
+  <label>Enviar arquivo (PDF, PNG ou JPEG; até 5 MB)
+    <input type="file" name="documento" accept=".pdf,.png,.jpg,.jpeg" data-prova-arquivo aria-describedby="orientacao-prova">
+  </label>
+  <details th:open="${link != null and !#strings.isEmpty(link)}">
+    <summary>Ou informar um link do documento</summary>
+    <label>Link do comprovante
+      <input type="url" name="comprovante" maxlength="2000" placeholder="https://..." th:value="${link}" data-prova-link aria-describedby="orientacao-prova">
+    </label>
+    <p class="ajuda-campo">Confira se o administrador consegue abrir o documento pelo link.</p>
+  </details>
+  <p id="orientacao-prova" class="ajuda-campo" role="status" data-prova-status>Se escolher o arquivo, não precisa preencher o link.</p>
+</fieldset>
+</body></html>

@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CompartiCar</title>
+<link rel="stylesheet" href="/css/app.css?v=azul1" th:href="@{/css/app.css(v='gestao1')}">
+<link rel="stylesheet" th:href="@{/vendor/leaflet/leaflet.css}">
+</head>
+<body>
+<aside th:replace="~{fragmentos/navegacao :: lateral}"></aside>
+<main>
+<header>
+<div class="header-identidade">
+<strong>Seu caminho, compartilhado.</strong>
+<span>Mobilidade universitária</span>
+</div>
+<span class="tag">
+<svg class="icone" viewBox="0 0 24 24" aria-hidden="true">
+<path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/>
+<circle cx="12" cy="10" r="2.5"/>
+</svg>Recife · PE</span>
+</header>
+<div class="alerta sucesso" th:if="${sucesso}" th:text="${sucesso}">
+</div>
+<div class="alerta erro" role="alert" th:if="${erro}" th:text="${erro}">
+</div>
+<section th:if="${pagina == 'situacao'}" aria-labelledby="titulo-situacao">
+<span class="eyebrow">SITUAÇÃO DO CADASTRO</span>
+<h1 id="titulo-situacao" th:text="${usuario.vinculo == 'REJEITADO' ? 'Seu comprovante precisa de ajuste' : 'Aguardando aprovação do vínculo'}"></h1>
+<article class="card">
+<p th:text="${'Olá, ' + usuario.nome + '.'}"></p>
+<p class="alerta" role="status" th:text="${orientacaoVinculo}"></p>
+<p>Seu login permite acompanhar a análise e corrigir seus dados. Novas viagens, grupos, chat, favoritos e listas pessoais ficam disponíveis após a aprovação.</p>
+<div th:if="${usuario.vinculo == 'REJEITADO'}">
+<h2>Motivo da rejeição</h2>
+<p class="preservar" th:text="${usuario.justificativa}"></p>
+<p>Corrija os dados ou envie outro comprovante em Minha conta. Ao salvar, o vínculo volta para análise.</p>
+</div>
+<ol th:unless="${usuario.vinculo == 'REJEITADO'}">
+<li>Cadastro recebido.</li>
+<li>Comprovante aguardando análise de um administrador.</li>
+<li>Após a aprovação, as funcionalidades serão liberadas.</li>
+</ol>
+<div class="acoes">
+<a class="button" th:href="@{/conta}">Conferir dados e comprovante</a>
+<a class="button secundario" th:href="@{/painel}">Atualizar situação</a>
+</div>
+<p>Após a aprovação, clique em Atualizar situação. Não é necessário criar outra conta.</p>
+</article>
+<article class="card" th:if="${acessoHistoricoViagens}">
+<h2>Pendências e histórico de viagens anteriores</h2>
+<p>A reanálise do vínculo não apaga seu histórico nem impede resolver obrigações anteriores. Novas viagens continuam bloqueadas até a aprovação.</p>
+<div class="acoes"><a class="button secundario" th:href="@{/despesas}">Consultar acertos anteriores</a><a class="button secundario" th:href="@{/avaliacoes}">Consultar avaliações anteriores</a></div>
+<p th:each="g : ${viagensAnteriores}"><a th:href="@{/grupos/{id}(id=${g.id})}" th:text="${'Registro e pendências do grupo ' + g.id}"></a></p>
+</article>
+</section>
+<section th:if="${pagina == 'painel'}">
+<div class="hero hero-resumo"><div class="hero-copy"><span class="eyebrow">SUA PRÓXIMA SAÍDA</span><h1 th:text="${'Olá, ' + usuario.nome + '.'}"></h1><p>Organize o encontro, acompanhe o grupo e converse com quem vai com você.</p><div class="acoes"><a class="button" href="/intencoes">Planejar viagem</a><a class="button secundario" href="/grupos">Encontrar grupo</a></div></div></div>
+<h2>Viagens para acompanhar</h2>
+<p class="vazio" th:if="${#lists.isEmpty(proximasViagens)}">Você ainda não tem uma viagem em formação ou em andamento. Planeje uma viagem para organizar um grupo ou procure uma vaga disponível.</p>
+<div class="grid dois"><article class="card" th:each="g : ${proximasViagens}"><h3 th:text="${'Grupo ' + g.id}"></h3><p th:text="${'Saída: ' + fmt.data(g.saida)}"></p><span class="tag" th:text="${g.estado}"></span><div class="acoes"><a class="button" th:href="@{/grupos/{id}(id=${g.id})}">Ver plano e pendências</a><a class="button secundario" th:href="@{/grupos/{id}(id=${g.id})} + '#chat'">Abrir chat</a></div></article></div>
+<div class="grid tres metricas">
+<article class="card">
+<span class="eyebrow">TRAJETOS SALVOS</span>
+<strong class="numero" th:text="${#lists.size(minhasIntencoes)}">
+</strong>
+<a href="/intencoes">Ver meus trajetos →</a>
+</article>
+<article class="card">
+<span class="eyebrow">MEUS GRUPOS</span>
+<strong class="numero" th:text="${#lists.size(meusGrupos)}">
+</strong>
+<a href="/grupos">Explorar grupos →</a>
+</article>
+<article class="card">
+<span class="eyebrow">MEU VÍNCULO</span>
+<h3 th:text="${usuario.vinculo}">
+</h3>
+<a href="/conta">Ver minha conta →</a>
+</article>
+</div>
+<h2>Avisos da plataforma</h2>
+<p th:if="${#lists.isEmpty(avisos)}" class="vazio">Nenhum aviso publicado por enquanto.</p>
+<article class="card" th:each="a : ${avisos}">
+<h3 th:text="${a.titulo}">
+</h3>
+<p class="preservar" th:text="${a.conteudo}">
+</p>
+</article>
+</section>
+<section th:if="${pagina == 'intencoes'}" class="pagina-planejamento" th:with="fp=${formPlanejamento}">
+<div class="cabecalho-pagina"><div><span class="eyebrow">DE UM ENDEREÇO A NOVAS COMPANHIAS</span><h1>Qual é o próximo destino?</h1><p>Informe de onde sai e para onde vai. O mapa calcula o percurso e o tempo; o carro busca cada pessoa na sua parada.</p></div><a class="button secundario" href="/grupos">Encontrar uma vaga →</a></div>
+<form id="novo-planejamento" class="form-planejamento" th:action="@{/grupos/criar-endereco}" method="post" data-rota-form data-planejar>
+<input type="hidden" name="voltar" value="/intencoes"><input type="hidden" name="id" th:value="${fp.get('id')}"><input type="hidden" name="desvio" value="0">
+<div class="planejamento-layout"><div class="planejamento-campos">
+<section class="card etapa-planejamento"><div class="titulo-etapa"><span class="passo">01</span><div><h2>Desenhe seu caminho</h2><p>Um endereço completo ajuda a encontrar o ponto certo.</p></div></div>
+<div class="percurso-form">
+<div data-ponto-inicial th:attr="data-lat-inicial=${fp.get('origemEnderecoLatitude')},data-lon-inicial=${fp.get('origemEnderecoLongitude')}"><div th:replace="~{fragmentos/enderecos :: campo('Onde o carro vai sair?', 'origemEndereco', ${fp.get('origemEndereco')})}"></div><select class="escolher-favorito" data-favorito-para="origemEndereco" aria-label="Usar favorito como partida" th:if="${!#lists.isEmpty(favoritosPlanejamento)}"><option value="">Usar um local favorito…</option><option th:each="f : ${favoritosPlanejamento}" th:value="${f.endereco}" th:text="${f.nome}"></option></select></div>
+<div data-ponto-inicial th:attr="data-lat-inicial=${fp.get('destinoEnderecoLatitude')},data-lon-inicial=${fp.get('destinoEnderecoLongitude')}"><div th:replace="~{fragmentos/enderecos :: campo('Para onde vocês vão?', 'destinoEndereco', ${fp.get('destinoEndereco')})}"></div><select class="escolher-favorito" data-favorito-para="destinoEndereco" aria-label="Usar favorito como destino" th:if="${!#lists.isEmpty(favoritosPlanejamento)}"><option value="">Usar um local favorito…</option><option th:each="f : ${favoritosPlanejamento}" th:value="${f.endereco}" th:text="${f.nome}"></option></select></div>
+</div><div class="consulta-percurso"><button type="button" class="secundario" data-rota-preview>Buscar endereços e calcular rota</button></div><p data-status-rota role="status" class="status-percurso">Digite os endereços. Se houver mais de um resultado, escolha o local correto nas sugestões.</p>
+</section>
+<section class="card etapa-planejamento"><div class="titulo-etapa"><span class="passo">02</span><div><h2>Quando vamos?</h2><p data-hora-servidor>Horário de Recife · atualizado ao publicar.</p></div></div>
+<div class="escolhas-horario"><label><input type="radio" name="quando" value="agora" th:checked="${fp.get('quando') != 'agendar'}"><span><b>Sair agora</b><small>Formar o grupo e combinar a saída</small></span></label><label><input type="radio" name="quando" value="agendar" th:checked="${fp.get('quando') == 'agendar'}"><span><b>Agendar</b><small>Escolher dia e horário</small></span></label></div>
+<label data-campo-agendamento>Dia e horário da saída<input name="saidaMarcada" type="datetime-local" th:value="${fp.get('saidaMarcada')}"></label>
+<div class="grid dois"><label>Tempo para reunir o grupo<select name="janela"><option value="15" th:selected="${fp.get('janela') == '15'}">Até 15 minutos</option><option value="30" th:selected="${fp.get('janela') == '30'}">Até 30 minutos</option><option value="60" th:selected="${fp.get('janela') == '60'}">Até 1 hora</option></select></label><label th:if="${grupoDoPlano == null}">Pessoas, contando você<select name="capacidade"><option value="2">2 pessoas</option><option value="3">3 pessoas</option><option value="4" selected>4 pessoas</option></select></label></div>
+<p class="nota-rateio">Pessoas com embarque a até 3 km da sua saída podem pedir vaga. O mapa recalcula a rota quando alguém entra. As despesas são divididas igualmente entre quem foi.</p></section>
+</div>
+<aside class="resumo-planejamento resumo-com-mapa"><div class="resumo-topo"><span class="eyebrow">SEU CAMINHO, COMPARTILHADO</span><h2>O mapa faz as contas.</h2></div><div class="mapa mapa-planejamento" data-mapa-preview></div><div class="resumo-corpo"><div class="resumo-percurso"><div><small>SAÍDA</small><strong data-resumo-origem>Onde começa?</strong></div><div><small>DESTINO</small><strong data-resumo-destino>Para onde vamos?</strong></div></div><div class="resumo-tempo"><strong data-resumo-tempo>Rota a calcular</strong><span data-resumo-chegada>O tempo e a chegada aparecem aqui, sem você precisar adivinhar.</span></div><p th:if="${grupoDoPlano == null}">Ao publicar, você organiza o grupo e aceita os pedidos de vaga. Cada pessoa confirma a rota antes de sair.</p><p th:if="${grupoDoPlano != null}">Salvar as alterações atualiza sua disponibilidade. Os participantes precisam confirmar o plano novamente.</p><button type="submit" class="publicar-viagem" th:if="${grupoDoPlano == null}">Publicar viagem →</button><button type="submit" class="salvar-trajeto" th:formaction="@{/intencoes/salvar}" data-salvar-trajeto th:text="${planoEmEdicao != null ? 'Salvar alterações do trajeto' : 'Salvar trajeto para depois'}"></button><a th:if="${grupoDoPlano != null}" class="button salvar-trajeto" th:href="@{/grupos/{id}(id=${grupoDoPlano.id})}">Abrir grupo desta viagem</a></div></aside>
+</div></form>
+<div class="titulo-lista"><div><span class="eyebrow">SUAS INTENÇÕES DE VIAGEM</span><h2>Trajetos salvos</h2></div><span class="contador" th:text="${#lists.size(minhasIntencoes)}"></span></div><p class="vazio" th:if="${#lists.isEmpty(minhasIntencoes)}">Seus trajetos aparecerão aqui. Você pode retomá-los e ajustar os horários quando quiser.</p>
+<div class="grid dois"><article class="card trajeto-salvo" th:each="i : ${minhasIntencoes}" th:with="g=${gruposDasIntencoes[i.id]}">
+<div class="linha"><span class="tag" th:text="${i.estado == 'CANCELADA' ? 'Cancelado' : (i.fim.isBefore(instanteAtual) ? 'Prazo encerrado' : 'Trajeto salvo')}"></span><small th:text="${fmt.data(i.inicio) + ' — ' + fmt.data(i.fim)}"></small></div><div class="percurso-cartao"><div><small>PARTIDA</small><strong th:text="${locais[i.origem]}"></strong></div><div><small>DESTINO</small><strong th:text="${locais[i.destino]}"></strong></div></div><div class="acoes"><a th:if="${g != null}" class="button" th:href="@{/grupos/{id}(id=${g.id})}">Abrir grupo desta viagem</a><a class="button secundario" th:href="@{/intencoes(intencao=${i.id})} + '#novo-planejamento'" th:text="${g == null ? 'Retomar este trajeto' : 'Ajustar meu trajeto'}"></a><form th:if="${g == null and i.estado == 'ATIVA'}" th:action="@{/intencoes/cancelar}" method="post"><input type="hidden" name="id" th:value="${i.id}"><input type="hidden" name="voltar" value="/intencoes"><button class="link">Cancelar intenção</button></form></div></article></div>
+</section>
+<section th:if="${pagina == 'grupos'}" class="pagina-grupos">
+<div class="cabecalho-pagina"><div><span class="eyebrow">ENCONTRE QUEM VAI COM VOCÊ</span><h1>Grupos de viagem</h1><p>Veja seus grupos ou peça uma vaga em outra viagem. Para participar, basta informar seu embarque e horário.</p></div><a class="button" href="/intencoes">Planejar uma viagem +</a></div>
+<nav class="atalhos-grupos" aria-label="Seções dos grupos"><a href="#meus-grupos">Meus grupos e pedidos <span th:text="${#lists.size(gruposDoUsuario)}"></span></a><a href="#outras-viagens">Encontrar uma vaga <span th:text="${#lists.size(outrosGrupos)}"></span></a></nav>
+<div id="meus-grupos"></div>
+<h2>Meus grupos e pedidos</h2><p class="vazio" th:if="${#lists.isEmpty(gruposDoUsuario)}">Você ainda não criou um grupo nem pediu uma vaga.</p>
+<div class="grid dois"><th:block th:each="g : ${gruposDoUsuario}"><article th:replace="~{fragmentos/enderecos :: grupo(${g})}"></article></th:block></div>
+<h2 id="outras-viagens">Uma vaga no seu caminho</h2><p>Somente viagens abertas aparecem aqui. O carro pode buscar você se seu embarque ficar a até 3 km da saída.</p>
+<details class="card filtro-proximidade"><summary>Buscar saídas próximas do meu endereço</summary>
+<div th:replace="~{fragmentos/enderecos :: campo('Meu ponto de referência', 'buscaEndereco', '')}"></div>
+<p class="tag">Até 3 km em linha reta da saída</p>
+<div class="acoes"><button type="button" data-filtrar-proximos>Filtrar por proximidade</button><button type="button" class="secundario" data-limpar-proximos>Mostrar todas</button></div>
+<small>Compara a distância em linha reta entre seu ponto e a saída do grupo. Não mede o desvio do carro nem a distância pelas ruas.</small><p data-status-filtro role="status"></p></details>
+<div class="vazio vazio-viagens" th:if="${#lists.isEmpty(outrosGrupos)}"><h3>Nenhuma viagem aberta por enquanto.</h3><p>Você pode publicar a sua e encontrar companhia para o percurso.</p><a class="button" href="/intencoes">Planejar minha viagem →</a></div>
+<div class="sugestoes-habituais" th:if="${#lists.isEmpty(outrosGrupos) and !#lists.isEmpty(trajetosFrequentes)}"><span class="eyebrow">UM TRAJETO QUE VOCÊ JÁ PLANEJOU</span><h3>Quer repetir este caminho?</h3><article class="card" th:each="i : ${trajetosFrequentes}"><p th:text="${locais[i.origem] + ' → ' + locais[i.destino]}"></p><a class="button secundario" th:href="@{/intencoes(intencao=${i.id},repetir=true)}">Planejar novamente</a></article></div>
+<div class="grid dois"><th:block th:each="g : ${outrosGrupos}"><article th:replace="~{fragmentos/enderecos :: grupo(${g})}"></article></th:block></div><details class="historico-viagens" th:if="${!#lists.isEmpty(historicoGrupos)}"><summary>Meu histórico de viagens</summary><p>Seus grupos encerrados, cancelados ou expirados ficam guardados aqui.</p><div class="grid dois"><th:block th:each="g : ${historicoGrupos}"><article th:replace="~{fragmentos/enderecos :: grupo(${g})}"></article></th:block></div></details>
+</section>
+<section th:if="${pagina == 'pessoais'}" class="pagina-favoritos">
+<span class="eyebrow">TUDO À MÃO</span>
+<h1>Meu espaço</h1>
+<input class="pesquisa" type="search" placeholder="Pesquisar favoritos" aria-label="Pesquisar favoritos" data-pesquisa>
+<h2>Locais favoritos</h2>
+<p>Salve os endereços que você usa mais: casa, faculdade ou trabalho. Use qualquer favorito para preencher sua próxima viagem.</p>
+<details class="card">
+<summary>+ Salvar um novo local</summary>
+<form th:action="@{/favoritos/salvar}" method="post" enctype="multipart/form-data">
+<input type="hidden" name="voltar" value="/pessoais">
+<label>Nome<input name="nome" type="text" required maxlength="60">
+</label>
+<label>Endereço<input name="endereco" type="text" required maxlength="250">
+</label>
+
+<button type="submit">Salvar</button>
+</form>
+</details>
+<div class="grid dois favoritos-grid"><article class="card pesquisavel favorito-cartao" th:each="f : ${favoritos}"><span class="icone-favorito">⌂</span>
+<h3 th:text="${f.nome}">
+</h3>
+<p th:text="${f.endereco}">
+</p>
+<div class="acoes">
+<button type="button" class="secundario" th:data-copiar="${f.endereco}">Copiar endereço</button>
+<a class="button" th:href="@{/intencoes(favorito=${f.id},uso='origem')}">Criar viagem daqui →</a>
+<a class="button secundario" th:href="@{/intencoes(favorito=${f.id},uso='destino')}">Viajar para este local →</a>
+</div>
+<p th:if="${f.ponto != null}" th:text="${'Ponto de encontro: ' + locais[f.ponto]}"></p>
+<details>
+<summary>Editar favorito</summary>
+<form th:action="@{/favoritos/salvar}" method="post" enctype="multipart/form-data">
+<input type="hidden" name="voltar" value="/pessoais">
+<input type="hidden" name="id" th:value="${f.id}"><input type="hidden" name="ponto" th:value="${f.ponto}">
+<label>Nome<input name="nome" type="text" required th:value="${f.nome}" maxlength="60">
+</label>
+<label>Endereço<input name="endereco" type="text" required th:value="${f.endereco}" maxlength="250">
+</label>
+
+<button type="submit">Salvar</button>
+</form>
+</details>
+<form th:action="@{/favoritos/excluir}" method="post" enctype="multipart/form-data">
+<input type="hidden" name="voltar" value="/pessoais">
+<input type="hidden" name="id" th:value="${f.id}"><input type="hidden" name="ponto" th:value="${f.ponto}">
+<button class="perigo">Excluir favorito</button>
+</form>
+</article>
+</div><div class="card chat-atalho"><h2>Converse com sua viagem</h2><p>O chat fica dentro de cada grupo e é liberado quando sua participação é confirmada.</p><a href="/grupos">Abrir grupos de viagem →</a></div>
+<h2>Antes de sair</h2><p>Listas pessoais para lembrar o que levar ou conferir: carteirinha, carregador e ponto de encontro. Marcar um item não confirma sua participação nem aprova uma viagem.</p>
+<form th:action="@{/listas/salvar}" method="post" enctype="multipart/form-data">
+<input type="hidden" name="voltar" value="/pessoais">
+<label>Nome da lista<input placeholder="Ex.: Ida para a faculdade" name="titulo" type="text" required maxlength="80">
+</label>
+<button>Criar lista</button>
+</form>
+<article class="card" th:each="l : ${listas}">
+<h3 th:text="${l.titulo}">
+</h3>
+<div class="item" th:each="i : ${itens}" th:if="${i.checklist == l.id}">
+<span th:classappend="${i.concluido} ? 'concluido'" th:text="${i.descricao}">
+</span>
+<div class="acoes">
+<form th:action="@{/itens/marcar}" method="post" enctype="multipart/form-data">
+<input type="hidden" name="voltar" value="/pessoais">
+<input type="hidden" name="id" th:value="${i.id}">
+<button class="secundario" th:text="${i.concluido ? 'Desmarcar' : 'Concluir'}">
+</button>
+</form>
+<form th:action="@{/itens/excluir}" method="post" enctype="multipart/form-data">
+<input type="hidden" name="voltar" value="/pessoais">
+<input type="hidden" name="id" th:value="${i.id}">
+<button class="perigo">Remover</button>
+</form>
+</div>
+<details>
+<summary>Editar item</summary>
+<form th:action="@{/itens/salvar}" method="post" enctype="multipart/form-data">
+<input type="hidden" name="voltar" value="/pessoais">
+<input type="hidden" name="id" th:value="${i.id}">
+<input type="hidden" name="lista" th:value="${l.id}">
+<label>Descrição<input name="descricao" type="text" required th:value="${i.descricao}" maxlength="150">
+</label>
+<button type="submit">Salvar</button>
+</form>
+</details>
+</div>
+<form th:action="@{/itens/salvar}" method="post" enctype="multipart/form-data">
+<input type="hidden" name="voltar" value="/pessoais">
+<input type="hidden" name="lista" th:value="${l.id}">
+<label>Novo lembrete<input placeholder="Ex.: Levar carteirinha" name="descricao" type="text" required maxlength="150">
+</label>
+<button>Adicionar item</button>
+</form>
+<details>
+<summary>Editar título</summary>
+<form th:action="@{/listas/salvar}" method="post" enctype="multipart/form-data">
+<input type="hidden" name="voltar" value="/pessoais">
+<input type="hidden" name="id" th:value="${l.id}">
+<label>Título<input name="titulo" type="text" required th:value="${l.titulo}" maxlength="80">
+</label>
+<button type="submit">Salvar</button>
+</form>
+</details>
+<div class="acoes">
+<form th:action="@{/listas/reiniciar}" method="post" enctype="multipart/form-data">
+<input type="hidden" name="voltar" value="/pessoais">
+<input type="hidden" name="id" th:value="${l.id}">
+<button class="secundario">Reiniciar lista</button>
+</form>
+<form th:action="@{/listas/excluir}" method="post" enctype="multipart/form-data">
+<input type="hidden" name="voltar" value="/pessoais">
+<input type="hidden" name="id" th:value="${l.id}">
+<button class="perigo">Excluir lista</button>
+</form>
+</div>
+</article>
+</section>
+<section th:if="${pagina == 'conta'}">
+<span class="eyebrow">SEUS DADOS</span>
+<h1>Minha conta</h1>
+<div class="alerta" role="status" th:if="${usuario.ativa and !funcionalidadesLiberadas}">
+<strong th:text="${usuario.vinculo == 'REJEITADO' ? 'Comprovante não aprovado' : 'Aguardando aprovação do vínculo'}"></strong>
+<p th:text="${orientacaoVinculo}"></p>
+<a th:href="@{/painel}">Acompanhar situação do cadastro</a>
+</div>
+<div class="card">
+<span class="tag" th:text="${usuario.ativa ? 'ATIVA' : 'DESATIVADA'}">
+</span>
+<span class="tag" th:text="${usuario.vinculo}">
+</span>
+<p th:text="${usuario.justificativa}">
+</p>
+<form th:if="${usuario.ativa}" th:action="@{/conta/atualizar}" method="post" enctype="multipart/form-data">
+<input type="hidden" name="voltar" value="/conta">
+<label>Nome<input name="nome" type="text" required th:value="${usuario.nome}">
+</label>
+<label>Instituição<input name="instituicao" type="text" required th:value="${usuario.instituicao}">
+</label>
+<label>Matrícula<input name="matricula" type="text" required th:value="${usuario.matricula}">
+</label>
+<div th:replace="~{fragmentos/comprovante-vinculo :: campo('', ${!#strings.isEmpty(usuario.comprovante)})}"></div>
+<a th:if="${#strings.startsWith(usuario.comprovante, 'anexo:')}" th:href="@{/comprovantes/{id}(id=${#strings.substring(usuario.comprovante,6)})}">Baixar meu comprovante atual</a>
+<a th:if="${#strings.startsWith(usuario.comprovante, 'https://') or #strings.startsWith(usuario.comprovante, 'http://')}" th:href="${usuario.comprovante}" target="_blank" rel="noopener noreferrer">Abrir meu comprovante atual →</a>
+<p>Alterar instituição, matrícula ou comprovante envia o vínculo para nova análise. Primeiro resolva suas participações futuras ou em andamento.</p>
+<button type="submit">Salvar</button>
+</form>
+</div>
+<div class="acoes">
+<form th:if="${usuario.ativa}" th:action="@{/conta/desativar}" method="post" enctype="multipart/form-data">
+<input type="hidden" name="voltar" value="/conta">
+<p>Desativar impede novas atividades e preserva seus dados. Depois, você pode entrar novamente e reativar a conta.</p>
+<button class="perigo">Desativar minha conta</button>
+</form>
+<form th:unless="${usuario.ativa}" th:action="@{/conta/reativar}" method="post" enctype="multipart/form-data">
+<input type="hidden" name="voltar" value="/conta">
+<p>Sua conta está desativada. Reative para voltar a utilizar o site.</p>
+<button class="secundario">Reativar minha conta</button>
+</form>
+</div>
+</section>
+<section th:if="${pagina == 'conta'}">
+<h2>Histórico da conta</h2>
+<p>Alterações de cadastro, decisões sobre o vínculo e desativação ou reativação da conta.</p>
+<p class="vazio" th:if="${#lists.isEmpty(historicoConta)}">Nenhuma alteração registrada. Contas de demonstração podem começar sem histórico; novas alterações aparecerão aqui com data e horário.</p>
+<article class="card" th:each="h : ${historicoConta}">
+<b th:text="${h.acao}">
+</b>
+<small th:text="${fmt.data(h.momento)}">
+</small>
+<p class="preservar" th:text="${h.detalhes}">
+</p>
+</article>
+</section>
+<section th:if="${pagina == 'avaliacoes'}">
+<span class="eyebrow">DEPOIS DA VIAGEM</span><h1>Avaliações</h1>
+<p>Avalie quem viajou com você após a confirmação do registro da viagem.</p>
+<div class="reputacao-resumo"><div class="avatar-perfil" th:text="${meuPerfil.iniciais()}"></div><div><span class="eyebrow">SUA REPUTAÇÃO</span><h2 th:text="${minhaMedia}"></h2><p th:text="${meuPerfil.destaque()}"></p></div><a class="button secundario" th:href="@{/perfis/{id}(id=${usuario.id})}">Ver meu perfil →</a></div>
+<h2>Seus companheiros de viagem</h2>
+<p class="vazio" th:if="${#lists.isEmpty(companheirosAvaliaveis)}">Nenhum companheiro disponível para avaliar. Conclua uma viagem e confirme quem esteve presente. Depois, as pessoas dessa viagem aparecerão aqui.</p>
+<div class="grid dois">
+<article class="card" th:each="x : ${companheirosAvaliaveis}">
+<span class="tag" th:text="${x.avaliacao() == null ? 'PARA AVALIAR' : 'VOCÊ JÁ AVALIOU'}"></span>
+<h3><a th:href="@{/perfis/{id}(id=${x.pessoa()})}" th:text="${x.nome()}"></a></h3>
+<p th:text="${'Grupo ' + x.grupo() + ' · ' + fmt.data(x.saida())}"></p>
+<form th:action="@{/avaliacoes/salvar}" method="post">
+<input type="hidden" name="voltar" value="/avaliacoes"><input type="hidden" name="grupo" th:value="${x.grupo()}"><input type="hidden" name="avaliado" th:value="${x.pessoa()}">
+<label>Como foi viajar com essa pessoa?<select name="nota" required>
+<option value="">Escolha uma nota</option>
+<option th:each="n : ${#numbers.sequence(1,5)}" th:value="${n}" th:text="${n + ' / 5'}" th:selected="${x.avaliacao() != null and x.avaliacao().nota == n}"></option>
+</select></label>
+<p class="ajuda-campo">Seu nome não aparece na avaliação recebida.</p><label>Comentário (opcional)<textarea name="comentario" maxlength="500" placeholder="Conte como foi combinar o encontro e compartilhar a viagem." th:text="${x.avaliacao() == null ? '' : x.avaliacao().comentario}"></textarea></label>
+<button th:text="${x.avaliacao() == null ? 'Publicar avaliação' : 'Atualizar avaliação'}"></button>
+</form>
+<form th:if="${x.avaliacao() != null}" th:action="@{/avaliacoes/excluir}" method="post">
+<input type="hidden" name="voltar" value="/avaliacoes"><input type="hidden" name="id" th:value="${x.avaliacao().id}"><button class="perigo">Excluir minha avaliação</button>
+</form>
+</article></div>
+<h2>O que disseram sobre você</h2><p>As avaliações recebidas não mostram o nome de quem avaliou.</p><p class="vazio" th:if="${#lists.isEmpty(recebidas)}">Você ainda não recebeu avaliações.</p><div class="grid dois"><article class="card avaliacao-anonima" th:each="a : ${recebidas}"><div class="linha"><b>Avaliação anônima</b><span class="nota-estrelas" th:text="${a.nota() + ' ★ / 5'}"></span></div><p class="preservar" th:text="${a.comentario()}"></p></article></div>
+</section>
+<section th:if="${pagina == 'despesas'}" class="pagina-pagamentos"><div class="cabecalho-pagina"><div><span class="eyebrow">CADA UM COM SUA PARTE</span><h1>Pagamentos das viagens</h1><p>Confira seu valor, envie o comprovante e acompanhe a análise do administrador.</p></div><a class="button secundario" href="/grupos">Minhas viagens →</a></div><div class="vazio" th:if="${#lists.isEmpty(resumosFinanceiros)}"><h3>Nenhuma cobrança por aqui.</h3><p>Depois de concluir a viagem e confirmar quem foi, o líder envia o recibo da corrida. Sua parte aparece aqui.</p></div><div class="grid dois"><a class="card cartao-pagamento" th:each="d : ${resumosFinanceiros}" th:href="@{/despesas/{id}(id=${d.id})}"><div class="linha"><span th:text="${'Viagem do grupo ' + d.grupo}"></span><span class="tag" th:text="${d.situacao}"></span></div><small th:text="${d.valorTitulo}"></small><strong th:text="${d.total > 0 ? fmt.dinheiro(d.valorPessoal) : '—'}"></strong><div class="linha"><span th:text="${'Corrida: ' + fmt.dinheiro(d.total)}"></span><b>Conferir →</b></div></a></div></section>
+<div th:replace="~{fragmentos/enderecos :: sugestoes}"></div><footer>CompartiCar · Projeto acadêmico · O transporte e os pagamentos são realizados fora da plataforma.</footer>
+</main>
+<script th:src="@{/js/app.js(v='gestao1')}">
+</script>
+<script th:src="@{/js/vinculo.js(v='cadastro1')}"></script>
+<script th:src="@{/vendor/leaflet/leaflet.js}"></script>
+<script th:src="@{/js/mapas.js(v='rota3')}"></script>
+</body>
+</html>

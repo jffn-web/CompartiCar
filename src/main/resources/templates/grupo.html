@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CompartiCar</title>
+<link rel="stylesheet" href="/css/app.css?v=azul1" th:href="@{/css/app.css(v='gestao1')}">
+<link rel="stylesheet" th:href="@{/vendor/leaflet/leaflet.css}">
+</head>
+<body>
+<aside th:replace="~{fragmentos/navegacao :: lateral}"></aside>
+<main>
+<header>
+<div class="header-identidade">
+<strong>Seu caminho, compartilhado.</strong>
+<span>Mobilidade universitária</span>
+</div>
+<span class="tag">
+<svg class="icone" viewBox="0 0 24 24" aria-hidden="true">
+<path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/>
+<circle cx="12" cy="10" r="2.5"/>
+</svg>Recife · PE</span>
+</header>
+<div class="alerta sucesso" th:if="${sucesso}" th:text="${sucesso}">
+</div>
+<div class="alerta erro" role="alert" th:if="${erro}" th:text="${erro}">
+</div>
+<a class="voltar" href="/grupos">← Todos os grupos</a>
+<div class="linha">
+<h1 th:text="${souResponsavel ? 'Meu grupo · ' + grupo.id : 'Grupo ' + grupo.id}">
+</h1>
+<span class="tag" th:text="${situacaoGrupo}">
+</span>
+</div>
+<section class="card etapas-viagem">
+<div class="linha"><h2>Acompanhe sua viagem</h2><span class="tag" th:text="${totalConfirmados + ' de ' + grupo.capacidade + ' pessoas'}"></span></div><p><b th:text="${situacaoUsuario}"></b></p><ol class="etapas"><li>Entrar no grupo</li><li>Confirmar os combinados</li><li>Iniciar a viagem</li><li>Finalizar e confirmar o registro</li><li>Dividir as despesas</li></ol>
+<p th:text="${orientacaoGrupo}"></p>
+<div th:if="${souResponsavel and grupoAberto}"><form th:action="@{/grupos/iniciar}" method="post"><input type="hidden" name="voltar" th:value="${'/grupos/' + grupo.id}"><input type="hidden" name="id" th:value="${grupo.id}"><button th:disabled="${!podeIniciar}">Iniciar viagem</button></form><p th:if="${!podeIniciar}" th:text="${motivoInicio}"></p><a class="button secundario" th:href="@{/grupos/{id}(id=${grupo.id})}">Atualizar situação</a></div>
+<a th:if="${souResponsavel and grupo.estado == 'EM_VIAGEM'}" class="button" href="#registro-viagem">Finalizar viagem e informar quem foi</a>
+<a th:if="${grupo.estado == 'AGUARDANDO_REGISTRO'}" class="button" href="#registro-viagem">Confirmar ou contestar o registro da viagem</a>
+<a th:if="${rateioLiberado}" class="button" href="#rateio-viagem">Ir para o rateio</a>
+</section>
+<div class="grid tres detalhes-plano">
+<article class="card">
+<span class="eyebrow">HORÁRIO DO PLANO</span>
+<h3 th:text="${fmt.data(grupo.saida)}">
+</h3>
+<small th:text="${'Válido até ' + fmt.data(grupo.limite)}">
+</small>
+</article>
+<article class="card">
+<span class="eyebrow">MÉTODO DE RATEIO</span>
+<h3 th:text="${grupo.metodo}">
+</h3>
+</article>
+<article class="card">
+<span class="eyebrow">PLANO ATUAL</span>
+<h3 th:text="${'Versão ' + grupo.versaoPlano}">
+</h3>
+<small th:text="${'Responsável: ' + nomes[grupo.responsavel]}">
+</small>
+</article>
+</div>
+<div class="grid dois visao-roteiro">
+<section class="card roteiro-principal"><div class="titulo-roteiro"><span class="eyebrow" th:text="${grupo.estado == 'EM_VIAGEM' ? 'NA ESTRADA' : 'CADA PARADA, COMBINADA'}"></span><h2>Seu roteiro de viagem</h2><p th:if="${grupo.porEndereco}" th:text="${'Chegada prevista: ' + fmt.data(grupo.saida.plusMinutes(grupo.duracaoEstimadaMinutos)) + ' · estimativa do percurso'}"></p></div>
+<div th:if="${mostrarMapaEmbarques}" data-mapa-grupo>
+<div class="mapa mapa-viagem" data-mapa-rota></div><p data-status-rota role="status">Carregando a rota aprovada…</p>
+<ol class="paradas linha-do-percurso" data-embarques>
+<th:block th:if="${roteiroAutomatico != null}"><li th:each="item : ${roteiroAutomatico}" th:attr="data-lat=${item.ponto.latitude},data-lon=${item.ponto.longitude},data-rotulo=${item.titulo}"><span class="ordem-parada" th:text="${item.titulo == 'Destino final' ? 'D' : item.numero}"></span><div><small th:text="${item.titulo}"></small><b th:text="${item.ponto.nome}"></b><span th:if="${!#strings.isEmpty(item.pessoas)}" th:text="${item.pessoas}"></span><small data-km-restantes></small></div></li></th:block>
+<th:block th:unless="${roteiroAutomatico != null}"><li th:each="p,est : ${embarques}" th:with="e=${enderecosParticipantes[p.id]}" th:attr="data-lat=${e.latitude},data-lon=${e.longitude},data-rotulo=${nomes[p.estudante]}"><span class="ordem-parada" th:text="${est.index}"></span><div><small th:text="${est.index == 0 ? 'Ponto de saída' : est.index + 'ª parada · Embarque'}"></small><b th:text="${e.nome}"></b><span th:text="${nomes[p.estudante]}"></span><small data-km-restantes></small></div></li><li th:attr="data-lat=${destinoEndereco.latitude},data-lon=${destinoEndereco.longitude},data-rotulo='Destino'"><span class="ordem-parada">D</span><div><small>Destino final</small><b th:text="${destinoEndereco.nome}"></b></div></li></th:block>
+</ol><div class="acoes"><button type="button" class="secundario" data-calcular-rota>Atualizar mapa</button><button type="button" class="secundario" data-usar-local-grupo>Mostrar minha posição</button><button type="button" class="link" data-parar-local-grupo hidden>Parar localização</button></div><p data-status-localizacao role="status" class="ajuda-campo">Sua posição só aparece neste navegador quando você autorizar. Ela não indica a posição do carro ou dos colegas.</p>
+<div class="acoes"><a class="button secundario" th:if="${urlRota != null}" th:href="${urlRota}" target="_blank" rel="noopener noreferrer">Abrir roteiro no Google Maps ↗</a><a class="button secundario" th:if="${meuEmbarque != null and meuEmbarque.latitude != null}" th:href="@{https://www.google.com/maps/dir/(api=1,travelmode='walking',dir_action='navigate',destination=${meuEmbarque.latitude + ',' + meuEmbarque.longitude})}" target="_blank" rel="noopener noreferrer">Ir a pé até meu embarque ↗</a></div></div>
+<div th:unless="${mostrarMapaEmbarques}"><p><b>Saída:</b> <span th:text="${resumosGrupos[grupo.id].origem}"></span></p><p><b>Destino:</b> <span th:text="${resumosGrupos[grupo.id].destino}"></span></p><p>Depois de entrar, você verá a ordem das paradas e os endereços dos participantes confirmados.</p></div>
+</section>
+<section class="card">
+<h2>Participantes e solicitações</h2>
+<div class="item" th:each="p : ${pessoas}">
+<a class="nome-participante" th:href="@{/perfis/{id}(id=${p.estudante})}" th:text="${nomes[p.estudante]}"></a><small class="reputacao-inline" th:with="rep=${reputacoes[p.estudante]}" th:text="${rep.quantidade() == 0 ? 'Ainda sem avaliações' : fmt.nota(rep.media()) + ' ★ · ' + rep.quantidade() + ' avaliações'}"></small>
+<small th:if="${enderecosParticipantes[p.id] != null}" th:text="${'Embarque: ' + enderecosParticipantes[p.id].nome}"></small>
+<span class="tag" th:text="${p.estado}">
+</span>
+<small th:text="${'Chegada prevista: ' + fmt.data(p.chegada)}">
+</small>
+<small th:if="${p.estado == 'CONFIRMADA'}" th:text="${p.aprovouVersao == grupo.versaoPlano ? 'Plano atual aprovado' : 'Ainda não aprovou o plano atual'}"></small>
+<div th:if="${podeGerenciar and p.estado == 'SOLICITADA'}">
+<form th:action="@{/grupos/decidir}" method="post" enctype="multipart/form-data">
+<input type="hidden" name="voltar" th:value="${'/grupos/' + grupo.id}">
+<input type="hidden" name="id" th:value="${p.id}">
+<label>Solicitação<select name="aceitar" required>
+<option value="sim">Aceitar</option>
+<option value="nao">Recusar</option>
+</select>
+</label>
+<button>Responder</button>
+</form>
+</div>
+</div>
+</section>
+</div>
+<div class="grid dois">
+<details class="card" th:if="${mostrarSolicitacao}" open>
+<summary>Solicitar uma vaga</summary>
+<p>Informe seu horário e envie o pedido. Não é preciso criar uma intenção antes.</p>
+<form th:action="@{/grupos/pedir-vaga}" method="post">
+<input type="hidden" name="voltar" th:value="${'/grupos/' + grupo.id}"><input type="hidden" name="id" th:value="${grupo.id}">
+<div th:if="${grupo.porEndereco}"><div th:replace="~{fragmentos/enderecos :: campo('Meu endereço de embarque', 'embarqueEndereco', '')}"></div></div>
+<p th:unless="${grupo.porEndereco}">Seu pedido segue o encontro e o destino do responsável neste grupo com pontos cadastrados.</p>
+<input type="hidden" name="quando" value="viagem"><p th:text="${'Saída combinada: ' + fmt.data(grupo.saida) + ' · até ' + fmt.data(grupo.limite)}"></p><small>Seu embarque deve ficar a até 3 km da saída. Ao pedir, você confirma disponibilidade para o horário desta viagem.</small>
+<button>Enviar pedido de vaga</button></form>
+</details>
+<article class="card" th:if="${mostrarMinhaParticipacao}">
+<h3 th:text="${solicitacaoPendente ? 'Solicitação enviada' : 'Confirmar os combinados da viagem'}"></h3>
+<p th:if="${solicitacaoPendente}">Você poderá aprovar o plano depois que o responsável aceitar sua participação.</p>
+<p th:if="${jaAproveiPlano}">Você confirmou os combinados. Isso não inicia nem finaliza a viagem. Se o líder mudar o plano, todos precisam confirmar de novo.</p>
+<p th:if="${podeAprovar}">Confira horário, endereços, ordem de embarque e rateio. Confirmar só registra seu acordo; o líder ainda precisa iniciar a viagem no horário combinado.</p>
+<form th:if="${podeAprovar}" th:action="@{/grupos/aprovar}" method="post" enctype="multipart/form-data">
+<input type="hidden" name="voltar" th:value="${'/grupos/' + grupo.id}">
+<input type="hidden" name="id" th:value="${grupo.id}">
+<input type="hidden" name="versao" th:value="${grupo.versaoPlano}">
+<button>Confirmar horário, percurso e rateio</button>
+</form>
+<form th:if="${podeSair}" th:action="@{/grupos/sair}" method="post" enctype="multipart/form-data">
+<input type="hidden" name="voltar" th:value="${'/grupos/' + grupo.id}">
+<input type="hidden" name="id" th:value="${grupo.id}">
+<button class="perigo" th:text="${solicitacaoPendente ? 'Retirar minha solicitação' : 'Sair do grupo'}">Sair do grupo</button>
+</form>
+</article>
+</div>
+<article class="card" th:each="t : ${transferencias}" th:if="${grupoAberto and souConfirmado}">
+<h3>Convite para assumir a responsabilidade</h3>
+<form th:action="@{/grupos/responsabilidade}" method="post" enctype="multipart/form-data">
+<input type="hidden" name="voltar" th:value="${'/grupos/' + grupo.id}">
+<input type="hidden" name="id" th:value="${grupo.id}">
+<label>Resposta<select name="aceitar" required>
+<option value="sim">Aceitar</option>
+<option value="nao">Recusar</option>
+</select>
+</label>
+<button>Responder convite</button>
+</form>
+</article>
+<details class="card" th:if="${grupo.porEndereco and podeGerenciar}"><summary>Organizar ordem de embarque e duração</summary>
+<p>A saída é o primeiro ponto. Depois escolha quem será buscado primeiro, segundo e terceiro. Alterar exige nova confirmação de todos.</p>
+<form th:action="@{/grupos/ordenar}" method="post" data-ordem-form><input type="hidden" name="voltar" th:value="${'/grupos/' + grupo.id}"><input type="hidden" name="id" th:value="${grupo.id}">
+<label th:each="p,est : ${embarques}"><span th:text="${est.index == 0 ? 'Saída' : est.index + 'º embarque'}"></span><select name="embarques" required><option th:each="c : ${embarques}" th:value="${c.id}" th:selected="${c.id == p.id}" th:text="${nomes[c.estudante]}"></option></select></label>
+<input type="hidden" name="duracao" th:value="${grupo.duracaoEstimadaMinutos}"><p>O mapa recalcula automaticamente o tempo após salvar a ordem. Todos precisam confirmar o novo percurso.</p><button>Salvar ordem e pedir nova confirmação</button></form></details>
+<section id="chat" class="card chat" th:if="${chatPermitido}" th:data-chat-url="@{/grupos/{id}/chat(id=${grupo.id})}" th:data-ultima="${chatUltima}">
+<div class="linha"><div><span class="eyebrow">SÓ QUEM VAI COM VOCÊ</span><h2>Chat da viagem</h2></div><span class="tag">PARTICIPANTES CONFIRMADOS</span></div>
+<p>Combine o ponto de encontro e avise sobre sua chegada. As mensagens são texto; os acordos sobre horário e rateio precisam ser aprovados no plano.</p>
+<div class="chat-mensagens" data-chat-mensagens role="log" aria-label="Mensagens do grupo" aria-live="polite" aria-relevant="additions">
+<p class="vazio" data-chat-vazio th:if="${#lists.isEmpty(mensagensChat)}">Nenhuma mensagem. Comece combinando onde vocês vão se encontrar.</p>
+<article class="chat-mensagem" th:each="m : ${mensagensChat}" th:classappend="${m.autor == usuario.id} ? 'minha'">
+<div class="linha"><b th:text="${nomes[m.autor]}"></b><small th:text="${fmt.data(m.enviada)}"></small></div><p class="preservar" th:text="${m.conteudo}"></p>
+</article></div>
+<p class="chat-status" data-chat-status role="status">Atualização automática a cada 5 segundos. Mostrando até 100 mensagens recentes.</p>
+<form th:if="${chatEnvioPermitido}" data-chat-form th:action="@{/grupos/{id}/chat(id=${grupo.id})}" method="post">
+<input type="hidden" name="chave" th:value="${chatChave}">
+<label>Sua mensagem<textarea name="conteudo" required maxlength="1000" rows="2" placeholder="Ex.: Estou na entrada principal. Onde vocês estão?" th:text="${rascunhoChat}"></textarea></label>
+<button>Enviar mensagem</button>
+</form>
+<p class="vazio" th:unless="${chatEnvioPermitido}">O grupo foi cancelado ou expirou. O chat está disponível apenas para consulta.</p>
+<noscript>Ative o JavaScript para receber mensagens automaticamente ou atualize a página para consultar novas mensagens.</noscript>
+</section>
+<section th:if="${podeGerenciar or podeReplanejar}">
+<h2>Gerenciar grupo</h2>
+<div class="acoes" th:if="${podeGerenciar}">
+
+<form th:action="@{/grupos/cancelar}" method="post" enctype="multipart/form-data">
+<input type="hidden" name="voltar" th:value="${'/grupos/' + grupo.id}">
+<input type="hidden" name="id" th:value="${grupo.id}">
+<button class="perigo">Cancelar grupo</button>
+</form>
+</div>
+<div class="grid dois">
+<details class="card" th:if="${podeReplanejar}" th:open="${grupo.estado == 'EXPIRADO'}">
+<summary>Propor novo horário ou rateio</summary>
+<p>O horário deve caber nas intenções de todos os participantes. Se venceram, atualizem primeiro as intenções. A alteração exige uma nova aprovação de todos.</p>
+<form th:action="@{/grupos/alterar}" method="post" enctype="multipart/form-data">
+<input type="hidden" name="voltar" th:value="${'/grupos/' + grupo.id}">
+<input type="hidden" name="id" th:value="${grupo.id}">
+<label>Novo horário<input name="horario" type="datetime-local" required >
+</label>
+<label>Rateio<select name="metodo" required>
+<option value="IGUALITARIO">Igualitário</option>
+<option th:unless="${grupo.porEndereco}" value="TRECHOS">Por trechos</option>
+</select>
+</label>
+<button>Propor novo plano</button>
+</form>
+</details>
+<details class="card" th:if="${podeTransferir}">
+<summary>Transferir responsabilidade</summary>
+<form th:action="@{/grupos/transferir}" method="post" enctype="multipart/form-data">
+<input type="hidden" name="voltar" th:value="${'/grupos/' + grupo.id}">
+<input type="hidden" name="id" th:value="${grupo.id}">
+<label>Participante<select name="novo" required>
+<option th:each="p : ${pessoas}" th:if="${p.estado == 'CONFIRMADA' and p.estudante != usuario.id}" th:value="${p.estudante}" th:text="${nomes[p.estudante]}">
+</option>
+</select>
+</label>
+<button>Enviar convite</button>
+</form>
+</details>
+</div>
+</section>
+<section th:if="${acesso and exibirRegistros}">
+<h2 id="registro-viagem">Finalização e confirmação da viagem</h2>
+<details class="card" th:if="${podeRegistrar}" open>
+<summary th:text="${podeCorrigirRegistro ? 'Propor correção do registro' : (podeInformarRealizacao ? 'Finalizar viagem: informar percurso e presenças' : 'Informar que a viagem não aconteceu')}"></summary>
+<p>Este registro descreve o que aconteceu na viagem. Depois do envio, os envolvidos precisam confirmar ou contestar as informações.</p>
+<form th:action="@{/grupos/registrar}" method="post" enctype="multipart/form-data">
+<input type="hidden" name="voltar" th:value="${'/grupos/' + grupo.id}">
+<input type="hidden" name="id" th:value="${grupo.id}">
+<label>A viagem aconteceu?<select name="realizada" required>
+<option th:if="${podeInformarRealizacao}" value="sim">Sim</option>
+<option value="nao">Não</option>
+</select>
+</label>
+<fieldset>
+<legend>Quem realmente participou?</legend>
+<label class="check" th:each="p : ${pessoas}" th:if="${p.noPlanoIniciado or p.estado == 'CONFIRMADA'}">
+<input type="checkbox" name="presentes" th:value="${p.estudante}">
+<span th:text="${nomes[p.estudante]}">
+</span>
+</label>
+</fieldset>
+<p>Confirme o destino e quem viajou. Nos grupos com várias paradas, selecione os destinos na ordem realizada, sem repetir.</p>
+<label>Destino / 1ª parada<select name="paradas">
+<option value="">Não utilizada</option>
+<option th:each="p : ${pontosRegistro}" th:value="${p.id}" th:selected="${grupo.porEndereco and p.id == grupo.destinoCombinado}" th:text="${p.nome}">
+</option>
+</select>
+</label>
+<label th:unless="${grupo.porEndereco}">2ª parada<select name="paradas">
+<option value="">Não utilizada</option>
+<option th:each="p : ${pontosRegistro}" th:value="${p.id}" th:selected="${grupo.porEndereco and p.id == grupo.destinoCombinado}" th:text="${p.nome}">
+</option>
+</select>
+</label>
+<label th:unless="${grupo.porEndereco}">3ª parada<select name="paradas">
+<option value="">Não utilizada</option>
+<option th:each="p : ${pontosRegistro}" th:value="${p.id}" th:selected="${grupo.porEndereco and p.id == grupo.destinoCombinado}" th:text="${p.nome}">
+</option>
+</select>
+</label>
+<label th:unless="${grupo.porEndereco}">4ª parada<select name="paradas">
+<option value="">Não utilizada</option>
+<option th:each="p : ${pontosRegistro}" th:value="${p.id}" th:selected="${grupo.porEndereco and p.id == grupo.destinoCombinado}" th:text="${p.nome}">
+</option>
+</select>
+</label>
+<label>Evidências: comprovante ou informações do percurso<textarea name="evidencia" >
+</textarea>
+</label>
+<label>Enviar comprovante (PDF, PNG ou JPEG; até 5 MB)<input type="file" name="documento" accept=".pdf,.png,.jpg,.jpeg">
+</label>
+<label>Motivo (obrigatório em correções)<textarea name="motivo" >
+</textarea>
+</label>
+<button>Finalizar e pedir confirmação dos participantes</button>
+</form>
+</details>
+<article class="card" th:each="r : ${registros}">
+<div class="linha">
+<h3 th:text="${'Versão ' + r.versao}">
+</h3>
+<span class="tag" th:text="${r.estado}">
+</span>
+</div>
+<p th:text="${r.realizada ? 'Viagem realizada' : 'Viagem não realizada'}">
+</p>
+<p th:text="${'Prazo: ' + fmt.data(r.prazo)}">
+</p>
+<p class="preservar" th:text="${r.motivo}">
+</p>
+<p class="preservar" th:text="${r.evidencia}">
+</p>
+<a th:if="${r.evidencia != null and #strings.startsWith(r.evidencia, 'anexo:')}" th:href="@{/comprovantes/{id}(id=${#strings.substring(r.evidencia,6)})}">Baixar comprovante</a>
+<p th:text="${r.decisao}">
+</p>
+<h4>Presenças informadas</h4>
+<p th:each="p : ${presencas}" th:if="${p.registro == r.id}" th:text="${nomes[p.estudante] + (p.presente ? ' · Presente' : ' · Ausente')}">
+</p>
+<h4>Percurso realizado</h4>
+<ol>
+<li th:each="p : ${percursos}" th:if="${p.registro == r.id}" th:text="${locais[p.ponto] + (grupo.porEndereco ? ' · destino confirmado' : ' · ' + p.metros + ' m')}">
+</li>
+</ol>
+<h4>Respostas</h4>
+<p th:each="v : ${votosRegistro}" th:if="${v.alvo == r.id}" th:text="${nomes[v.estudante] + ': ' + v.estado + ' ' + v.motivo}">
+</p>
+<form th:action="@{/registros/votar}" method="post" enctype="multipart/form-data">
+<input type="hidden" name="voltar" th:value="${'/grupos/' + grupo.id}">
+<input type="hidden" name="id" th:value="${r.id}">
+<label>Minha resposta<select name="aprovar" required>
+<option value="sim">Confirmar registro</option>
+<option value="nao">Contestar</option>
+</select>
+</label>
+<label>Motivo da contestação<textarea name="motivo" >
+</textarea>
+</label>
+<button>Enviar resposta</button>
+</form>
+<details>
+<summary>Manifestação durante análise administrativa</summary>
+<form th:action="@{/registros/manifestar}" method="post" enctype="multipart/form-data">
+<input type="hidden" name="voltar" th:value="${'/grupos/' + grupo.id}">
+<input type="hidden" name="id" th:value="${r.id}">
+<label>Manifestação<textarea name="texto" required >
+</textarea>
+</label>
+<label>Novas evidências<textarea name="evidencia" >
+</textarea>
+</label>
+<label>Enviar comprovante (PDF, PNG ou JPEG; até 5 MB)<input type="file" name="documento" accept=".pdf,.png,.jpg,.jpeg">
+</label>
+<button>Enviar manifestação</button>
+</form>
+<p th:each="x : ${manifestacoes}" th:if="${x.registro == r.id}" th:text="${nomes[x.autor] + ': ' + x.texto + ' ' + x.evidencia}">
+</p>
+<a th:each="x : ${manifestacoes}" th:if="${x.registro == r.id and #strings.startsWith(x.evidencia, 'anexo:')}" th:href="@{/comprovantes/{id}(id=${#strings.substring(x.evidencia,6)})}" th:text="${'Comprovante de ' + nomes[x.autor]}">
+</a>
+</details>
+<details th:if="${usuario.papel == 'ADMIN'}">
+<summary>Decisão administrativa após o prazo</summary>
+<form th:action="@{/registros/decidir}" method="post" enctype="multipart/form-data">
+<input type="hidden" name="voltar" th:value="${'/grupos/' + grupo.id}">
+<input type="hidden" name="id" th:value="${r.id}">
+<label>Decisão<select name="decisao" required>
+<option value="aprovar">Aprovar registro proposto</option>
+<option value="rejeitar">Rejeitar correção e preservar registro anterior</option>
+<option value="inconclusivo">Encerrar como inconclusivo</option>
+</select>
+</label>
+<label>Fundamentação<textarea name="motivo" required >
+</textarea>
+</label>
+<button>Registrar decisão</button>
+</form>
+</details>
+</article>
+<h2 id="rateio-viagem">Pagamento da corrida</h2><p th:unless="${rateioLiberado}">O rateio será liberado quando todos confirmarem o registro da viagem realizada. Confira as respostas acima.</p>
+<p th:if="${rateioLiberado and #lists.isEmpty(demonstrativos) and grupo.responsavel != usuario.id}">Aguardando o líder informar o valor e o recibo da corrida.</p>
+<div class="acoes">
+<a class="button" th:each="d : ${demonstrativos}" th:href="@{/despesas/{id}(id=${d.id})}">Ver pagamento da corrida →</a>
+<form th:if="${rateioLiberado and #lists.isEmpty(demonstrativos) and grupo.responsavel == usuario.id}" th:action="@{/despesas/criar}" method="post" enctype="multipart/form-data">
+<input type="hidden" name="voltar" th:value="${'/grupos/' + grupo.id}">
+<input type="hidden" name="grupo" th:value="${grupo.id}">
+<button>Informar valor e comprovante da corrida</button>
+</form>
+</div>
+</section>
+<div th:replace="~{fragmentos/enderecos :: sugestoes}"></div><footer>CompartiCar · Projeto acadêmico · O transporte e os pagamentos são realizados fora da plataforma.</footer>
+</main>
+<script th:src="@{/js/app.js(v='gestao1')}">
+</script>
+<script th:src="@{/vendor/leaflet/leaflet.js}"></script>
+<script th:src="@{/js/mapas.js(v='rota3')}"></script>
+</body>
+</html>

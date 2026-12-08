@@ -1,0 +1,221 @@
+// Modelo conceitual do monólito CompartiCar.
+// Abrir com a extensão Context Mapper e executar a validação antes da entrega.
+ContextMap CompartiCar {
+    type = SYSTEM_LANDSCAPE
+    state = AS_IS
+    contains Contas, Viagens, Despesas, Reputacao, Apoio, Conversas
+    Contas [U] -> [D] Viagens
+    Contas [U] -> [D] Apoio
+    Contas [U] -> [D] Conversas
+    Contas [U] -> [D] Reputacao
+    Contas [U] -> [D] Despesas
+    Viagens [U] -> [D] Conversas
+    Viagens [U] -> [D] Apoio
+    Viagens [U] -> [D] Despesas
+    Viagens [U] -> [D] Reputacao
+}
+
+BoundedContext Contas {
+    domainVisionStatement = "Identificar estudantes, analisar vinculos e controlar situacao da conta."
+    implementationTechnology = "Java 17, Spring Security, JPA"
+    Aggregate CadastroAcademico {
+        Entity Conta {
+            aggregateRoot
+            Long id
+            String nome
+            String enderecoEmail
+            String instituicao
+            String matricula
+            String vinculo
+            boolean ativa
+            String papel
+            String comprovante
+        }
+    }
+}
+
+BoundedContext Viagens {
+    domainVisionStatement = "Formar grupos compativeis e preservar o registro da viagem realizada."
+    implementationTechnology = "Java 17, Spring MVC, JPA"
+    Aggregate Intencoes {
+        Entity Intencao {
+            aggregateRoot
+            Long id
+            Long estudante
+            Long origem
+            Long destino
+            LocalDateTime inicio
+            LocalDateTime fim
+            int desvioMetros
+            String estado
+        }
+    }
+    Aggregate Grupos {
+        Entity Grupo {
+            aggregateRoot
+            Long id
+            Long responsavel
+            int capacidade
+            String estado
+            String metodo
+            int versaoPlano
+            Long origemCombinada
+            Long destinoCombinado
+            Integer duracaoEstimadaMinutos
+            Boolean rotaAutomatica
+            Long referenciaProximidade
+            String modoEmbarque
+            LocalDateTime saida
+            - List<Participacao> participantes
+            - List<Parada> paradas
+        }
+        Entity Participacao {
+            Long id
+            Long estudante
+            Long intencao
+            String estado
+            int aprovouVersao
+            Integer ordemEmbarque
+            LocalDateTime chegada
+        }
+        Entity Parada { Long id int ordem Long ponto int metros int minutos }
+        ValueObject IntervaloSaida { LocalDateTime inicio LocalDateTime fim }
+    }
+    Aggregate Registros {
+        Entity RegistroViagem {
+            aggregateRoot
+            Long id
+            Long grupo
+            int versao
+            String estado
+            boolean realizada
+            LocalDateTime prazo
+            Long anterior
+            String evidencia
+            - List<Presenca> presencas
+            - List<PercursoRealizado> percurso
+        }
+        Entity Presenca { Long id Long estudante Long destino boolean presente }
+        Entity PercursoRealizado { Long id int ordem Long ponto int metros int minutos }
+        DomainEvent RegistroRevisado { Long grupo Long registro }
+    }
+    Aggregate PontosAtendidos {
+        Entity Ponto { aggregateRoot Long id String nome Double latitude Double longitude }
+        Entity Trecho { Long id Long origem Long destino int metros int minutos }
+    }
+}
+
+BoundedContext Despesas {
+    domainVisionStatement = "Dividir a corrida igualmente e analisar recibos e pagamentos sem transferir dinheiro."
+    implementationTechnology = "Java 17, JPA, calculo inteiro de centavos"
+    Aggregate Demonstrativos {
+        Entity Demonstrativo {
+            aggregateRoot
+            Long id
+            Long grupo
+            Long vigente
+            Long proposta
+            String estado
+            Boolean aprovacaoAdministrativa
+            - List<VersaoRateio> versoes
+        }
+        Entity VersaoRateio {
+            Long id
+            Long registro
+            int numero
+            Long administrador
+            LocalDateTime analisadaEm
+            String resultadoAnalise
+            String justificativaAnalise
+            - List<Despesa> despesas
+            - List<Parcela> parcelas
+        }
+        Entity Despesa {
+            Long id
+            String descricao
+            long centavos
+            String requisicao
+            String comprovante
+            - List<Adiantamento> adiantamentos
+        }
+        Entity Adiantamento { Long id Long estudante long centavos }
+        Entity Parcela { Long id Long estudante long centavos }
+        ValueObject Dinheiro { long centavos }
+    }
+    Aggregate Acertos {
+        Entity Acerto {
+            aggregateRoot
+            Long id
+            Long demonstrativo
+            Long pagador
+            Long recebedor
+            long centavos
+            String estado
+            LocalDateTime prazo
+            Long pediuEstorno
+            String comprovante
+            Long administrador
+            LocalDateTime enviadoEm
+            LocalDateTime analisadoEm
+            String justificativaAnalise
+        }
+    }
+}
+
+BoundedContext Reputacao {
+    domainVisionStatement = "Apresentar estudantes e registrar opinioes de quem efetivamente compartilhou uma viagem."
+    Aggregate Apresentacoes {
+        Entity ApresentacaoPessoal {
+            aggregateRoot
+            Long id
+            Long dono
+            String curso
+            String turno
+            String sobre
+        }
+    }
+    // Autor e grupo sao internos. A projecao recebida expoe somente nota e comentario.
+    // PerfilResumo e uma projecao calculada, nao outra entidade persistida.
+    Aggregate Avaliacoes {
+        Entity Avaliacao {
+            aggregateRoot
+            Long id
+            Long grupo
+            Long autor
+            Long avaliado
+            int nota
+            String comentario
+        }
+    }
+}
+
+BoundedContext Apoio {
+    domainVisionStatement = "Oferecer organizacao pessoal e comunicacao geral da plataforma."
+    Aggregate Favoritos {
+        Entity Favorito { aggregateRoot Long id Long dono String nome String endereco Long ponto String latitude String longitude }
+    }
+    Aggregate Checklists {
+        Entity Checklist { aggregateRoot Long id Long dono String titulo - List<ItemChecklist> itens }
+        Entity ItemChecklist { Long id String descricao boolean concluido }
+    }
+    Aggregate Avisos {
+        Entity Aviso { aggregateRoot Long id Long autor String titulo String conteudo boolean publicado }
+    }
+}
+
+// Contexto logico de comunicacao. Nao e um microsservico separado.
+BoundedContext Conversas {
+    domainVisionStatement = "Permitir conversa privada entre participantes confirmados e ativos de um grupo."
+    implementationTechnology = "Java 17, Spring MVC, JPA"
+    Aggregate MensagensDoGrupo {
+        Entity MensagemGrupo {
+            aggregateRoot
+            Long id
+            Long grupo
+            Long autor
+            String conteudo
+            String chave
+            LocalDateTime enviada
+        }
+    }
+}

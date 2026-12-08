@@ -1,0 +1,42 @@
+Correcao de persistencia — 08/12/2026
+Ambiente: Linux; Java 21 com source/target 17. Confirmacao no Windows pendente.
+
+Reproducao em dois servidores reais:
+[
+  {
+    "config": "padr\u00e3o",
+    "curso_preservado": false,
+    "sobre_preservado": false,
+    "url": "http://localhost:59195/painel"
+  },
+  {
+    "config": ";WRITE_DELAY=0",
+    "curso_preservado": true,
+    "sobre_preservado": true,
+    "url": "http://localhost:43621/perfis/3"
+  }
+]
+
+Resultados Maven:
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 10.16 s -- in br.edu.cesar.comparticar.DurabilidadeTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.573 s -- in br.edu.cesar.comparticar.ComparticarApplicationTests
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.050 s -- in br.edu.cesar.comparticar.CorrecoesRegrasTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.082 s -- in br.edu.cesar.comparticar.ConversasTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.448 s -- in br.edu.cesar.comparticar.CucumberBddTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.004 s -- in br.edu.cesar.comparticar.EstadoTelaGrupoTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.003 s -- in br.edu.cesar.comparticar.VinculoTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.798 s -- in br.edu.cesar.comparticar.EnderecosHttpTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.641 s -- in br.edu.cesar.comparticar.PagamentosEPerfisHttpTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.502 s -- in br.edu.cesar.comparticar.VinculoHttpTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.429 s -- in br.edu.cesar.comparticar.ConcorrenciaTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.085 s -- in br.edu.cesar.comparticar.ChatHttpTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.289 s -- in br.edu.cesar.comparticar.CorrecoesHttpTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.966 s -- in br.edu.cesar.comparticar.TelasTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.046 s -- in br.edu.cesar.comparticar.NucleoTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.003 s -- in br.edu.cesar.comparticar.ArquiteturaTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.012 s -- in br.edu.cesar.comparticar.EnderecosTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.853 s -- in br.edu.cesar.comparticar.AdministracaoHttpTest
+[INFO] Tests run: 37, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+[INFO] Total time:  33.609 s
+[INFO] Finished at: 2026-12-08T03:33:11-03:00

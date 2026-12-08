@@ -31,3 +31,20 @@ build/
 
 ### VS Code ###
 .vscode/
+
+# Banco local e documentos enviados
+dados/
+*.log
+
+# Arquivos temporarios e configuracoes locais
+__pycache__/
+*.pyc
+.env
+.env.*
+!.env.example
+
+# Material privado de preparacao e entrega individual ao professor
+/material-privado/
+/docs/apresentacao.md
+/docs/interacoes-ia/*
+!/docs/interacoes-ia/README.md

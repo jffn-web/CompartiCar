@@ -1,0 +1,4 @@
+﻿Cucumber: 32 cenarios e 120 passos aprovados.
+Maven clean test: 10 testes, zero falhas e zero erros.
+Context Mapper: nenhum problema indicado apos corrigir email para enderecoEmail no modelo CML.
+As falhas funcionais identificadas na auditoria continuam pendentes.

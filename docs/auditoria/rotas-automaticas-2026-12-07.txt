@@ -1,0 +1,66 @@
+CompartiCar — execução da revisão de rotas automáticas
+
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.030 s -- in br.edu.cesar.comparticar.ComparticarApplicationTests
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.069 s -- in br.edu.cesar.comparticar.CorrecoesRegrasTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.110 s -- in br.edu.cesar.comparticar.ConversasTest
+32 scenarios (32 passed)
+120 steps (120 passed)
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.523 s -- in br.edu.cesar.comparticar.CucumberBddTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.006 s -- in br.edu.cesar.comparticar.EstadoTelaGrupoTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.003 s -- in br.edu.cesar.comparticar.VinculoTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.864 s -- in br.edu.cesar.comparticar.EnderecosHttpTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.841 s -- in br.edu.cesar.comparticar.VinculoHttpTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.544 s -- in br.edu.cesar.comparticar.ConcorrenciaTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.337 s -- in br.edu.cesar.comparticar.ChatHttpTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.513 s -- in br.edu.cesar.comparticar.CorrecoesHttpTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.067 s -- in br.edu.cesar.comparticar.TelasTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.052 s -- in br.edu.cesar.comparticar.NucleoTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.003 s -- in br.edu.cesar.comparticar.ArquiteturaTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.013 s -- in br.edu.cesar.comparticar.EnderecosTest
+[INFO] Tests run: 27, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+[INFO] Total time:  20.686 s
+
+Navegador, duas contas e mapas reais:
+Servidor de teste iniciado 66
+ROTA REAL: 4 km · 7 min
+PEDIDO: [] Seu caminho, compartilhado.
+Mobilidade universitária
+Recife · PE
+Alteração salva.
+← Todos os grupos
+Grupo 1
+Em formação
+Sua solicitação aguarda a resposta do responsável.
+
+Aguarde o responsável aceitar sua solicitação. Depois, confira e aprove a versão atual do percurso.
+
+1 de 4 vagas ocupadas · 3 disponíveis
+
+O que falta para esta viagem?
+Entrar no grupo
+Confirmar os combinados
+Iniciar a viagem
+Finalizar e confirmar o registro
+Dividir as despesas
+
+Aguarde o responsável aceitar sua solicitação. 
+PARADAS: 0
+Ponto de saída
+Cesar School, Cais do Apolo, Recife Antigo, Recife, Pernambuco
+João Demo
+5,6 km até o destino · ≈ 11 min dirigindo
+1
+1ª parada · Embarque
+Rua da Guia, Bairro do Recife, Recife, Pernambuco
+Guilherme Demo
+4,9 km até o destino · ≈ 9 min dirigindo
+2
+Destino final
+Praça do Derby, Derby, Recife, Pernambuco
+VIAGEM INICIADA; GPS autorizado; link caminhada presente; erros JS: []
+FAVORITO preencheu o destino; seletor disponível: 2
+MOBILE {'viewport': 390, 'conteudo': 390}
+
+A geolocalização do dispositivo foi simulada no navegador de teste.
+Ambiente local: Java 21 source/target 17; pom.xml mantém Java 17.

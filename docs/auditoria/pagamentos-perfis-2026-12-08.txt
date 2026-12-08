@@ -1,0 +1,24 @@
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.432 s -- in br.edu.cesar.comparticar.ComparticarApplicationTests
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.053 s -- in br.edu.cesar.comparticar.CorrecoesRegrasTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.082 s -- in br.edu.cesar.comparticar.ConversasTest
+36 scenarios (36 passed)
+137 steps (137 passed)
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.466 s -- in br.edu.cesar.comparticar.CucumberBddTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.004 s -- in br.edu.cesar.comparticar.EstadoTelaGrupoTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.009 s -- in br.edu.cesar.comparticar.VinculoTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.958 s -- in br.edu.cesar.comparticar.EnderecosHttpTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.685 s -- in br.edu.cesar.comparticar.PagamentosEPerfisHttpTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.537 s -- in br.edu.cesar.comparticar.VinculoHttpTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.408 s -- in br.edu.cesar.comparticar.ConcorrenciaTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.167 s -- in br.edu.cesar.comparticar.ChatHttpTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.246 s -- in br.edu.cesar.comparticar.CorrecoesHttpTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.000 s -- in br.edu.cesar.comparticar.TelasTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.035 s -- in br.edu.cesar.comparticar.NucleoTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.002 s -- in br.edu.cesar.comparticar.ArquiteturaTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.012 s -- in br.edu.cesar.comparticar.EnderecosTest
+[INFO] Tests run: 32, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+[INFO] Finished at: 2026-12-08T01:26:29-03:00
+
+Verificação visual (banco isolado e dados fictícios):
+BROWSER_OK: recibo PDF -> análise -> divisão 60/3 -> comprovantes -> aprovação -> quitado; perfis/anonimato; 390px sem overflow; zero erros JS.

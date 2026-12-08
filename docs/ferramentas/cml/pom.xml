@@ -1,0 +1,4 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+ <modelVersion>4.0.0</modelVersion><groupId>br.edu.cesar.comparticar</groupId><artifactId>verificacao-cml</artifactId><version>1.0.0</version>
+ <dependencies><dependency><groupId>org.contextmapper</groupId><artifactId>context-mapper-dsl</artifactId><version>6.12.0</version></dependency></dependencies>
+</project>

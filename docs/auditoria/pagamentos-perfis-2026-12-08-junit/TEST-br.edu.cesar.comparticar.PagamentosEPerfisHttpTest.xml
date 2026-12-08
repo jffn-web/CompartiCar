@@ -1,0 +1,57 @@
+<?xml version='1.0' encoding='utf-8'?>
+<!-- Cópia pública: propriedades do ambiente removidas; resultados e casos de teste preservados. -->
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="br.edu.cesar.comparticar.PagamentosEPerfisHttpTest" time="3.685" tests="5" errors="0" skipped="0" failures="0" flakes="0">
+  <testcase name="historicoFinanceiroAntigoPodeAdotarComprovantesSemPerderPagamento" classname="br.edu.cesar.comparticar.PagamentosEPerfisHttpTest" time="0.466">
+    <system-out>2026-12-08T01:26:19.717-03:00  INFO 70 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [br.edu.cesar.comparticar.PagamentosEPerfisHttpTest]: PagamentosEPerfisHttpTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-08T01:26:19.719-03:00  INFO 70 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration br.edu.cesar.comparticar.ComparticarApplication for test class br.edu.cesar.comparticar.PagamentosEPerfisHttpTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.2.0)
+
+2026-12-08T01:26:19.733-03:00  INFO 70 --- [           main] b.e.c.c.PagamentosEPerfisHttpTest        : Starting PagamentosEPerfisHttpTest using Java 21.0.13.1 with PID 70 (started by agent in /workspace/scratch/fb9e7fbcb596/comparticar-trabalho)
+2026-12-08T01:26:19.733-03:00  INFO 70 --- [           main] b.e.c.c.PagamentosEPerfisHttpTest        : No active profile set, falling back to 1 default profile: "default"
+2026-12-08T01:26:19.850-03:00  INFO 70 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-08T01:26:19.858-03:00  INFO 70 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 4 ms. Found 0 JPA repository interfaces.
+2026-12-08T01:26:19.898-03:00  INFO 70 --- [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 0 (http)
+2026-12-08T01:26:19.900-03:00  INFO 70 --- [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-08T01:26:19.901-03:00  INFO 70 --- [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.27]
+2026-12-08T01:26:19.908-03:00  INFO 70 --- [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 174 ms
+2026-12-08T01:26:19.929-03:00  INFO 70 --- [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-08T01:26:19.942-03:00  INFO 70 --- [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-08T01:26:19.943-03:00  INFO 70 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-3 - Starting...
+2026-12-08T01:26:19.947-03:00  INFO 70 --- [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-3 - Added connection conn20: url=jdbc:h2:mem:pagamentos_perfis user=SA
+2026-12-08T01:26:19.947-03:00  INFO 70 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-3 - Start completed.
+2026-12-08T01:26:19.948-03:00  INFO 70 --- [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:h2:mem:pagamentos_perfis]
+	Database driver: H2 JDBC Driver
+	Database dialect: H2Dialect
+	Database version: 2.5.252
+	Default catalog/schema: PAGAMENTOS_PERFIS/PUBLIC
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: 100
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-08T01:26:20.102-03:00  INFO 70 --- [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-08T01:26:20.132-03:00  INFO 70 --- [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-08T01:26:20.158-03:00  INFO 70 --- [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name usuarios
+2026-12-08T01:26:20.173-03:00  INFO 70 --- [           main] o.s.b.w.a.WelcomePageHandlerMapping      : Adding welcome page template: index
+2026-12-08T01:26:20.216-03:00  INFO 70 --- [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 45401 (http) with context path '/'
+2026-12-08T01:26:20.218-03:00  INFO 70 --- [           main] b.e.c.c.PagamentosEPerfisHttpTest        : Started PagamentosEPerfisHttpTest in 0.496 seconds (process running for 10.169)
+2026-12-08T01:26:20.573-03:00  INFO 70 --- [o-auto-2-exec-1] o.a.c.c.C.[Tomcat-1].[localhost].[/]     : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-08T01:26:20.574-03:00  INFO 70 --- [o-auto-2-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-08T01:26:20.574-03:00  INFO 70 --- [o-auto-2-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 0 ms
+</system-out>
+  </testcase>
+  <testcase name="perfilAgregaNotasReaisSemExporAutoresDasRecebidas" classname="br.edu.cesar.comparticar.PagamentosEPerfisHttpTest" time="0.217" />
+  <testcase name="recusasExigemMotivoEPermitemReenvioComHistorico" classname="br.edu.cesar.comparticar.PagamentosEPerfisHttpTest" time="0.806" />
+  <testcase name="reciboPdfRateioEComprovantePrecisamDeAdministrador" classname="br.edu.cesar.comparticar.PagamentosEPerfisHttpTest" time="0.853" />
+  <testcase name="revisaoMantemPagamentosAnterioresEImpedeAprovacaoObsoleta" classname="br.edu.cesar.comparticar.PagamentosEPerfisHttpTest" time="0.489" />
+</testsuite>

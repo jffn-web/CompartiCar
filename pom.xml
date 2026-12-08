@@ -11,8 +11,8 @@
 	<groupId>br.edu.cesar</groupId>
 	<artifactId>comparticar</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
-	<name/>
-	<description/>
+	<name>CompartiCar</name>
+	<description>Compartilhamento universitário de corridas</description>
 	<url/>
 	<licenses>
 		<license/>
@@ -30,6 +30,8 @@
 		<java.version>17</java.version>
 	</properties>
 	<dependencies>
+        <dependency><groupId>io.cucumber</groupId><artifactId>cucumber-java</artifactId><version>8.1.0</version><scope>test</scope></dependency>
+        <dependency><groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter-security</artifactId></dependency>
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-h2console</artifactId>

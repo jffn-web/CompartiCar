@@ -1,0 +1,262 @@
+<?xml version='1.0' encoding='utf-8'?>
+<!-- Cópia pública: propriedades do ambiente removidas; resultados e casos de teste preservados. -->
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="br.edu.cesar.comparticar.CucumberBddTest" time="0.54" tests="1" errors="0" skipped="0" failures="0" flakes="0">
+  <testcase name="executarCenarios" classname="br.edu.cesar.comparticar.CucumberBddTest" time="0.539">
+    <system-out>
+&amp;amp#27;[1mCenário:&amp;amp#27;[22m Um estudante não consulta o comprovante de outro      &amp;amp#27;[90m# classpath:features/apoio.feature:3&amp;amp#27;[39m
+  &amp;amp#27;[32m✔&amp;amp#27;[39m &amp;amp#27;[32m&amp;amp#27;[1mDado &amp;amp#27;[22mdois estudantes cadastrados&amp;amp#27;[39m                           &amp;amp#27;[90m# br.edu.cesar.comparticar.bdd.Passos.estudantes()&amp;amp#27;[39m
+  &amp;amp#27;[32m✔&amp;amp#27;[39m &amp;amp#27;[32m&amp;amp#27;[1mQuando &amp;amp#27;[22mo segundo tenta consultar o comprovante do primeiro&amp;amp#27;[39m &amp;amp#27;[90m# br.edu.cesar.comparticar.bdd.Passos.comprovante()&amp;amp#27;[39m
+  &amp;amp#27;[32m✔&amp;amp#27;[39m &amp;amp#27;[32m&amp;amp#27;[1mEntão &amp;amp#27;[22ma consulta é recusada&amp;amp#27;[39m                                &amp;amp#27;[90m# br.edu.cesar.comparticar.bdd.Passos.consultaRecusada()&amp;amp#27;[39m
+
+&amp;amp#27;[1mCenário:&amp;amp#27;[22m Um favorito pertence somente ao titular &amp;amp#27;[90m# classpath:features/apoio.feature:8&amp;amp#27;[39m
+  &amp;amp#27;[32m✔&amp;amp#27;[39m &amp;amp#27;[32m&amp;amp#27;[1mDado &amp;amp#27;[22mdois estudantes cadastrados&amp;amp#27;[39m             &amp;amp#27;[90m# br.edu.cesar.comparticar.bdd.Passos.estudantes()&amp;amp#27;[39m
+  &amp;amp#27;[32m✔&amp;amp#27;[39m &amp;amp#27;[32m&amp;amp#27;[1mE &amp;amp#27;[22mo primeiro possui um favorito&amp;amp#27;[39m              &amp;amp#27;[90m# br.edu.cesar.comparticar.bdd.Passos.favorito()&amp;amp#27;[39m
+  &amp;amp#27;[32m✔&amp;amp#27;[39m &amp;amp#27;[32m&amp;amp#27;[1mQuando &amp;amp#27;[22mo segundo tenta excluir esse favorito&amp;amp#27;[39m &amp;amp#27;[90m# br.edu.cesar.comparticar.bdd.Passos.excluir()&amp;amp#27;[39m
+  &amp;amp#27;[32m✔&amp;amp#27;[39m &amp;amp#27;[32m&amp;amp#27;[1mEntão &amp;amp#27;[22ma exclusão é recusada&amp;amp#27;[39m                  &amp;amp#27;[90m# br.edu.cesar.comparticar.bdd.Passos.exclusaoRecusada()&amp;amp#27;[39m
+  &amp;amp#27;[32m✔&amp;amp#27;[39m &amp;amp#27;[32m&amp;amp#27;[1mE &amp;amp#27;[22mo favorito continua cadastrado&amp;amp#27;[39m             &amp;amp#27;[90m# br.edu.cesar.comparticar.bdd.Passos.continua()&amp;amp#27;[39m
+
+&amp;amp#27;[1mCenário:&amp;amp#27;[22m Reiniciar checklist preserva os itens       &amp;amp#27;[90m# classpath:features/apoio.feature:15&amp;amp#27;[39m
+  &amp;amp#27;[32m✔&amp;amp#27;[39m &amp;amp#27;[32m&amp;amp#27;[1mDado &amp;amp#27;[22mum checklist com um item concluído&amp;amp#27;[39m          &amp;amp#27;[90m# br.edu.cesar.comparticar.bdd.Passos.checklist()&amp;amp#27;[39m
+  &amp;amp#27;[32m✔&amp;amp#27;[39m &amp;amp#27;[32m&amp;amp#27;[1mQuando &amp;amp#27;[22mo titular reinicia a lista&amp;amp#27;[39m                &amp;amp#27;[90m# br.edu.cesar.comparticar.bdd.Passos.reinicia()&amp;amp#27;[39m
+  &amp;amp#27;[32m✔&amp;amp#27;[39m &amp;amp#27;[32m&amp;amp#27;[1mEntão &amp;amp#27;[22mo item continua cadastrado e fica pendente&amp;amp#27;[39m &amp;amp#27;[90m# br.edu.cesar.comparticar.bdd.Passos.pendente()&amp;amp#27;[39m
+
+&amp;amp#27;[1mCenário:&amp;amp#27;[22m Aviso publicado precisa ser retirado antes de editar &amp;amp#27;[90m# classpath:features/apoio.feature:20&amp;amp#27;[39m
+  &amp;amp#27;[32m✔&amp;amp#27;[39m &amp;amp#27;[32m&amp;amp#27;[1mDado &amp;amp#27;[22mum aviso publicado pelo administrador&amp;amp#27;[39m                &amp;amp#27;[90m# br.edu.cesar.comparticar.bdd.Passos.aviso()&amp;amp#27;[39m
+  &amp;amp#27;[32m✔&amp;amp#27;[39m &amp;amp#27;[32m&amp;amp#27;[1mQuando &amp;amp#27;[22mo administrador tenta editar o aviso publicado&amp;amp#27;[39m     &amp;amp#27;[90m# br.edu.cesar.comparticar.bdd.Passos.editar()&amp;amp#27;[39m
+  &amp;amp#27;[32m✔&amp;amp#27;[39m &amp;amp#27;[32m&amp;amp#27;[1mEntão &amp;amp#27;[22ma edição é recusada&amp;amp#27;[39m                                 &amp;amp#27;[90m# br.edu.cesar.comparticar.bdd.Passos.edicaoRecusada()&amp;amp#27;[39m
+  &amp;amp#27;[32m✔&amp;amp#27;[39m &amp;amp#27;[32m&amp;amp#27;[1mE &amp;amp#27;[22mo aviso mantém o texto original&amp;amp#27;[39m                         &amp;amp#27;[90m# br.edu.cesar.comparticar.bdd.Passos.original()&amp;amp#27;[39m
+
+@atualizacao @GA-CHAT-RN1
+&amp;amp#27;[1mEsquema do Cenário:&amp;amp#27;[22m Permissão para consultar mensagens &amp;amp#27;[90m# classpath:features/atualizacao.feature:13&amp;amp#27;[39m
+  &amp;amp#27;[32m✔&amp;amp#27;[39m &amp;amp#27;[32m&amp;amp#27;[1mDado &amp;amp#27;[22mum chat com usuário na condição &amp;amp#27;[1m"confirmado"&amp;amp#27;[22m&amp;amp#27;[39m  &amp;amp#27;[90m# br.edu.cesar.comparticar.bdd.PassosAtualizacao.prepararPerfil(java.lang.String)&amp;amp#27;[39m
+  &amp;amp#27;[32m✔&amp;amp#27;[39m &amp;amp#27;[32m&amp;amp#27;[1mQuando &amp;amp#27;[22mo usuário consulta as mensagens&amp;amp#27;[39m             &amp;amp#27;[90m# br.edu.cesar.comparticar.bdd.PassosAtualizacao.consultarMensagens()&amp;amp#27;[39m
+  &amp;amp#27;[32m✔&amp;amp#27;[39m &amp;amp#27;[32m&amp;amp#27;[1mEntão &amp;amp#27;[22ma consulta do chat é &amp;amp#27;[1m"permitida"&amp;amp#27;[22m&amp;amp#27;[39m             &amp;amp#27;[90m# br.edu.cesar.comparticar.bdd.PassosAtualizacao.conferirConsulta(java.lang.String)&amp;amp#27;[39m
+
+@atualizacao @GA-CHAT-RN1
+&amp;amp#27;[1mEsquema do Cenário:&amp;amp#27;[22m Permissão para consultar mensagens &amp;amp#27;[90m# classpath:features/atualizacao.feature:14&amp;amp#27;[39m
+  &amp;amp#27;[32m✔&amp;amp#27;[39m &amp;amp#27;[32m&amp;amp#27;[1mDado &amp;amp#27;[22mum chat com usuário na condição &amp;amp#27;[1m"responsavel"&amp;amp#27;[22m&amp;amp#27;[39m &amp;amp#27;[90m# br.edu.cesar.comparticar.bdd.PassosAtualizacao.prepararPerfil(java.lang.String)&amp;amp#27;[39m
+  &amp;amp#27;[32m✔&amp;amp#27;[39m &amp;amp#27;[32m&amp;amp#27;[1mQuando &amp;amp#27;[22mo usuário consulta as mensagens&amp;amp#27;[39m             &amp;amp#27;[90m# br.edu.cesar.comparticar.bdd.PassosAtualizacao.consultarMensagens()&amp;amp#27;[39m
+  &amp;amp#27;[32m✔&amp;amp#27;[39m &amp;amp#27;[32m&amp;amp#27;[1mEntão &amp;amp#27;[22ma consulta do chat é &amp;amp#27;[1m"permitida"&amp;amp#27;[22m&amp;amp#27;[39m             &amp;amp#27;[90m# br.edu.cesar.comparticar.bdd.PassosAtualizacao.conferirConsulta(java.lang.String)&amp;amp#27;[39m
+
+@atualizacao @GA-CHAT-RN1
+&amp;amp#27;[1mEsquema do Cenário:&amp;amp#27;[22m Permissão para consultar mensagens &amp;amp#27;[90m# classpath:features/atualizacao.feature:15&amp;amp#27;[39m
+  &amp;amp#27;[32m✔&amp;amp#27;[39m &amp;amp#27;[32m&amp;amp#27;[1mDado &amp;amp#27;[22mum chat com usuário na condição &amp;amp#27;[1m"solicitante"&amp;amp#27;[22m&amp;amp#27;[39m &amp;amp#27;[90m# br.edu.cesar.comparticar.bdd.PassosAtualizacao.prepararPerfil(java.lang.String)&amp;amp#27;[39m
+  &amp;amp#27;[32m✔&amp;amp#27;[39m &amp;amp#27;[32m&amp;amp#27;[1mQuando &amp;amp#27;[22mo usuário consulta as mensagens&amp;amp#27;[39m             &amp;amp#27;[90m# br.edu.cesar.comparticar.bdd.PassosAtualizacao.consultarMensagens()&amp;amp#27;[39m
+  &amp;amp#27;[32m✔&amp;amp#27;[39m &amp;amp#27;[32m&amp;amp#27;[1mEntão &amp;amp#27;[22ma consulta do chat é &amp;amp#27;[1m"recusada"&amp;amp#27;[22m&amp;amp#27;[39m              &amp;amp#27;[90m# br.edu.cesar.comparticar.bdd.PassosAtualizacao.conferirConsulta(java.lang.String)&amp;amp#27;[39m
+
+@atualizacao @GA-CHAT-RN1
+&amp;amp#27;[1mEsquema do Cenário:&amp;amp#27;[22m Permissão para consultar mensagens &amp;amp#27;[90m# classpath:features/atualizacao.feature:16&amp;amp#27;[39m
+  &amp;amp#27;[32m✔&amp;amp#27;[39m &amp;amp#27;[32m&amp;amp#27;[1mDado &amp;amp#27;[22mum chat com usuário na condição &amp;amp#27;[1m"visitante"&amp;amp#27;[22m&amp;amp#27;[39m   &amp;amp#27;[90m# br.edu.cesar.comparticar.bdd.PassosAtualizacao.prepararPerfil(java.lang.String)&amp;amp#27;[39m
+  &amp;amp#27;[32m✔&amp;amp#27;[39m &amp;amp#27;[32m&amp;amp#27;[1mQuando &amp;amp#27;[22mo usuário consulta as mensagens&amp;amp#27;[39m             &amp;amp#27;[90m# br.edu.cesar.comparticar.bdd.PassosAtualizacao.consultarMensagens()&amp;amp#27;[39m
+  &amp;amp#27;[32m✔&amp;amp#27;[39m &amp;amp#27;[32m&amp;amp#27;[1mEntão &amp;amp#27;[22ma consulta do chat é &amp;amp#27;[1m"recusada"&amp;amp#27;[22m&amp;amp#27;[39m              &amp;amp#27;[90m# br.edu.cesar.comparticar.bdd.PassosAtualizacao.conferirConsulta(java.lang.String)&amp;amp#27;[39m
+
+@atualizacao @GA-CHAT-RN1
+&amp;amp#27;[1mEsquema do Cenário:&amp;amp#27;[22m Permissão para consultar mensagens   &amp;amp#27;[90m# classpath:features/atualizacao.feature:17&amp;amp#27;[39m
+  &amp;amp#27;[32m✔&amp;amp#27;[39m &amp;amp#27;[32m&amp;amp#27;[1mDado &amp;amp#27;[22mum chat com usuário na condição &amp;amp#27;[1m"administrador"&amp;amp#27;[22m&amp;amp#27;[39m &amp;amp#27;[90m# br.edu.cesar.comparticar.bdd.PassosAtualizacao.prepararPerfil(java.lang.String)&amp;amp#27;[39m
+  &amp;amp#27;[32m✔&amp;amp#27;[39m &amp;amp#27;[32m&amp;amp#27;[1mQuando &amp;amp#27;[22mo usuário consulta as mensagens&amp;amp#27;[39m               &amp;amp#27;[90m# br.edu.cesar.comparticar.bdd.PassosAtualizacao.consultarMensagens()&amp;amp#27;[39m
+  &amp;amp#27;[32m✔&amp;amp#27;[39m &amp;amp#27;[32m&amp;amp#27;[1mEntão &amp;amp#27;[22ma consulta do chat é &amp;amp#27;[1m"recusada"&amp;amp#27;[22m&amp;amp#27;[39m                &amp;amp#27;[90m# br.edu.cesar.comparticar.bdd.PassosAtualizacao.conferirConsulta(java.lang.String)&amp;amp#27;[39m
+
+@atualizacao @GA-CHAT-RN1
+&amp;amp#27;[1mEsquema do Cenário:&amp;amp#27;[22m Permissão para consultar mensagens &amp;amp#27;[90m# classpath:features/atualizacao.feature:18&amp;amp#27;[39m
+  &amp;amp#27;[32m✔&amp;amp#27;[39m &amp;amp#27;[32m&amp;amp#27;[1mDado &amp;amp#27;[22mum chat com usuário na condição &amp;amp#27;[1m"saiu"&amp;amp#27;[22m&amp;amp#27;[39m        &amp;amp#27;[90m# br.edu.cesar.comparticar.bdd.PassosAtualizacao.prepararPerfil(java.lang.String)&amp;amp#27;[39m
+  &amp;amp#27;[32m✔&amp;amp#27;[39m &amp;amp#27;[32m&amp;amp#27;[1mQuando &amp;amp#27;[22mo usuário consulta as mensagens&amp;amp#27;[39m             &amp;amp#27;[90m# br.edu.cesar.comparticar.bdd.PassosAtualizacao.consultarMensagens()&amp;amp#27;[39m
+  &amp;amp#27;[32m✔&amp;amp#27;[39m &amp;amp#27;[32m&amp;amp#27;[1mEntão &amp;amp#27;[22ma consulta do chat é &amp;amp#27;[1m"recusada"&amp;amp#27;[22m&amp;amp#27;[39m              &amp;amp#27;[90m# br.edu.cesar.comparticar.bdd.PassosAtualizacao.conferirConsulta(java.lang.String)&amp;amp#27;[39m
+
+@atualizacao @GA-CHAT-RN1
+&amp;amp#27;[1mEsquema do Cenário:&amp;amp#27;[22m Permissão para consultar mensagens &amp;amp#27;[90m# classpath:features/atualizacao.feature:19&amp;amp#27;[39m
+  &amp;amp#27;[32m✔&amp;amp#27;[39m &amp;amp#27;[32m&amp;amp#27;[1mDado &amp;amp#27;[22mum chat com usuário na condição &amp;amp#27;[1m"inativo"&amp;amp#27;[22m&amp;amp#27;[39m     &amp;amp#27;[90m# br.edu.cesar.comparticar.bdd.PassosAtualizacao.prepararPerfil(java.lang.String)&amp;amp#27;[39m
+  &amp;amp#27;[32m✔&amp;amp#27;[39m &amp;amp#27;[32m&amp;amp#27;[1mQuando &amp;amp#27;[22mo usuário consulta as mensagens&amp;amp#27;[39m             &amp;amp#27;[90m# br.edu.cesar.comparticar.bdd.PassosAtualizacao.consultarMensagens()&amp;amp#27;[39m
+  &amp;amp#27;[32m✔&amp;amp#27;[39m &amp;amp#27;[32m&amp;amp#27;[1mEntão &amp;amp#27;[22ma consulta do chat é &amp;amp#27;[1m"recusada"&amp;amp#27;[22m&amp;amp#27;[39m              &amp;amp#27;[90m# br.edu.cesar.comparticar.bdd.PassosAtualizacao.conferirConsulta(java.lang.String)&amp;amp#27;[39m
+
+@atualizacao @GA-CHAT-RN1
+&amp;amp#27;[1mCenário:&amp;amp#27;[22m Confirmação habilita o chat e saída revoga acesso &amp;amp#27;[90m# classpath:features/atualizacao.feature:22&amp;amp#27;[39m
+  &amp;amp#27;[32m✔&amp;amp#27;[39m &amp;amp#27;[32m&amp;amp#27;[1mDado &amp;amp#27;[22mum chat com usuário na condição &amp;amp#27;[1m"solicitante"&amp;amp#27;[22m&amp;amp#27;[39m     &amp;amp#27;[90m# br.edu.cesar.comparticar.bdd.PassosAtualizacao.prepararPerfil(java.lang.String)&amp;amp#27;[39m
+  &amp;amp#27;[32m✔&amp;amp#27;[39m &amp;amp#27;[32m&amp;amp#27;[1mQuando &amp;amp#27;[22ma participação passa para confirmada&amp;amp#27;[39m            &amp;amp#27;[90m# br.edu.cesar.comparticar.bdd.PassosAtualizacao.confirmarParticipacao()&amp;amp#27;[39m
+  &amp;amp#27;[32m✔&amp;amp#27;[39m &amp;amp#27;[32m&amp;amp#27;[1mEntão &amp;amp#27;[22mo usuário consegue ler e enviar mensagens&amp;amp#27;[39m        &amp;amp#27;[90m# br.edu.cesar.comparticar.bdd.PassosAtualizacao.permitirLeituraEnvio()&amp;amp#27;[39m
+  &amp;amp#27;[32m✔&amp;amp#27;[39m &amp;amp#27;[32m&amp;amp#27;[1mQuando &amp;amp#27;[22ma participação passa para saiu&amp;amp#27;[39m                  &amp;amp#27;[90m# br.edu.cesar.comparticar.bdd.PassosAtualizacao.sairDoGrupo()&amp;amp#27;[39m
+  &amp;amp#27;[32m✔&amp;amp#27;[39m &amp;amp#27;[32m&amp;amp#27;[1mEntão &amp;amp#27;[22mo usuário não consegue ler nem enviar mensagens&amp;amp#27;[39m  &amp;amp#27;[90m# br.edu.cesar.comparticar.bdd.PassosAtualizacao.recusarLeituraEnvio()&amp;amp#27;[39m
+  &amp;amp#27;[32m✔&amp;amp#27;[39m &amp;amp#27;[32m&amp;amp#27;[1mE &amp;amp#27;[22mo histórico anterior permanece armazenado&amp;amp#27;[39m            &amp;amp#27;[90m# br.edu.cesar.comparticar.bdd.PassosAtualizacao.preservarHistorico()&amp;amp#27;[39m
+
+@atualizacao @GA-CHAT-RN2
+&amp;amp#27;[1mEsquema do Cenário:&amp;amp#27;[22m Limites de conteúdo                  &amp;amp#27;[90m# classpath:features/atualizacao.feature:37&amp;amp#27;[39m
+  &amp;amp#27;[32m✔&amp;amp#27;[39m &amp;amp#27;[32m&amp;amp#27;[1mDado &amp;amp#27;[22mum chat com usuário na condição &amp;amp#27;[1m"confirmado"&amp;amp#27;[22m&amp;amp#27;[39m    &amp;amp#27;[90m# br.edu.cesar.comparticar.bdd.PassosAtualizacao.prepararPerfil(java.lang.String)&amp;amp#27;[39m
+  &amp;amp#27;[32m✔&amp;amp#27;[39m &amp;amp#27;[32m&amp;amp#27;[1mQuando &amp;amp#27;[22mo usuário envia conteúdo do tipo &amp;amp#27;[1m"so espacos"&amp;amp#27;[22m&amp;amp#27;[39m &amp;amp#27;[90m# br.edu.cesar.comparticar.bdd.PassosAtualizacao.enviarConteudo(java.lang.String)&amp;amp#27;[39m
+  &amp;amp#27;[32m✔&amp;amp#27;[39m &amp;amp#27;[32m&amp;amp#27;[1mEntão &amp;amp#27;[22mo envio do chat é &amp;amp#27;[1m"recusado"&amp;amp#27;[22m&amp;amp#27;[39m                   &amp;amp#27;[90m# br.edu.cesar.comparticar.bdd.PassosAtualizacao.conferirEnvio(java.lang.String)&amp;amp#27;[39m
+
+@atualizacao @GA-CHAT-RN2
+&amp;amp#27;[1mEsquema do Cenário:&amp;amp#27;[22m Limites de conteúdo                  &amp;amp#27;[90m# classpath:features/atualizacao.feature:38&amp;amp#27;[39m
+  &amp;amp#27;[32m✔&amp;amp#27;[39m &amp;amp#27;[32m&amp;amp#27;[1mDado &amp;amp#27;[22mum chat com usuário na condição &amp;amp#27;[1m"confirmado"&amp;amp#27;[22m&amp;amp#27;[39m    &amp;amp#27;[90m# br.edu.cesar.comparticar.bdd.PassosAtualizacao.prepararPerfil(java.lang.String)&amp;amp#27;[39m
+  &amp;amp#27;[32m✔&amp;amp#27;[39m &amp;amp#27;[32m&amp;amp#27;[1mQuando &amp;amp#27;[22mo usuário envia conteúdo do tipo &amp;amp#27;[1m"mil letras"&amp;amp#27;[22m&amp;amp#27;[39m &amp;amp#27;[90m# br.edu.cesar.comparticar.bdd.PassosAtualizacao.enviarConteudo(java.lang.String)&amp;amp#27;[39m
+  &amp;amp#27;[32m✔&amp;amp#27;[39m &amp;amp#27;[32m&amp;amp#27;[1mEntão &amp;amp#27;[22mo envio do chat é &amp;amp#27;[1m"permitido"&amp;amp#27;[22m&amp;amp#27;[39m                  &amp;amp#27;[90m# br.edu.cesar.comparticar.bdd.PassosAtualizacao.conferirEnvio(java.lang.String)&amp;amp#27;[39m
+
+@atualizacao @GA-CHAT-RN2
+&amp;amp#27;[1mEsquema do Cenário:&amp;amp#27;[22m Limites de conteúdo                 &amp;amp#27;[90m# classpath:features/atualizacao.feature:39&amp;amp#27;[39m
+  &amp;amp#27;[32m✔&amp;amp#27;[39m &amp;amp#27;[32m&amp;amp#27;[1mDado &amp;amp#27;[22mum chat com usuário na condição &amp;amp#27;[1m"confirmado"&amp;amp#27;[22m&amp;amp#27;[39m   &amp;amp#27;[90m# br.edu.cesar.comparticar.bdd.PassosAtualizacao.prepararPerfil(java.lang.String)&amp;amp#27;[39m
+  &amp;amp#27;[32m✔&amp;amp#27;[39m &amp;amp#27;[32m&amp;amp#27;[1mQuando &amp;amp#27;[22mo usuário envia conteúdo do tipo &amp;amp#27;[1m"mil e uma"&amp;amp#27;[22m&amp;amp#27;[39m &amp;amp#27;[90m# br.edu.cesar.comparticar.bdd.PassosAtualizacao.enviarConteudo(java.lang.String)&amp;amp#27;[39m
+  &amp;amp#27;[32m✔&amp;amp#27;[39m &amp;amp#27;[32m&amp;amp#27;[1mEntão &amp;amp#27;[22mo envio do chat é &amp;amp#27;[1m"recusado"&amp;amp#27;[22m&amp;amp#27;[39m                  &amp;amp#27;[90m# br.edu.cesar.comparticar.bdd.PassosAtualizacao.conferirEnvio(java.lang.String)&amp;amp#27;[39m
+
+@atualizacao @GA-CHAT-RN3
+&amp;amp#27;[1mCenário:&amp;amp#27;[22m Texto literal, autor e horário definidos pelo sistema                &amp;amp#27;[90m# classpath:features/atualizacao.feature:42&amp;amp#27;[39m
+  &amp;amp#27;[32m✔&amp;amp#27;[39m &amp;amp#27;[32m&amp;amp#27;[1mDado &amp;amp#27;[22mum chat com usuário na condição &amp;amp#27;[1m"confirmado"&amp;amp#27;[22m&amp;amp#27;[39m                         &amp;amp#27;[90m# br.edu.cesar.comparticar.bdd.PassosAtualizacao.prepararPerfil(java.lang.String)&amp;amp#27;[39m
+  &amp;amp#27;[32m✔&amp;amp#27;[39m &amp;amp#27;[32m&amp;amp#27;[1mQuando &amp;amp#27;[22mo usuário envia conteúdo do tipo &amp;amp#27;[1m"texto literal"&amp;amp#27;[22m&amp;amp#27;[39m                   &amp;amp#27;[90m# br.edu.cesar.comparticar.bdd.PassosAtualizacao.enviarConteudo(java.lang.String)&amp;amp#27;[39m
+  &amp;amp#27;[32m✔&amp;amp#27;[39m &amp;amp#27;[32m&amp;amp#27;[1mEntão &amp;amp#27;[22mo envio do chat é &amp;amp#27;[1m"permitido"&amp;amp#27;[22m&amp;amp#27;[39m                                       &amp;amp#27;[90m# br.edu.cesar.comparticar.bdd.PassosAtualizacao.conferirEnvio(java.lang.String)&amp;amp#27;[39m
+  &amp;amp#27;[32m✔&amp;amp#27;[39m &amp;amp#27;[32m&amp;amp#27;[1mE &amp;amp#27;[22ma mensagem conserva o texto literal e registra autor e horário corretos&amp;amp#27;[39m &amp;amp#27;[90m# br.edu.cesar.comparticar.bdd.PassosAtualizacao.conferirAutoria()&amp;amp#27;[39m
+
+@atualizacao @GA-CHAT-RN4
+&amp;amp#27;[1mCenário:&amp;amp#27;[22m Repetição da tentativa não duplica mensagem      &amp;amp#27;[90m# classpath:features/atualizacao.feature:49&amp;amp#27;[39m
+  &amp;amp#27;[32m✔&amp;amp#27;[39m &amp;amp#27;[32m&amp;amp#27;[1mDado &amp;amp#27;[22mum chat com usuário na condição &amp;amp#27;[1m"confirmado"&amp;amp#27;[22m&amp;amp#27;[39m     &amp;amp#27;[90m# br.edu.cesar.comparticar.bdd.PassosAtualizacao.prepararPerfil(java.lang.String)&amp;amp#27;[39m
+  &amp;amp#27;[32m✔&amp;amp#27;[39m &amp;amp#27;[32m&amp;amp#27;[1mQuando &amp;amp#27;[22mo usuário repete a mesma tentativa de envio&amp;amp#27;[39m    &amp;amp#27;[90m# br.edu.cesar.comparticar.bdd.PassosAtualizacao.repetirTentativa()&amp;amp#27;[39m
+  &amp;amp#27;[32m✔&amp;amp#27;[39m &amp;amp#27;[32m&amp;amp#27;[1mEntão &amp;amp#27;[22mexiste apenas uma mensagem dessa tentativa&amp;amp#27;[39m      &amp;amp#27;[90m# br.edu.cesar.comparticar.bdd.PassosAtualizacao.conferirMensagemUnica()&amp;amp#27;[39m
+  &amp;amp#27;[32m✔&amp;amp#27;[39m &amp;amp#27;[32m&amp;amp#27;[1mQuando &amp;amp#27;[22mo usuário reutiliza a chave com outro conteúdo&amp;amp#27;[39m &amp;amp#27;[90m# br.edu.cesar.comparticar.bdd.PassosAtualizacao.reutilizarChave()&amp;amp#27;[39m
+  &amp;amp#27;[32m✔&amp;amp#27;[39m &amp;amp#27;[32m&amp;amp#27;[1mEntão &amp;amp#27;[22mo envio do chat é &amp;amp#27;[1m"recusado"&amp;amp#27;[22m&amp;amp#27;[39m                    &amp;amp#27;[90m# br.edu.cesar.comparticar.bdd.PassosAtualizacao.conferirEnvio(java.lang.String)&amp;amp#27;[39m
+
+@atualizacao @GA-CHAT-RN5
+&amp;amp#27;[1mEsquema do Cenário:&amp;amp#27;[22m Situação do grupo determina novos envios &amp;amp#27;[90m# classpath:features/atualizacao.feature:65&amp;amp#27;[39m
+  &amp;amp#27;[32m✔&amp;amp#27;[39m &amp;amp#27;[32m&amp;amp#27;[1mDado &amp;amp#27;[22mum chat com usuário na condição &amp;amp#27;[1m"confirmado"&amp;amp#27;[22m&amp;amp#27;[39m        &amp;amp#27;[90m# br.edu.cesar.comparticar.bdd.PassosAtualizacao.prepararPerfil(java.lang.String)&amp;amp#27;[39m
+  &amp;amp#27;[32m✔&amp;amp#27;[39m &amp;amp#27;[32m&amp;amp#27;[1mE &amp;amp#27;[22mo grupo está na situação &amp;amp#27;[1m"CANCELADO"&amp;amp#27;[22m&amp;amp#27;[39m                   &amp;amp#27;[90m# br.edu.cesar.comparticar.bdd.PassosAtualizacao.alterarSituacao(java.lang.String)&amp;amp#27;[39m
+  &amp;amp#27;[32m✔&amp;amp#27;[39m &amp;amp#27;[32m&amp;amp#27;[1mQuando &amp;amp#27;[22mo usuário envia conteúdo do tipo &amp;amp#27;[1m"normal"&amp;amp#27;[22m&amp;amp#27;[39m         &amp;amp#27;[90m# br.edu.cesar.comparticar.bdd.PassosAtualizacao.enviarConteudo(java.lang.String)&amp;amp#27;[39m
+  &amp;amp#27;[32m✔&amp;amp#27;[39m &amp;amp#27;[32m&amp;amp#27;[1mEntão &amp;amp#27;[22mo envio do chat é &amp;amp#27;[1m"recusado"&amp;amp#27;[22m&amp;amp#27;[39m                       &amp;amp#27;[90m# br.edu.cesar.comparticar.bdd.PassosAtualizacao.conferirEnvio(java.lang.String)&amp;amp#27;[39m
+  &amp;amp#27;[32m✔&amp;amp#27;[39m &amp;amp#27;[32m&amp;amp#27;[1mE &amp;amp#27;[22mo histórico continua acessível ao participante&amp;amp#27;[39m         &amp;amp#27;[90m# br.edu.cesar.comparticar.bdd.PassosAtualizacao.lerHistorico()&amp;amp#27;[39m
+
+@atualizacao @GA-CHAT-RN5
+&amp;amp#27;[1mEsquema do Cenário:&amp;amp#27;[22m Situação do grupo determina novos envios &amp;amp#27;[90m# classpath:features/atualizacao.feature:66&amp;amp#27;[39m
+  &amp;amp#27;[32m✔&amp;amp#27;[39m &amp;amp#27;[32m&amp;amp#27;[1mDado &amp;amp#27;[22mum chat com usuário na condição &amp;amp#27;[1m"confirmado"&amp;amp#27;[22m&amp;amp#27;[39m        &amp;amp#27;[90m# br.edu.cesar.comparticar.bdd.PassosAtualizacao.prepararPerfil(java.lang.String)&amp;amp#27;[39m
+  &amp;amp#27;[32m✔&amp;amp#27;[39m &amp;amp#27;[32m&amp;amp#27;[1mE &amp;amp#27;[22mo grupo está na situação &amp;amp#27;[1m"EXPIRADO"&amp;amp#27;[22m&amp;amp#27;[39m                    &amp;amp#27;[90m# br.edu.cesar.comparticar.bdd.PassosAtualizacao.alterarSituacao(java.lang.String)&amp;amp#27;[39m
+  &amp;amp#27;[32m✔&amp;amp#27;[39m &amp;amp#27;[32m&amp;amp#27;[1mQuando &amp;amp#27;[22mo usuário envia conteúdo do tipo &amp;amp#27;[1m"normal"&amp;amp#27;[22m&amp;amp#27;[39m         &amp;amp#27;[90m# br.edu.cesar.comparticar.bdd.PassosAtualizacao.enviarConteudo(java.lang.String)&amp;amp#27;[39m
+  &amp;amp#27;[32m✔&amp;amp#27;[39m &amp;amp#27;[32m&amp;amp#27;[1mEntão &amp;amp#27;[22mo envio do chat é &amp;amp#27;[1m"recusado"&amp;amp#27;[22m&amp;amp#27;[39m                       &amp;amp#27;[90m# br.edu.cesar.comparticar.bdd.PassosAtualizacao.conferirEnvio(java.lang.String)&amp;amp#27;[39m
+  &amp;amp#27;[32m✔&amp;amp#27;[39m &amp;amp#27;[32m&amp;amp#27;[1mE &amp;amp#27;[22mo histórico continua acessível ao participante&amp;amp#27;[39m         &amp;amp#27;[90m# br.edu.cesar.comparticar.bdd.PassosAtualizacao.lerHistorico()&amp;amp#27;[39m
+
+@atualizacao @GA-CHAT-RN5
+&amp;amp#27;[1mEsquema do Cenário:&amp;amp#27;[22m Situação do grupo determina novos envios &amp;amp#27;[90m# classpath:features/atualizacao.feature:67&amp;amp#27;[39m
+  &amp;amp#27;[32m✔&amp;amp#27;[39m &amp;amp#27;[32m&amp;amp#27;[1mDado &amp;amp#27;[22mum chat com usuário na condição &amp;amp#27;[1m"confirmado"&amp;amp#27;[22m&amp;amp#27;[39m        &amp;amp#27;[90m# br.edu.cesar.comparticar.bdd.PassosAtualizacao.prepararPerfil(java.lang.String)&amp;amp#27;[39m
+  &amp;amp#27;[32m✔&amp;amp#27;[39m &amp;amp#27;[32m&amp;amp#27;[1mE &amp;amp#27;[22mo grupo está na situação &amp;amp#27;[1m"PRAZO_ESGOTADO"&amp;amp#27;[22m&amp;amp#27;[39m              &amp;amp#27;[90m# br.edu.cesar.comparticar.bdd.PassosAtualizacao.alterarSituacao(java.lang.String)&amp;amp#27;[39m
+  &amp;amp#27;[32m✔&amp;amp#27;[39m &amp;amp#27;[32m&amp;amp#27;[1mQuando &amp;amp#27;[22mo usuário envia conteúdo do tipo &amp;amp#27;[1m"normal"&amp;amp#27;[22m&amp;amp#27;[39m         &amp;amp#27;[90m# br.edu.cesar.comparticar.bdd.PassosAtualizacao.enviarConteudo(java.lang.String)&amp;amp#27;[39m
+  &amp;amp#27;[32m✔&amp;amp#27;[39m &amp;amp#27;[32m&amp;amp#27;[1mEntão &amp;amp#27;[22mo envio do chat é &amp;amp#27;[1m"recusado"&amp;amp#27;[22m&amp;amp#27;[39m                       &amp;amp#27;[90m# br.edu.cesar.comparticar.bdd.PassosAtualizacao.conferirEnvio(java.lang.String)&amp;amp#27;[39m
+  &amp;amp#27;[32m✔&amp;amp#27;[39m &amp;amp#27;[32m&amp;amp#27;[1mE &amp;amp#27;[22mo histórico continua acessível ao participante&amp;amp#27;[39m         &amp;amp#27;[90m# br.edu.cesar.comparticar.bdd.PassosAtualizacao.lerHistorico()&amp;amp#27;[39m
+
+@atualizacao @GA-CHAT-RN5
+&amp;amp#27;[1mEsquema do Cenário:&amp;amp#27;[22m Situação do grupo determina novos envios &amp;amp#27;[90m# classpath:features/atualizacao.feature:68&amp;amp#27;[39m
+  &amp;amp#27;[32m✔&amp;amp#27;[39m &amp;amp#27;[32m&amp;amp#27;[1mDado &amp;amp#27;[22mum chat com usuário na condição &amp;amp#27;[1m"confirmado"&amp;amp#27;[22m&amp;amp#27;[39m        &amp;amp#27;[90m# br.edu.cesar.comparticar.bdd.PassosAtualizacao.prepararPerfil(java.lang.String)&amp;amp#27;[39m
+  &amp;amp#27;[32m✔&amp;amp#27;[39m &amp;amp#27;[32m&amp;amp#27;[1mE &amp;amp#27;[22mo grupo está na situação &amp;amp#27;[1m"ENCERRADO"&amp;amp#27;[22m&amp;amp#27;[39m                   &amp;amp#27;[90m# br.edu.cesar.comparticar.bdd.PassosAtualizacao.alterarSituacao(java.lang.String)&amp;amp#27;[39m
+  &amp;amp#27;[32m✔&amp;amp#27;[39m &amp;amp#27;[32m&amp;amp#27;[1mQuando &amp;amp#27;[22mo usuário envia conteúdo do tipo &amp;amp#27;[1m"normal"&amp;amp#27;[22m&amp;amp#27;[39m         &amp;amp#27;[90m# br.edu.cesar.comparticar.bdd.PassosAtualizacao.enviarConteudo(java.lang.String)&amp;amp#27;[39m
+  &amp;amp#27;[32m✔&amp;amp#27;[39m &amp;amp#27;[32m&amp;amp#27;[1mEntão &amp;amp#27;[22mo envio do chat é &amp;amp#27;[1m"permitido"&amp;amp#27;[22m&amp;amp#27;[39m                      &amp;amp#27;[90m# br.edu.cesar.comparticar.bdd.PassosAtualizacao.conferirEnvio(java.lang.String)&amp;amp#27;[39m
+  &amp;amp#27;[32m✔&amp;amp#27;[39m &amp;amp#27;[32m&amp;amp#27;[1mE &amp;amp#27;[22mo histórico continua acessível ao participante&amp;amp#27;[39m         &amp;amp#27;[90m# br.edu.cesar.comparticar.bdd.PassosAtualizacao.lerHistorico()&amp;amp#27;[39m
+
+@atualizacao @GU-FAV-RN2
+&amp;amp#27;[1mCenário:&amp;amp#27;[22m Favorito com ponto cadastrado preenche a intenção   &amp;amp#27;[90m# classpath:features/atualizacao.feature:71&amp;amp#27;[39m
+  &amp;amp#27;[32m✔&amp;amp#27;[39m &amp;amp#27;[32m&amp;amp#27;[1mDado &amp;amp#27;[22mum favorito pessoal associado a ponto cadastrado&amp;amp#27;[39m    &amp;amp#27;[90m# br.edu.cesar.comparticar.bdd.PassosAtualizacao.criarFavoritoAssociado()&amp;amp#27;[39m
+  &amp;amp#27;[32m✔&amp;amp#27;[39m &amp;amp#27;[32m&amp;amp#27;[1mQuando &amp;amp#27;[22mo titular usa o favorito como origem&amp;amp#27;[39m              &amp;amp#27;[90m# br.edu.cesar.comparticar.bdd.PassosAtualizacao.usarComoOrigem()&amp;amp#27;[39m
+  &amp;amp#27;[32m✔&amp;amp#27;[39m &amp;amp#27;[32m&amp;amp#27;[1mEntão &amp;amp#27;[22mo ponto retornado corresponde ao ponto do favorito&amp;amp#27;[39m &amp;amp#27;[90m# br.edu.cesar.comparticar.bdd.PassosAtualizacao.conferirPonto()&amp;amp#27;[39m
+  &amp;amp#27;[32m✔&amp;amp#27;[39m &amp;amp#27;[32m&amp;amp#27;[1mE &amp;amp#27;[22moutro usuário não pode usar esse favorito&amp;amp#27;[39m              &amp;amp#27;[90m# br.edu.cesar.comparticar.bdd.PassosAtualizacao.negarFavoritoAlheio()&amp;amp#27;[39m
+
+@atualizacao @GU-FAV-RN2
+&amp;amp#27;[1mCenário:&amp;amp#27;[22m Endereço livre permanece salvo sem criar ponto de viagem &amp;amp#27;[90m# classpath:features/atualizacao.feature:78&amp;amp#27;[39m
+  &amp;amp#27;[32m✔&amp;amp#27;[39m &amp;amp#27;[32m&amp;amp#27;[1mDado &amp;amp#27;[22mum favorito pessoal sem ponto associado&amp;amp#27;[39m                  &amp;amp#27;[90m# br.edu.cesar.comparticar.bdd.PassosAtualizacao.criarFavoritoLivre()&amp;amp#27;[39m
+  &amp;amp#27;[32m✔&amp;amp#27;[39m &amp;amp#27;[32m&amp;amp#27;[1mQuando &amp;amp#27;[22mo titular tenta usar o favorito no planejamento&amp;amp#27;[39m        &amp;amp#27;[90m# br.edu.cesar.comparticar.bdd.PassosAtualizacao.tentarUsarFavorito()&amp;amp#27;[39m
+  &amp;amp#27;[32m✔&amp;amp#27;[39m &amp;amp#27;[32m&amp;amp#27;[1mEntão &amp;amp#27;[22mo uso como ponto é recusado e o endereço continua salvo&amp;amp#27;[39m &amp;amp#27;[90m# br.edu.cesar.comparticar.bdd.PassosAtualizacao.conferirEnderecoMantido()&amp;amp#27;[39m
+
+@atualizacao @GA-AVA-RN1
+&amp;amp#27;[1mCenário:&amp;amp#27;[22m Avaliações consideram presenças reais                      &amp;amp#27;[90m# classpath:features/atualizacao.feature:84&amp;amp#27;[39m
+  &amp;amp#27;[32m✔&amp;amp#27;[39m &amp;amp#27;[32m&amp;amp#27;[1mDado &amp;amp#27;[22muma viagem encerrada com dois presentes e um ausente&amp;amp#27;[39m       &amp;amp#27;[90m# br.edu.cesar.comparticar.bdd.PassosAtualizacao.prepararPresencas()&amp;amp#27;[39m
+  &amp;amp#27;[32m✔&amp;amp#27;[39m &amp;amp#27;[32m&amp;amp#27;[1mQuando &amp;amp#27;[22mconsulto os companheiros avaliáveis do primeiro presente&amp;amp#27;[39m &amp;amp#27;[90m# br.edu.cesar.comparticar.bdd.PassosAtualizacao.consultarCompanheiros()&amp;amp#27;[39m
+  &amp;amp#27;[32m✔&amp;amp#27;[39m &amp;amp#27;[32m&amp;amp#27;[1mEntão &amp;amp#27;[22msomente o outro presente aparece para avaliação&amp;amp#27;[39m           &amp;amp#27;[90m# br.edu.cesar.comparticar.bdd.PassosAtualizacao.conferirCompanheiro()&amp;amp#27;[39m
+
+@atualizacao @GU-CON-RN3
+&amp;amp#27;[1mCenário:&amp;amp#27;[22m Troca de comprovante pede nova análise          &amp;amp#27;[90m# classpath:features/atualizacao.feature:90&amp;amp#27;[39m
+  &amp;amp#27;[32m✔&amp;amp#27;[39m &amp;amp#27;[32m&amp;amp#27;[1mDado &amp;amp#27;[22muma conta aprovada sem viagem ativa&amp;amp#27;[39m             &amp;amp#27;[90m# br.edu.cesar.comparticar.bdd.PassosAtualizacao.prepararContaAprovada()&amp;amp#27;[39m
+  &amp;amp#27;[32m✔&amp;amp#27;[39m &amp;amp#27;[32m&amp;amp#27;[1mQuando &amp;amp#27;[22mo titular substitui o comprovante acadêmico&amp;amp#27;[39m   &amp;amp#27;[90m# br.edu.cesar.comparticar.bdd.PassosAtualizacao.substituirComprovante()&amp;amp#27;[39m
+  &amp;amp#27;[32m✔&amp;amp#27;[39m &amp;amp#27;[32m&amp;amp#27;[1mEntão &amp;amp#27;[22mo vínculo fica pendente com o novo comprovante&amp;amp#27;[39m &amp;amp#27;[90m# br.edu.cesar.comparticar.bdd.PassosAtualizacao.conferirNovaAnalise()&amp;amp#27;[39m
+
+&amp;amp#27;[1mCenário:&amp;amp#27;[22m Conta administrativa executa somente ações de gestão                             &amp;amp#27;[90m# classpath:features/gestao-perfil.feature:3&amp;amp#27;[39m
+  &amp;amp#27;[32m✔&amp;amp#27;[39m &amp;amp#27;[32m&amp;amp#27;[1mDado &amp;amp#27;[22muma conta administrativa ativa para gestão&amp;amp#27;[39m                                       &amp;amp#27;[90m# br.edu.cesar.comparticar.bdd.PassosGestaoEPerfil.admin()&amp;amp#27;[39m
+  &amp;amp#27;[32m✔&amp;amp#27;[39m &amp;amp#27;[32m&amp;amp#27;[1mEntão &amp;amp#27;[22mela pode analisar vínculos e publicar avisos mas não criar grupos nem favoritos&amp;amp#27;[39m &amp;amp#27;[90m# br.edu.cesar.comparticar.bdd.PassosGestaoEPerfil.papeis()&amp;amp#27;[39m
+
+&amp;amp#27;[1mCenário:&amp;amp#27;[22m Perfil pessoal possui gravação sem inventar reputação     &amp;amp#27;[90m# classpath:features/gestao-perfil.feature:7&amp;amp#27;[39m
+  &amp;amp#27;[32m✔&amp;amp#27;[39m &amp;amp#27;[32m&amp;amp#27;[1mDado &amp;amp#27;[22mum estudante aprovado com apresentação pessoal vazia&amp;amp#27;[39m      &amp;amp#27;[90m# br.edu.cesar.comparticar.bdd.PassosGestaoEPerfil.titular()&amp;amp#27;[39m
+  &amp;amp#27;[32m✔&amp;amp#27;[39m &amp;amp#27;[32m&amp;amp#27;[1mQuando &amp;amp#27;[22mo estudante salva curso turno e apresentação&amp;amp#27;[39m            &amp;amp#27;[90m# br.edu.cesar.comparticar.bdd.PassosGestaoEPerfil.salvar()&amp;amp#27;[39m
+  &amp;amp#27;[32m✔&amp;amp#27;[39m &amp;amp#27;[32m&amp;amp#27;[1mEntão &amp;amp#27;[22mseu perfil guarda a apresentação sem criar uma avaliação&amp;amp#27;[39m &amp;amp#27;[90m# br.edu.cesar.comparticar.bdd.PassosGestaoEPerfil.conferir()&amp;amp#27;[39m
+
+&amp;amp#27;[1mCenário:&amp;amp#27;[22m Somente o titular altera a apresentação              &amp;amp#27;[90m# classpath:features/gestao-perfil.feature:12&amp;amp#27;[39m
+  &amp;amp#27;[32m✔&amp;amp#27;[39m &amp;amp#27;[32m&amp;amp#27;[1mDado &amp;amp#27;[22mum estudante aprovado com apresentação pessoal vazia&amp;amp#27;[39m &amp;amp#27;[90m# br.edu.cesar.comparticar.bdd.PassosGestaoEPerfil.titular()&amp;amp#27;[39m
+  &amp;amp#27;[32m✔&amp;amp#27;[39m &amp;amp#27;[32m&amp;amp#27;[1mQuando &amp;amp#27;[22mo estudante salva curso turno e apresentação&amp;amp#27;[39m       &amp;amp#27;[90m# br.edu.cesar.comparticar.bdd.PassosGestaoEPerfil.salvar()&amp;amp#27;[39m
+  &amp;amp#27;[32m✔&amp;amp#27;[39m &amp;amp#27;[32m&amp;amp#27;[1mE &amp;amp#27;[22moutro estudante tenta editar essa apresentação&amp;amp#27;[39m          &amp;amp#27;[90m# br.edu.cesar.comparticar.bdd.PassosGestaoEPerfil.invadir()&amp;amp#27;[39m
+  &amp;amp#27;[32m✔&amp;amp#27;[39m &amp;amp#27;[32m&amp;amp#27;[1mEntão &amp;amp#27;[22mos dados do titular continuam preservados&amp;amp#27;[39m           &amp;amp#27;[90m# br.edu.cesar.comparticar.bdd.PassosGestaoEPerfil.intacto()&amp;amp#27;[39m
+
+&amp;amp#27;[1mCenário:&amp;amp#27;[22m Excluir a apresentação não exclui a conta                   &amp;amp#27;[90m# classpath:features/gestao-perfil.feature:18&amp;amp#27;[39m
+  &amp;amp#27;[32m✔&amp;amp#27;[39m &amp;amp#27;[32m&amp;amp#27;[1mDado &amp;amp#27;[22mum estudante aprovado com apresentação pessoal vazia&amp;amp#27;[39m        &amp;amp#27;[90m# br.edu.cesar.comparticar.bdd.PassosGestaoEPerfil.titular()&amp;amp#27;[39m
+  &amp;amp#27;[32m✔&amp;amp#27;[39m &amp;amp#27;[32m&amp;amp#27;[1mQuando &amp;amp#27;[22mo estudante salva curso turno e apresentação&amp;amp#27;[39m              &amp;amp#27;[90m# br.edu.cesar.comparticar.bdd.PassosGestaoEPerfil.salvar()&amp;amp#27;[39m
+  &amp;amp#27;[32m✔&amp;amp#27;[39m &amp;amp#27;[32m&amp;amp#27;[1mE &amp;amp#27;[22mo titular remove sua apresentação&amp;amp#27;[39m                              &amp;amp#27;[90m# br.edu.cesar.comparticar.bdd.PassosGestaoEPerfil.excluir()&amp;amp#27;[39m
+  &amp;amp#27;[32m✔&amp;amp#27;[39m &amp;amp#27;[32m&amp;amp#27;[1mEntão &amp;amp#27;[22msomente a apresentação é removida e a conta continua ativa&amp;amp#27;[39m &amp;amp#27;[90m# br.edu.cesar.comparticar.bdd.PassosGestaoEPerfil.removida()&amp;amp#27;[39m
+
+&amp;amp#27;[1mCenário:&amp;amp#27;[22m O recibo é dividido igualmente e só o administrador aprova         &amp;amp#27;[90m# classpath:features/pagamentos-perfis.feature:6&amp;amp#27;[39m
+  &amp;amp#27;[32m✔&amp;amp#27;[39m &amp;amp#27;[32m&amp;amp#27;[1mDado &amp;amp#27;[22muma corrida encerrada com líder e passageiro presentes&amp;amp#27;[39m             &amp;amp#27;[90m# br.edu.cesar.comparticar.bdd.PassosPagamentos.corrida()&amp;amp#27;[39m
+  &amp;amp#27;[32m✔&amp;amp#27;[39m &amp;amp#27;[32m&amp;amp#27;[1mQuando &amp;amp#27;[22mo líder envia recibo de sessenta reais&amp;amp#27;[39m                           &amp;amp#27;[90m# br.edu.cesar.comparticar.bdd.PassosPagamentos.recibo()&amp;amp#27;[39m
+  &amp;amp#27;[32m✔&amp;amp#27;[39m &amp;amp#27;[32m&amp;amp#27;[1mEntão &amp;amp#27;[22ma divisão prevê trinta reais por pessoa e aguarda o administrador&amp;amp#27;[39m &amp;amp#27;[90m# br.edu.cesar.comparticar.bdd.PassosPagamentos.divisao()&amp;amp#27;[39m
+
+&amp;amp#27;[1mCenário:&amp;amp#27;[22m Enviar comprovante não equivale a quitar a dívida                       &amp;amp#27;[90m# classpath:features/pagamentos-perfis.feature:10&amp;amp#27;[39m
+  &amp;amp#27;[32m✔&amp;amp#27;[39m &amp;amp#27;[32m&amp;amp#27;[1mDado &amp;amp#27;[22muma corrida encerrada com líder e passageiro presentes&amp;amp#27;[39m                  &amp;amp#27;[90m# br.edu.cesar.comparticar.bdd.PassosPagamentos.corrida()&amp;amp#27;[39m
+  &amp;amp#27;[32m✔&amp;amp#27;[39m &amp;amp#27;[32m&amp;amp#27;[1mQuando &amp;amp#27;[22mo líder envia recibo de sessenta reais&amp;amp#27;[39m                                &amp;amp#27;[90m# br.edu.cesar.comparticar.bdd.PassosPagamentos.recibo()&amp;amp#27;[39m
+  &amp;amp#27;[32m✔&amp;amp#27;[39m &amp;amp#27;[32m&amp;amp#27;[1mE &amp;amp#27;[22mo administrador aprova o recibo da corrida&amp;amp#27;[39m                                 &amp;amp#27;[90m# br.edu.cesar.comparticar.bdd.PassosPagamentos.aprovar()&amp;amp#27;[39m
+  &amp;amp#27;[32m✔&amp;amp#27;[39m &amp;amp#27;[32m&amp;amp#27;[1mE &amp;amp#27;[22mo passageiro envia seu comprovante de trinta reais&amp;amp#27;[39m                         &amp;amp#27;[90m# br.edu.cesar.comparticar.bdd.PassosPagamentos.pagamento()&amp;amp#27;[39m
+  &amp;amp#27;[32m✔&amp;amp#27;[39m &amp;amp#27;[32m&amp;amp#27;[1mEntão &amp;amp#27;[22ma dívida continua em trinta reais enquanto o pagamento está em análise&amp;amp#27;[39m &amp;amp#27;[90m# br.edu.cesar.comparticar.bdd.PassosPagamentos.pendente()&amp;amp#27;[39m
+  &amp;amp#27;[32m✔&amp;amp#27;[39m &amp;amp#27;[32m&amp;amp#27;[1mQuando &amp;amp#27;[22mo administrador aprova o comprovante do passageiro&amp;amp#27;[39m                    &amp;amp#27;[90m# br.edu.cesar.comparticar.bdd.PassosPagamentos.quitar()&amp;amp#27;[39m
+  &amp;amp#27;[32m✔&amp;amp#27;[39m &amp;amp#27;[32m&amp;amp#27;[1mEntão &amp;amp#27;[22ma corrida fica quitada e conserva quem aprovou o comprovante&amp;amp#27;[39m           &amp;amp#27;[90m# br.edu.cesar.comparticar.bdd.PassosPagamentos.quitada()&amp;amp#27;[39m
+
+&amp;amp#27;[1mCenário:&amp;amp#27;[22m Recusa precisa de orientação para corrigir             &amp;amp#27;[90m# classpath:features/pagamentos-perfis.feature:18&amp;amp#27;[39m
+  &amp;amp#27;[32m✔&amp;amp#27;[39m &amp;amp#27;[32m&amp;amp#27;[1mDado &amp;amp#27;[22muma corrida encerrada com líder e passageiro presentes&amp;amp#27;[39m &amp;amp#27;[90m# br.edu.cesar.comparticar.bdd.PassosPagamentos.corrida()&amp;amp#27;[39m
+  &amp;amp#27;[32m✔&amp;amp#27;[39m &amp;amp#27;[32m&amp;amp#27;[1mQuando &amp;amp#27;[22mo líder envia recibo de sessenta reais&amp;amp#27;[39m               &amp;amp#27;[90m# br.edu.cesar.comparticar.bdd.PassosPagamentos.recibo()&amp;amp#27;[39m
+  &amp;amp#27;[32m✔&amp;amp#27;[39m &amp;amp#27;[32m&amp;amp#27;[1mE &amp;amp#27;[22mo administrador tenta recusar o recibo sem motivo&amp;amp#27;[39m         &amp;amp#27;[90m# br.edu.cesar.comparticar.bdd.PassosPagamentos.recusa()&amp;amp#27;[39m
+  &amp;amp#27;[32m✔&amp;amp#27;[39m &amp;amp#27;[32m&amp;amp#27;[1mEntão &amp;amp#27;[22mo recibo continua aguardando uma decisão válida&amp;amp#27;[39m       &amp;amp#27;[90m# br.edu.cesar.comparticar.bdd.PassosPagamentos.aguarda()&amp;amp#27;[39m
+
+&amp;amp#27;[1mCenário:&amp;amp#27;[22m Reputação agrega notas sem identificar autores na avaliação recebida            &amp;amp#27;[90m# classpath:features/pagamentos-perfis.feature:23&amp;amp#27;[39m
+  &amp;amp#27;[32m✔&amp;amp#27;[39m &amp;amp#27;[32m&amp;amp#27;[1mDado &amp;amp#27;[22muma corrida encerrada com líder e passageiro presentes&amp;amp#27;[39m                          &amp;amp#27;[90m# br.edu.cesar.comparticar.bdd.PassosPagamentos.corrida()&amp;amp#27;[39m
+  &amp;amp#27;[32m✔&amp;amp#27;[39m &amp;amp#27;[32m&amp;amp#27;[1mQuando &amp;amp#27;[22mo passageiro avalia o líder com cinco estrelas&amp;amp#27;[39m                                &amp;amp#27;[90m# br.edu.cesar.comparticar.bdd.PassosPagamentos.avaliar()&amp;amp#27;[39m
+  &amp;amp#27;[32m✔&amp;amp#27;[39m &amp;amp#27;[32m&amp;amp#27;[1mEntão &amp;amp#27;[22mo perfil mostra a nota real e a avaliação recebida não contém autor nem viagem&amp;amp#27;[39m &amp;amp#27;[90m# br.edu.cesar.comparticar.bdd.PassosPagamentos.perfil()&amp;amp#27;[39m
+
+&amp;amp#27;[1mCenário:&amp;amp#27;[22m Centavo excedente no rateio igualitário                &amp;amp#27;[90m# classpath:features/rateio.feature:7&amp;amp#27;[39m
+  &amp;amp#27;[32m✔&amp;amp#27;[39m &amp;amp#27;[32m&amp;amp#27;[1mDado &amp;amp#27;[22muma despesa de &amp;amp#27;[1m1001&amp;amp#27;[22m centavos para os passageiros 1 e 2&amp;amp#27;[39m &amp;amp#27;[90m# br.edu.cesar.comparticar.bdd.Passos.despesa(long)&amp;amp#27;[39m
+  &amp;amp#27;[32m✔&amp;amp#27;[39m &amp;amp#27;[32m&amp;amp#27;[1mQuando &amp;amp#27;[22mcalculo o rateio igualitário&amp;amp#27;[39m                         &amp;amp#27;[90m# br.edu.cesar.comparticar.bdd.Passos.igualitario()&amp;amp#27;[39m
+  &amp;amp#27;[32m✔&amp;amp#27;[39m &amp;amp#27;[32m&amp;amp#27;[1mEntão &amp;amp#27;[22mo passageiro &amp;amp#27;[1m1&amp;amp#27;[22m recebe parcela de &amp;amp#27;[1m501&amp;amp#27;[22m centavos&amp;amp#27;[39m         &amp;amp#27;[90m# br.edu.cesar.comparticar.bdd.Passos.parcela(long,long)&amp;amp#27;[39m
+  &amp;amp#27;[32m✔&amp;amp#27;[39m &amp;amp#27;[32m&amp;amp#27;[1mE &amp;amp#27;[22mo passageiro &amp;amp#27;[1m2&amp;amp#27;[22m recebe parcela de &amp;amp#27;[1m500&amp;amp#27;[22m centavos&amp;amp#27;[39m             &amp;amp#27;[90m# br.edu.cesar.comparticar.bdd.Passos.parcela(long,long)&amp;amp#27;[39m
+  &amp;amp#27;[32m✔&amp;amp#27;[39m &amp;amp#27;[32m&amp;amp#27;[1mE &amp;amp#27;[22ma soma das parcelas é &amp;amp#27;[1m1001&amp;amp#27;[22m centavos&amp;amp#27;[39m                       &amp;amp#27;[90m# br.edu.cesar.comparticar.bdd.Passos.soma(long)&amp;amp#27;[39m
+
+&amp;amp#27;[1mCenário:&amp;amp#27;[22m Cada pessoa paga somente os trechos em que permaneceu &amp;amp#27;[90m# classpath:features/rateio.feature:14&amp;amp#27;[39m
+  &amp;amp#27;[32m✔&amp;amp#27;[39m &amp;amp#27;[32m&amp;amp#27;[1mDado &amp;amp#27;[22muma despesa de &amp;amp#27;[1m900&amp;amp#27;[22m centavos em três trechos iguais&amp;amp#27;[39m    &amp;amp#27;[90m# br.edu.cesar.comparticar.bdd.Passos.despesaTrechos(long)&amp;amp#27;[39m
+  &amp;amp#27;[32m✔&amp;amp#27;[39m &amp;amp#27;[32m&amp;amp#27;[1mE &amp;amp#27;[22mos passageiros desembarcam na ordem 1, 2 e 3&amp;amp#27;[39m             &amp;amp#27;[90m# br.edu.cesar.comparticar.bdd.Passos.desembarques()&amp;amp#27;[39m
+  &amp;amp#27;[32m✔&amp;amp#27;[39m &amp;amp#27;[32m&amp;amp#27;[1mQuando &amp;amp#27;[22mcalculo o rateio por trechos&amp;amp#27;[39m                        &amp;amp#27;[90m# br.edu.cesar.comparticar.bdd.Passos.proporcional()&amp;amp#27;[39m
+  &amp;amp#27;[32m✔&amp;amp#27;[39m &amp;amp#27;[32m&amp;amp#27;[1mEntão &amp;amp#27;[22mo passageiro &amp;amp#27;[1m1&amp;amp#27;[22m recebe parcela de &amp;amp#27;[1m100&amp;amp#27;[22m centavos&amp;amp#27;[39m        &amp;amp#27;[90m# br.edu.cesar.comparticar.bdd.Passos.parcela(long,long)&amp;amp#27;[39m
+  &amp;amp#27;[32m✔&amp;amp#27;[39m &amp;amp#27;[32m&amp;amp#27;[1mE &amp;amp#27;[22mo passageiro &amp;amp#27;[1m2&amp;amp#27;[22m recebe parcela de &amp;amp#27;[1m250&amp;amp#27;[22m centavos&amp;amp#27;[39m            &amp;amp#27;[90m# br.edu.cesar.comparticar.bdd.Passos.parcela(long,long)&amp;amp#27;[39m
+  &amp;amp#27;[32m✔&amp;amp#27;[39m &amp;amp#27;[32m&amp;amp#27;[1mE &amp;amp#27;[22mo passageiro &amp;amp#27;[1m3&amp;amp#27;[22m recebe parcela de &amp;amp#27;[1m550&amp;amp#27;[22m centavos&amp;amp#27;[39m            &amp;amp#27;[90m# br.edu.cesar.comparticar.bdd.Passos.parcela(long,long)&amp;amp#27;[39m
+  &amp;amp#27;[32m✔&amp;amp#27;[39m &amp;amp#27;[32m&amp;amp#27;[1mE &amp;amp#27;[22ma soma das parcelas é &amp;amp#27;[1m900&amp;amp#27;[22m centavos&amp;amp#27;[39m                       &amp;amp#27;[90m# br.edu.cesar.comparticar.bdd.Passos.soma(long)&amp;amp#27;[39m
+
+&amp;amp#27;[1mCenário:&amp;amp#27;[22m Rejeitar trecho sem passageiros           &amp;amp#27;[90m# classpath:features/rateio.feature:23&amp;amp#27;[39m
+  &amp;amp#27;[32m✔&amp;amp#27;[39m &amp;amp#27;[32m&amp;amp#27;[1mDado &amp;amp#27;[22muma despesa com um trecho sem passageiros&amp;amp#27;[39m &amp;amp#27;[90m# br.edu.cesar.comparticar.bdd.Passos.vazio()&amp;amp#27;[39m
+  &amp;amp#27;[32m✔&amp;amp#27;[39m &amp;amp#27;[32m&amp;amp#27;[1mQuando &amp;amp#27;[22mtento calcular o rateio por trechos&amp;amp#27;[39m     &amp;amp#27;[90m# br.edu.cesar.comparticar.bdd.Passos.falhaRateio()&amp;amp#27;[39m
+  &amp;amp#27;[32m✔&amp;amp#27;[39m &amp;amp#27;[32m&amp;amp#27;[1mEntão &amp;amp#27;[22mo cálculo é recusado&amp;amp#27;[39m                     &amp;amp#27;[90m# br.edu.cesar.comparticar.bdd.Passos.recusado()&amp;amp#27;[39m
+
+&amp;amp#27;[1mEsquema do Cenário:&amp;amp#27;[22m Recusar intervalo inválido                         &amp;amp#27;[90m# classpath:features/viagem.feature:9&amp;amp#27;[39m
+  &amp;amp#27;[32m✔&amp;amp#27;[39m &amp;amp#27;[32m&amp;amp#27;[1mDado &amp;amp#27;[22mque agora são 09:00&amp;amp#27;[39m                                           &amp;amp#27;[90m# br.edu.cesar.comparticar.bdd.Passos.horario()&amp;amp#27;[39m
+  &amp;amp#27;[32m✔&amp;amp#27;[39m &amp;amp#27;[32m&amp;amp#27;[1mQuando &amp;amp#27;[22mpublico uma intenção com início às &amp;amp#27;[1m"10:00"&amp;amp#27;[22m e fim às &amp;amp#27;[1m"09:30"&amp;amp#27;[22m&amp;amp#27;[39m &amp;amp#27;[90m# br.edu.cesar.comparticar.bdd.Passos.intervalo(java.lang.String,java.lang.String)&amp;amp#27;[39m
+  &amp;amp#27;[32m✔&amp;amp#27;[39m &amp;amp#27;[32m&amp;amp#27;[1mEntão &amp;amp#27;[22ma publicação é recusada&amp;amp#27;[39m                                      &amp;amp#27;[90m# br.edu.cesar.comparticar.bdd.Passos.publicacaoRecusada()&amp;amp#27;[39m
+
+&amp;amp#27;[1mEsquema do Cenário:&amp;amp#27;[22m Recusar intervalo inválido                         &amp;amp#27;[90m# classpath:features/viagem.feature:10&amp;amp#27;[39m
+  &amp;amp#27;[32m✔&amp;amp#27;[39m &amp;amp#27;[32m&amp;amp#27;[1mDado &amp;amp#27;[22mque agora são 09:00&amp;amp#27;[39m                                           &amp;amp#27;[90m# br.edu.cesar.comparticar.bdd.Passos.horario()&amp;amp#27;[39m
+  &amp;amp#27;[32m✔&amp;amp#27;[39m &amp;amp#27;[32m&amp;amp#27;[1mQuando &amp;amp#27;[22mpublico uma intenção com início às &amp;amp#27;[1m"08:00"&amp;amp#27;[22m e fim às &amp;amp#27;[1m"10:00"&amp;amp#27;[22m&amp;amp#27;[39m &amp;amp#27;[90m# br.edu.cesar.comparticar.bdd.Passos.intervalo(java.lang.String,java.lang.String)&amp;amp#27;[39m
+  &amp;amp#27;[32m✔&amp;amp#27;[39m &amp;amp#27;[32m&amp;amp#27;[1mEntão &amp;amp#27;[22ma publicação é recusada&amp;amp#27;[39m                                      &amp;amp#27;[90m# br.edu.cesar.comparticar.bdd.Passos.publicacaoRecusada()&amp;amp#27;[39m
+
+&amp;amp#27;[1mEsquema do Cenário:&amp;amp#27;[22m Recusar intervalo inválido                         &amp;amp#27;[90m# classpath:features/viagem.feature:11&amp;amp#27;[39m
+  &amp;amp#27;[32m✔&amp;amp#27;[39m &amp;amp#27;[32m&amp;amp#27;[1mDado &amp;amp#27;[22mque agora são 09:00&amp;amp#27;[39m                                           &amp;amp#27;[90m# br.edu.cesar.comparticar.bdd.Passos.horario()&amp;amp#27;[39m
+  &amp;amp#27;[32m✔&amp;amp#27;[39m &amp;amp#27;[32m&amp;amp#27;[1mQuando &amp;amp#27;[22mpublico uma intenção com início às &amp;amp#27;[1m"09:00"&amp;amp#27;[22m e fim às &amp;amp#27;[1m"10:00"&amp;amp#27;[22m&amp;amp#27;[39m &amp;amp#27;[90m# br.edu.cesar.comparticar.bdd.Passos.intervalo(java.lang.String,java.lang.String)&amp;amp#27;[39m
+  &amp;amp#27;[32m✔&amp;amp#27;[39m &amp;amp#27;[32m&amp;amp#27;[1mEntão &amp;amp#27;[22ma publicação é recusada&amp;amp#27;[39m                                      &amp;amp#27;[90m# br.edu.cesar.comparticar.bdd.Passos.publicacaoRecusada()&amp;amp#27;[39m
+
+&amp;amp#27;[1mCenário:&amp;amp#27;[22m Distância desconhecida impede sugestão              &amp;amp#27;[90m# classpath:features/viagem.feature:13&amp;amp#27;[39m
+  &amp;amp#27;[32m✔&amp;amp#27;[39m &amp;amp#27;[32m&amp;amp#27;[1mDado &amp;amp#27;[22mduas intenções com destinos sem trechos cadastrados&amp;amp#27;[39m &amp;amp#27;[90m# br.edu.cesar.comparticar.bdd.Passos.semTrechos()&amp;amp#27;[39m
+  &amp;amp#27;[32m✔&amp;amp#27;[39m &amp;amp#27;[32m&amp;amp#27;[1mQuando &amp;amp#27;[22msolicito um planejamento de percurso&amp;amp#27;[39m              &amp;amp#27;[90m# br.edu.cesar.comparticar.bdd.Passos.planejar()&amp;amp#27;[39m
+  &amp;amp#27;[32m✔&amp;amp#27;[39m &amp;amp#27;[32m&amp;amp#27;[1mEntão &amp;amp#27;[22mo planejamento é recusado&amp;amp#27;[39m                          &amp;amp#27;[90m# br.edu.cesar.comparticar.bdd.Passos.planejamentoRecusado()&amp;amp#27;[39m
+
+40 scenarios (&amp;amp#27;[32m40 passed&amp;amp#27;[39m)
+150 steps (&amp;amp#27;[32m150 passed&amp;amp#27;[39m)
+0m 0.332s (0m 0.056s executing your code)
+</system-out>
+  </testcase>
+</testsuite>

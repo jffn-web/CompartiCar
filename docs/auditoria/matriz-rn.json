@@ -1,0 +1,382 @@
+[
+  {
+    "funcionalidade": "João — formação e gerenciamento de grupos",
+    "id": "J-GRU-RN1",
+    "rn": 1,
+    "titulo": "Dados e intervalo de saída válidos",
+    "status": "L",
+    "evidencia": "Regras.intervalo; Viagens.intencao (16–29). Valida campos, intervalo futuro, desvio não negativo e pontos existentes.",
+    "teste": "Tentar início passado, início depois do fim e desvio negativo; depois publicar dados válidos.",
+    "paginas": "1–4"
+  },
+  {
+    "funcionalidade": "João — formação e gerenciamento de grupos",
+    "id": "J-GRU-RN2",
+    "rn": 2,
+    "titulo": "Participação permitida somente a estudantes aprovados",
+    "status": "L",
+    "evidencia": "Viagens.intencaoDisponivel, criarGrupo, conferirConflitos, solicitar e aprovarPlano. Conta/vínculo, vaga do responsável, participação única e ocupação até chegada + 15 min são conferidos.",
+    "teste": "Tentar conta não aprovada, participação duplicada e grupos sobrepostos, inclusive após mudar o plano.",
+    "paginas": "1–4"
+  },
+  {
+    "funcionalidade": "João — formação e gerenciamento de grupos",
+    "id": "J-GRU-RN3",
+    "rn": 3,
+    "titulo": "Formação e ordenação de grupos compatíveis",
+    "status": "P",
+    "evidencia": "Planejador.calcular e Viagens.sugerir/sugerirNovos existem: origem, janela, permutações, desvio, paradas iguais, 5 min, distâncias direcionais e ordenação. Falha reproduzida: a sugestão calcula um novo horário, mas a aceitação pode conservar o horário anterior incompatível.",
+    "teste": "João 10h–12h, Guilherme 11h–12h: o grupo é sugerido, mas aceitar falha porque mantém 10h. Ver caso A.",
+    "paginas": "1–4"
+  },
+  {
+    "funcionalidade": "João — formação e gerenciamento de grupos",
+    "id": "J-GRU-RN4",
+    "rn": 4,
+    "titulo": "Confirmação sem excesso de vagas",
+    "status": "L",
+    "evidencia": "Viagens.decidirSolicitacao, recalcular e aprovarPlano; Transacoes.alterar usa trava pessimista global. A regra de capacidade/aprovação está localizada. O caso A mostra divergência entre sugestão e aceitação, não autorização indevida de plano incompatível.",
+    "teste": "ConcorrenciaTest foi preparado para dois pedidos disputando a última vaga, mas não foi executado com JPA nesta auditoria. Testar também aprovação da versão antiga.",
+    "paginas": "1–4"
+  },
+  {
+    "funcionalidade": "João — formação e gerenciamento de grupos",
+    "id": "J-GRU-RN5",
+    "rn": 5,
+    "titulo": "Alteração, saída e cancelamento antes da viagem",
+    "status": "L",
+    "evidencia": "Viagens.intencao/recalcular/sair/transferir/aceitarResponsabilidade/cancelarGrupo. Alterações incrementam versão, zeram aprovações, recalculam vagas e registram cancelamento.",
+    "teste": "Editar intenção confirmada; sair; transferir e aceitar na outra conta. Verificar nova aprovação e histórico do cancelamento.",
+    "paginas": "1–4"
+  },
+  {
+    "funcionalidade": "João — formação e gerenciamento de grupos",
+    "id": "J-GRU-RN6",
+    "rn": 6,
+    "titulo": "Conclusão e registro da viagem realizada",
+    "status": "L",
+    "evidencia": "Viagens.iniciar/registrarViagem/confirmarRegistro/expirar. Início pelo responsável; registro versionado; votos de todos do plano, inclusive ausentes; prazo de 48h; não realização e consulta do registro.",
+    "teste": "Concluir com pessoa ausente e exigir sua resposta. Falta de resposta deve gerar contestação, não aprovação automática.",
+    "paginas": "1–4"
+  },
+  {
+    "funcionalidade": "João — formação e gerenciamento de grupos",
+    "id": "J-GRU-RN7",
+    "rn": 7,
+    "titulo": "Correção de registro encerrado",
+    "status": "L",
+    "evidencia": "Viagens.registrarViagem/efetivar: motivo/evidência na correção, uma proposta aberta, versão anterior preservada e votação dos integrantes originais. Finanças recebem evento; avaliações revalidam a versão vigente na consulta.",
+    "teste": "Abrir correção, tentar outra simultânea, conferir versão antiga durante a proposta e mudanças somente após confirmação. Avaliações usam revalidação sob demanda, não um observador próprio.",
+    "paginas": "1–4"
+  },
+  {
+    "funcionalidade": "João — formação e gerenciamento de grupos",
+    "id": "J-GRU-RN8",
+    "rn": 8,
+    "titulo": "Análise de contestação ou falta de resposta",
+    "status": "L",
+    "evidencia": "Viagens.abrirAnalise/manifestar/decidirRegistro: 72h, fundamentação, evidência para aprovar, rejeição da correção ou inconclusivo, impedimento de administrador envolvido.",
+    "teste": "Tentar decidir antes de 72h e com administrador participante. Usar o segundo administrador e verificar decisão visível aos envolvidos.",
+    "paginas": "1–4"
+  },
+  {
+    "funcionalidade": "João — formação e gerenciamento de grupos",
+    "id": "J-GRU-RN9",
+    "rn": 9,
+    "titulo": "Validade do planejamento e expiração",
+    "status": "P",
+    "evidencia": "Viagens.expirar e alterarPlano permitem expiração e remarcação validada no serviço. EstadoTelaGrupo e grupo.html ocultam toda a gerência do grupo expirado, inclusive a remarcação exigida pelo documento.",
+    "teste": "Atualizar intenções vencidas e tentar remarcar o mesmo grupo expirado. A interface só oferece planejar outra saída. Ver caso C.",
+    "paginas": "1–4"
+  },
+  {
+    "funcionalidade": "João — rateio e acerto de despesas",
+    "id": "J-FIN-RN1",
+    "rn": 1,
+    "titulo": "Demonstrativo vinculado a uma viagem encerrada",
+    "status": "L",
+    "evidencia": "Financas.registro/criar: exige registro ENCERRADO e realizado, participante efetivo e inexistência de outro demonstrativo. VersaoRateio identifica o registro de origem.",
+    "teste": "Tentar criar como visitante, duplicar o demonstrativo ou usar registro inconclusivo/não realizado.",
+    "paginas": "5–7"
+  },
+  {
+    "funcionalidade": "João — rateio e acerto de despesas",
+    "id": "J-FIN-RN2",
+    "rn": 2,
+    "titulo": "Despesas e adiantamentos consistentes",
+    "status": "L",
+    "evidencia": "Financas.despesa/corrigirDespesa/revisar: valor positivo, soma exata dos adiantamentos, novos pagadores efetivos, cópia de adiantamentos anteriores e chave de requisição com comparação dos dados. Comprovante é obrigatório.",
+    "teste": "Reenviar a mesma chave; trocar dados mantendo a chave; informar soma errada; revisar mantendo um pagador histórico retirado da presença. A validação exige comprovante para toda despesa, mais restritiva que apenas o valor da corrida.",
+    "paginas": "5–7"
+  },
+  {
+    "funcionalidade": "João — rateio e acerto de despesas",
+    "id": "J-FIN-RN3",
+    "rn": 3,
+    "titulo": "Rateio por trechos e arredondamento exato",
+    "status": "L",
+    "evidencia": "RateioIgualitario, RateioPorTrechos e Centavos implementam centavos exatos e maiores restos em duas etapas. Financas.trechos lê os metros preservados em PercursoRealizado do registro referenciado pela versão financeira.",
+    "teste": "Testar valores indivisíveis (ex.: R$ 10,01), distâncias diferentes, desembarques intermediários e desempates. Distâncias ficam preservadas pelo vínculo ao registro imutável, não por campos duplicados em VersaoRateio.",
+    "paginas": "5–7"
+  },
+  {
+    "funcionalidade": "João — rateio e acerto de despesas",
+    "id": "J-FIN-RN4",
+    "rn": 4,
+    "titulo": "Compensação de saldos e proposta de acertos",
+    "status": "L",
+    "evidencia": "Financas.saldos usa só a versão vigente e acertos CONFIRMADO, sem ESTORNADO. Compensador ordena saldos e IDs e propõe transferências até zerar.",
+    "teste": "Confirmar acerto, revisar despesas e conferir que o mesmo pagamento não é contado duas vezes.",
+    "paginas": "5–7"
+  },
+  {
+    "funcionalidade": "João — rateio e acerto de despesas",
+    "id": "J-FIN-RN5",
+    "rn": 5,
+    "titulo": "Aprovação, contestação e retirada de lançamento",
+    "status": "L",
+    "evidencia": "Financas.submeter/aprovar/invalidar/retirar/pedirMediacao/mediar/expirar/reabrir. Novas aprovações, motivo da contestação, 48h, mediação de 72h e arquivamento sem quitação estão codificados.",
+    "teste": "Contestar, esperar prazo com relógio de teste, mediar, arquivar sem acordo e reabrir. Administrador não confirma pagamento.",
+    "paginas": "5–7"
+  },
+  {
+    "funcionalidade": "João — rateio e acerto de despesas",
+    "id": "J-FIN-RN6",
+    "rn": 6,
+    "titulo": "Confirmação e cancelamento de acerto",
+    "status": "L",
+    "evidencia": "Financas.registrarAcerto/decidirAcerto/validarValor/expirar e mediação do acerto. Confirmação pelo recebedor, saldos revalidados, prazo, cancelamento e estorno bilateral estão codificados.",
+    "teste": "Tentar confirmar o próprio pagamento, exceder dívida, confirmar após prazo e estornar sem a outra parte. Conferir que pendente não muda saldo.",
+    "paginas": "5–7"
+  },
+  {
+    "funcionalidade": "João — rateio e acerto de despesas",
+    "id": "J-FIN-RN7",
+    "rn": 7,
+    "titulo": "Correção com preservação dos pagamentos",
+    "status": "L",
+    "evidencia": "Financas.revisar/registroRevisado/aprovar/atualizarSituacao: revisão única, pagamentos preservados, envolvidos históricos, reaprovação e quitação condicionada. Registro corrigido sinaliza REVISAO_NECESSARIA; a abertura da versão financeira é uma ação separada.",
+    "teste": "Corrigir presença de alguém que já pagou, abrir revisão, aprovar com envolvidos antigos/novos e verificar restituição. Exercitado no núcleo; validar também o formulário e o banco real.",
+    "paginas": "5–7"
+  },
+  {
+    "funcionalidade": "Guilherme — contas e verificação de vínculo",
+    "id": "GU-CON-RN1",
+    "rn": 1,
+    "titulo": "Dados obrigatórios e e-mail exclusivo",
+    "status": "L",
+    "evidencia": "Contas.cadastrar/verificarUnicidade: campos obrigatórios, e-mail aparado e em minúsculas, formato básico, duplicidade inclusive desativados e orientação para recuperar/reativar.",
+    "teste": "Cadastrar e-mail repetido variando maiúsculas e espaços; repetir com a conta anterior desativada.",
+    "paginas": "8–9"
+  },
+  {
+    "funcionalidade": "Guilherme — contas e verificação de vínculo",
+    "id": "GU-CON-RN2",
+    "rn": 2,
+    "titulo": "Matrícula exclusiva por instituição",
+    "status": "L",
+    "evidencia": "Contas.verificarUnicidade compara instituição + matrícula sem diferenciar maiúsculas, no cadastro e atualização.",
+    "teste": "Repetir matrícula na mesma instituição e em instituição diferente: só o segundo caso deve ser permitido.",
+    "paginas": "8–9"
+  },
+  {
+    "funcionalidade": "Guilherme — contas e verificação de vínculo",
+    "id": "GU-CON-RN3",
+    "rn": 3,
+    "titulo": "Análise de comprovação",
+    "status": "L",
+    "evidencia": "Contas.cadastrar/analisar/atualizar, ComprovanteProtegido e Arquivos: novo cadastro pendente, decisão administrativa, rejeição motivada, reenvio e histórico. Download tem autorização.",
+    "teste": "Enviar PDF, tentar baixar em outra conta comum, rejeitar sem motivo e reenviar após rejeição. As contas de demonstração são criadas aprovadas pelo povoamento; isso não é o fluxo do cadastro normal.",
+    "paginas": "8–9"
+  },
+  {
+    "funcionalidade": "Guilherme — contas e verificação de vínculo",
+    "id": "GU-CON-RN4",
+    "rn": 4,
+    "titulo": "Alteração de dados acadêmicos",
+    "status": "L",
+    "evidencia": "Contas.atualizar/emViagem revalidam unicidade, bloqueiam alteração com grupo futuro/em andamento e tornam vínculo pendente. Finanças/avaliações antigas não exigem vínculo aprovado novamente.",
+    "teste": "Alterar matrícula estando em grupo ativo; depois, sem grupo ativo, alterar e conferir nova análise e acesso às obrigações anteriores.",
+    "paginas": "8–9"
+  },
+  {
+    "funcionalidade": "Guilherme — contas e verificação de vínculo",
+    "id": "GU-CON-RN5",
+    "rn": 5,
+    "titulo": "Desativação sem abandonar pendências",
+    "status": "P",
+    "evidencia": "Contas.desativar bloqueia participações e vários tipos de pendência, mas ignora registro CONTESTADO ao procurar voto pendente: só considera PENDENTE e EM_ANALISE. Falha reproduzida em fluxo real de serviços.",
+    "teste": "Uma pessoa contesta o registro enquanto a outra ainda não respondeu. A segunda consegue desativar a conta antes da análise/encerramento. Ver caso B.",
+    "paginas": "8–9"
+  },
+  {
+    "funcionalidade": "Guilherme — locais favoritos",
+    "id": "GU-FAV-RN1",
+    "rn": 1,
+    "titulo": "Nome e endereço obrigatórios",
+    "status": "L",
+    "evidencia": "Utilidades.favoritos.validar + CadastroPessoal: nome 1–60 e endereço 1–250 após trim; não há bloqueio de nomes repetidos.",
+    "teste": "Testar vazio/espaços, limites, nomes repetidos e tentativa de editar favorito alheio.",
+    "paginas": "10"
+  },
+  {
+    "funcionalidade": "Guilherme — locais favoritos",
+    "id": "GU-FAV-RN2",
+    "rn": 2,
+    "titulo": "Coordenadas opcionais válidas",
+    "status": "P",
+    "evidencia": "A validação de latitude/longitude juntas e dos intervalos continua em Utilidades. Contudo, os campos foram removidos da tela por decisão de produto. Na edição, WebController recria o favorito e recebe coordenadas vazias, apagando valores antigos se existirem.",
+    "teste": "Se o escopo original for mantido, preservar valores antigos e oferecer entrada opcional adequada. Se removido do produto, revisar esta RN no documento; não declarar cobertura integral da interface.",
+    "paginas": "10"
+  },
+  {
+    "funcionalidade": "Guilherme — locais favoritos",
+    "id": "GU-FAV-RN3",
+    "rn": 3,
+    "titulo": "Favoritos independentes das viagens",
+    "status": "L",
+    "evidencia": "Favorito guarda ponto opcional, mas Utilidades.pontoFavorito apenas preenche o formulário. A intenção salva IDs de origem/destino próprios, sem referência ao favorito. CadastroPessoal.excluir não bloqueia uso anterior.",
+    "teste": "Usar favorito numa intenção; editar/excluir o favorito e conferir que a intenção anterior continua igual.",
+    "paginas": "10"
+  },
+  {
+    "funcionalidade": "Guilherme — checklists pessoais",
+    "id": "GU-LIS-RN1",
+    "rn": 1,
+    "titulo": "Textos obrigatórios",
+    "status": "L",
+    "evidencia": "Utilidades.checklist/item usam Regras.texto com limites 80 e 150 e trim.",
+    "teste": "Salvar título/descrição vazios ou longos; verificar também edição.",
+    "paginas": "11"
+  },
+  {
+    "funcionalidade": "Guilherme — checklists pessoais",
+    "id": "GU-LIS-RN2",
+    "rn": 2,
+    "titulo": "Situação dos itens",
+    "status": "L",
+    "evidencia": "ItemChecklist.concluido inicia false; Utilidades.acaoItem alterna o estado e acaoLista(false) reinicia todos.",
+    "teste": "Concluir, desmarcar e reiniciar uma lista com vários itens.",
+    "paginas": "11"
+  },
+  {
+    "funcionalidade": "Guilherme — checklists pessoais",
+    "id": "GU-LIS-RN3",
+    "rn": 3,
+    "titulo": "Exclusão completa da lista",
+    "status": "L",
+    "evidencia": "Utilidades.acaoLista(true) remove itens e lista; acaoItem(true) só remove o item escolhido. Lista vazia é permitida.",
+    "teste": "Excluir um item preservando os outros; excluir a lista e conferir ausência de itens órfãos no banco real.",
+    "paginas": "11"
+  },
+  {
+    "funcionalidade": "Gabriel — avaliações",
+    "id": "GA-AVA-RN1",
+    "rn": 1,
+    "titulo": "Avaliar somente companheiros de viagem realizada",
+    "status": "L",
+    "evidencia": "Utilidades.avaliar/elegivel/companheirosAvaliaveis exigem registro vigente ENCERRADO, realização, presença de autor/avaliado e pessoas diferentes.",
+    "teste": "Tentar avaliar a si mesmo, um visitante e uma pessoa removida por correção confirmada.",
+    "paginas": "12–13"
+  },
+  {
+    "funcionalidade": "Gabriel — avaliações",
+    "id": "GA-AVA-RN2",
+    "rn": 2,
+    "titulo": "Uma avaliação por companheiro em cada viagem",
+    "status": "L",
+    "evidencia": "Utilidades.avaliar procura o mesmo autor + avaliado + grupo e atualiza essa avaliação, em vez de inserir outra. A escrita HTTP passa pela trava transacional.",
+    "teste": "Enviar nova nota para o mesmo companheiro/viagem e conferir que a quantidade permanece uma.",
+    "paginas": "12–13"
+  },
+  {
+    "funcionalidade": "Gabriel — avaliações",
+    "id": "GA-AVA-RN3",
+    "rn": 3,
+    "titulo": "Nota e comentário válidos",
+    "status": "L",
+    "evidencia": "Utilidades.avaliar: nota inteira de 1 a 5; comentário até 500, podendo ser vazio. WebController converte a nota para inteiro.",
+    "teste": "Testar 0, 6, valor não inteiro, comentário vazio e acima do limite.",
+    "paginas": "12–13"
+  },
+  {
+    "funcionalidade": "Gabriel — avaliações",
+    "id": "GA-AVA-RN4",
+    "rn": 4,
+    "titulo": "Alteração e exclusão pelo autor",
+    "status": "L",
+    "evidencia": "Utilidades.avaliar usa o usuário autenticado como autor; atualiza apenas o par/viagem correspondente. excluirAvaliacao exige titularidade. A tela usa campos de associação e o serviço revalida.",
+    "teste": "Tentar excluir avaliação de outra pessoa e alterar associações por requisição. Uma associação diferente cria outra avaliação elegível; não reatribui a avaliação antiga.",
+    "paginas": "12–13"
+  },
+  {
+    "funcionalidade": "Gabriel — avaliações",
+    "id": "GA-AVA-RN5",
+    "rn": 5,
+    "titulo": "Resumo baseado nas avaliações existentes",
+    "status": "L",
+    "evidencia": "WebController calcula quantidade/média das recebidas elegíveis, com uma casa decimal; Utilidades.elegivel consulta a versão confirmada, mantendo inválidas armazenadas. A tela usa “Ainda sem avaliações”, equivalente funcional ao rótulo do PDF.",
+    "teste": "Incluir/editar/excluir e conferir média. Propor correção ainda pendente não deve mudar a média; confirmar correção de presença deve ocultar a avaliação inelegível sem apagar o registro.",
+    "paginas": "12–13"
+  },
+  {
+    "funcionalidade": "Gabriel — modelos pessoais de mensagem do PDF",
+    "id": "GA-MOD-RN1",
+    "rn": 1,
+    "titulo": "Título e conteúdo obrigatórios",
+    "status": "S",
+    "evidencia": "Utilidades.mensagens ainda valida título 1–60 e conteúdo 1–500, e as classes/rotas antigas existem. A interface de cadastro/edição dos modelos foi retirada quando entrou o chat.",
+    "teste": "Código legado localizado, função original indisponível pela interface. Chat de até 1.000 caracteres não equivale a modelo pessoal com título.",
+    "paginas": "14"
+  },
+  {
+    "funcionalidade": "Gabriel — modelos pessoais de mensagem do PDF",
+    "id": "GA-MOD-RN2",
+    "rn": 2,
+    "titulo": "Texto simples e literal",
+    "status": "S",
+    "evidencia": "O legado armazena texto literal. A antiga exibição/cópia do modelo não está mais na interface. O chat também trata texto como texto, mas é outra funcionalidade.",
+    "teste": "Definir formalmente se o escopo passa a ser chat ou se os modelos precisam voltar. Não usar o teste de texto seguro do chat para certificar a função antiga inteira.",
+    "paginas": "14"
+  },
+  {
+    "funcionalidade": "Gabriel — modelos pessoais de mensagem do PDF",
+    "id": "GA-MOD-RN3",
+    "rn": 3,
+    "titulo": "Cópia independente",
+    "status": "S",
+    "evidencia": "O fluxo de copiar modelo saiu de painel.html. A rotina genérica de cópia em app.js permanece para favoritos; dados antigos de ModeloMensagem continuam no banco.",
+    "teste": "Cópia independente de modelos e títulos repetidos não podem ser demonstrados pela interface atual. É necessário restaurar o fluxo ou substituir as RN no documento.",
+    "paginas": "14"
+  },
+  {
+    "funcionalidade": "Gabriel — avisos gerais",
+    "id": "GA-AVI-RN1",
+    "rn": 1,
+    "titulo": "Conteúdo obrigatório",
+    "status": "L",
+    "evidencia": "Utilidades.aviso valida título 1–100 e conteúdo 1–2.000 após trim; exige administrador.",
+    "teste": "Testar vazio, espaços e texto acima do limite, incluindo edição.",
+    "paginas": "15"
+  },
+  {
+    "funcionalidade": "Gabriel — avisos gerais",
+    "id": "GA-AVI-RN2",
+    "rn": 2,
+    "titulo": "Publicação e visibilidade",
+    "status": "L",
+    "evidencia": "Aviso.publicado inicia false; Utilidades.acaoAviso publica/retira; WebController.base só envia avisos publicados ao painel comum. Não há expiração automática.",
+    "teste": "Criar rascunho, conferir ausência no painel do estudante, publicar e retirar.",
+    "paginas": "15"
+  },
+  {
+    "funcionalidade": "Gabriel — avisos gerais",
+    "id": "GA-AVI-RN3",
+    "rn": 3,
+    "titulo": "Correção e exclusão",
+    "status": "L",
+    "evidencia": "Utilidades.aviso/acaoAviso bloqueiam edição e exclusão de publicado; permitem depois de retirar.",
+    "teste": "Tentar editar/excluir publicado; retirar e repetir; publicar a versão corrigida.",
+    "paginas": "15"
+  }
+]
